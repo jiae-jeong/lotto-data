@@ -1,0 +1,100 @@
+{
+  "review_id": "ERROR_NOTE_RECOMMENDATION_REVIEW_1252_20261129",
+  "created_at_kst": "2026-11-29",
+  "append_only": true,
+  "target_round": 1252,
+  "draw_date": "2026-11-28",
+  "actual_main_numbers": [
+    9,
+    19,
+    23,
+    28,
+    33,
+    44
+  ],
+  "bonus_number": 43,
+  "source_verification": {
+    "direct_official_api_accessible": false,
+    "status": "SECONDARY_CROSS_CHECKED_OPERATOR_ATTRIBUTED",
+    "sources": [
+      {
+        "publisher": "Yonhap News",
+        "url": "https://www.yna.co.kr/view/AKR20261128051800002"
+      },
+      {
+        "publisher": "Newsis",
+        "url": "https://m.newsis.com/view/NISX20261128_0003887294"
+      }
+    ]
+  },
+  "original_pre_draw_artifact": {
+    "path": "research/weekly_purchase/1252/RESEARCH_SELECTED_LINES_1252_20261127.json",
+    "git_blob_sha": "33d6313347d8652b3ef5d0e0bcb6a558de745570",
+    "artifact_commit_sha": "1fde63b85aff9b3dc65bcb69a9d49284b0467746",
+    "cutoff": 1251,
+    "data_sha256": "2017cf2b76454011bf11567a40a491311bedcdf6aaf47179beba5cb399c30cb9",
+    "model": "E054_THREE_LINE_ROLLING_CONCENTRATION_REGIME_v1",
+    "model_blob_sha": "3a660b23fc7b74a474cfbc984e7231f33e16d595",
+    "allocator_blob_sha": "ea74fb93f9e5704810a0d51b9a08b49f29fa3513",
+    "artifact_preserved": true,
+    "lines_reconstructed": false,
+    "exact_model_replay_match": true
+  },
+  "candidate_stage": {
+    "recall_at_k": {
+      "10": 1,
+      "15": 2,
+      "20": 2,
+      "25": 3,
+      "30": 4
+    },
+    "total_winners": 6,
+    "sequential_pool_reach": 4,
+    "selected_winners": 2,
+    "pool_reached_not_allocated": 2,
+    "not_reached": 2,
+    "interpretation": "Single-target post-draw decomposition only; no tuning or promotion."
+  },
+  "outcome": {
+    "line_hit_distribution": [
+      1,
+      1,
+      0
+    ],
+    "max_hit": 1,
+    "any2plus": false,
+    "any3plus": false,
+    "any4plus": false,
+    "any5plus": false,
+    "any6": false,
+    "winning_union_coverage": 2,
+    "bonus_number_included_in_one_line": true,
+    "bonus_prize": false
+  },
+  "exact_null": {
+    "expected_max_hit": 1.514256248572755,
+    "p_any2plus": 0.47497624326892623,
+    "p_any3plus": 0.07135490714617204,
+    "p_any4plus": 0.004180448026165553,
+    "p_any5plus": 0.00008655553181928678,
+    "p_any6": 3.68321411996965e-7,
+    "expected_union_coverage": 2.4,
+    "prob_union_coverage_at_most_2": 0.544415879072714
+  },
+  "failure_decomposition": {
+    "candidate_selection_misses": 2,
+    "allocator_misses_after_candidate_pool_reach": 2,
+    "selected_winners": 2,
+    "caveat": "One-target post-draw diagnostic; not a recurring failure estimate."
+  },
+  "delivery_provenance": {
+    "delivery_log_event_present": true,
+    "artifact_commit_verified": true,
+    "actual_chat_display_independently_verified": false,
+    "purchase_confirmation": "NOT_CONFIRMED"
+  },
+  "strict_portfolio_pass": false,
+  "prospective_confirmation": false,
+  "source_lines_reconstructed": false,
+  "no_candidate_values_emitted": true
+}
