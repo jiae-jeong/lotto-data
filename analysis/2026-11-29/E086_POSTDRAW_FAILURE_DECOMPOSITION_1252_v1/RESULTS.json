@@ -1,0 +1,237 @@
+{
+  "study_id": "E086_POSTDRAW_FAILURE_DECOMPOSITION_1252_v1",
+  "date_kst": "2026-11-29",
+  "evidence_class": "RETROSPECTIVE_POSTDRAW_DIAGNOSTIC_OF_PRE_DRAW_SAVED_MODEL_OUTPUT_NOT_PROSPECTIVE_CONFIRMATION",
+  "target_round": 1252,
+  "source": {
+    "path": "data/snapshots/lotto_data_through_1252_20261129.csv",
+    "rows": 1252,
+    "cutoff_after_draw": 1252,
+    "sha256": "404db1c9b3758586e23b8a08dc59886b7c0818ee09bcf8274ffd3d62ea4194c1",
+    "pre_draw_model_source_path": "lotto_data.csv",
+    "pre_draw_cutoff": 1251,
+    "pre_draw_sha256": "2017cf2b76454011bf11567a40a491311bedcdf6aaf47179beba5cb399c30cb9"
+  },
+  "official_result": {
+    "date": "2026-11-28",
+    "main_numbers": [
+      9,
+      19,
+      23,
+      28,
+      33,
+      44
+    ],
+    "bonus": 43,
+    "source_class": "SECONDARY_CROSS_CHECKED_OPERATOR_ATTRIBUTED",
+    "direct_official_api": false
+  },
+  "pre_draw_artifact": {
+    "path": "research/weekly_purchase/1252/RESEARCH_SELECTED_LINES_1252_20261127.json",
+    "git_blob_sha": "33d6313347d8652b3ef5d0e0bcb6a558de745570",
+    "artifact_commit_sha": "1fde63b85aff9b3dc65bcb69a9d49284b0467746",
+    "recorded_at_kst": "2026-11-27T13:47:00+09:00",
+    "model": "E054_THREE_LINE_ROLLING_CONCENTRATION_REGIME_v1",
+    "model_blob_sha": "3a660b23fc7b74a474cfbc984e7231f33e16d595",
+    "allocator": "E045 choose_disjoint_ticket",
+    "allocator_blob_sha": "ea74fb93f9e5704810a0d51b9a08b49f29fa3513",
+    "cutoff": 1251,
+    "parameter_search": false,
+    "friday_tuning": false,
+    "no_future_leakage": true,
+    "thursday_freeze_seal": false,
+    "strict_status": "STRICT_FAIL"
+  },
+  "replay": {
+    "current_regime": "LOW",
+    "current_hhi": 0.023200000000000002,
+    "reference_median_hhi": 0.023380555555555554,
+    "reference_hhi_windows": 200,
+    "training_exposure": {
+      "low": 417,
+      "high": 534
+    },
+    "metadata_matches_saved_artifact": true,
+    "exact_three_line_artifact_reproduction": true,
+    "candidate_ranking_array_was_not_preserved": "Recomputed deterministically from frozen model formula and code; the original line artifact itself was preserved and matched exactly.",
+    "artifact_line_values_read_internally_for_postdraw_audit": true,
+    "line_values_emitted_to_user": false
+  },
+  "candidate_stage": {
+    "ranking_universe": 45,
+    "candidate_recall_at_k": [
+      {
+        "k": 10,
+        "winners_retained": 1,
+        "total_winners": 6,
+        "recall": 0.1666666667,
+        "uniform_random_expected_winners": 1.3333333333
+      },
+      {
+        "k": 15,
+        "winners_retained": 2,
+        "total_winners": 6,
+        "recall": 0.3333333333,
+        "uniform_random_expected_winners": 2
+      },
+      {
+        "k": 20,
+        "winners_retained": 2,
+        "total_winners": 6,
+        "recall": 0.3333333333,
+        "uniform_random_expected_winners": 2.6666666667
+      },
+      {
+        "k": 25,
+        "winners_retained": 3,
+        "total_winners": 6,
+        "recall": 0.5,
+        "uniform_random_expected_winners": 3.3333333333
+      },
+      {
+        "k": 30,
+        "winners_retained": 4,
+        "total_winners": 6,
+        "recall": 0.6666666667,
+        "uniform_random_expected_winners": 4
+      }
+    ],
+    "sequential_stage_pool_decomposition": {
+      "pool_size_per_stage": 16,
+      "sequential_stages": 3,
+      "winners_reached_by_at_least_one_stage_pool": 4,
+      "winners_selected_in_final_portfolio": 2,
+      "winners_reached_but_not_selected": 2,
+      "winners_never_reached_by_any_stage_pool": 2
+    }
+  },
+  "portfolio": {
+    "required_lines": 3,
+    "numbers_per_line": 6,
+    "geometry": "PAIRWISE_DISJOINT_UNION18",
+    "line_hit_distribution": [
+      1,
+      1,
+      0
+    ],
+    "max_hit": 1,
+    "any2plus": false,
+    "any3plus": false,
+    "any4plus": false,
+    "any5plus": false,
+    "any6": false,
+    "winning_union_coverage": 2,
+    "bonus_number_included_in_one_line": true,
+    "bonus_prize_condition_met": false
+  },
+  "exact_geometry_matched_null": {
+    "method": "Exact enumeration of all C(45,6)=8,145,060 possible winning sets",
+    "denominator": 8145060,
+    "expected_max_hit": 1.514256248572755,
+    "p_any2plus": 0.47497624326892623,
+    "p_any3plus": 0.07135490714617204,
+    "p_any4plus": 0.004180448026165553,
+    "p_any5plus": 0.00008655553181928678,
+    "p_any6": 3.68321411996965e-7,
+    "expected_union_coverage": 2.4,
+    "probability_union_coverage_exactly_2": 0.32966607980788354,
+    "probability_union_coverage_at_most_2": 0.544415879072714,
+    "two_consecutive_no_any2_probability": 0.2756499451320098,
+    "inferential_warning": "One target only; no confidence interval, block stability, or recurring-edge claim."
+  },
+  "historical_delivery_review": {
+    "target_1251": {
+      "artifact_blob_sha": "9da6f5760367758896f20f8643c771452e7948cd",
+      "line_hit_distribution": [
+        1,
+        1,
+        0
+      ],
+      "max_hit": 1,
+      "any2plus": false,
+      "union_coverage": 2,
+      "purchase_confirmation": "NOT_CONFIRMED"
+    },
+    "target_1252": {
+      "artifact_blob_sha": "33d6313347d8652b3ef5d0e0bcb6a558de745570",
+      "delivery_log_event_present": true,
+      "artifact_commit_sha": "1fde63b85aff9b3dc65bcb69a9d49284b0467746",
+      "actual_chat_display_independently_verified": false,
+      "line_hit_distribution": [
+        1,
+        1,
+        0
+      ],
+      "max_hit": 1,
+      "any2plus": false,
+      "union_coverage": 2,
+      "purchase_confirmation": "NOT_CONFIRMED"
+    },
+    "purchase_registry_confirmed_count": 0
+  },
+  "gate": {
+    "status": "NOT_READY_STRICT_FAIL",
+    "failed_gates": [
+      "latest_e045_evidence_cutoff_mismatch"
+    ],
+    "unevaluated_gates": [
+      "max_hits_adjusted_ci",
+      "any2_adjusted_ci",
+      "any3_adjusted_ci",
+      "winning_union_coverage_adjusted_ci",
+      "any2_positive_50_target_block_share",
+      "prospective_confirmation"
+    ],
+    "ready_file": null,
+    "freeze_seal": false,
+    "prospective_minimum_target_count": null,
+    "prospective_completion_rule": null
+  },
+  "carry_forward": {
+    "h1250_ab": {
+      "prereg_blob_sha": "bcac96aa1a7db5bfb0f4e973ba7fc14a35f2b417",
+      "implementation_blob_sha": "a7a7d7792c7ba84a1c12699f53d8a3f4009d8a66",
+      "workflow_audit_blob_sha": "e4b74fb6453c41c662f32cd1ee0f31b282c1750b",
+      "data_cutoff": 1249,
+      "dispatch_run_found": false,
+      "external_nested_result_found": false,
+      "evidence_class": "HISTORICAL_FIVE_LINE_ONLY_NOT_TRANSFERABLE"
+    },
+    "v54_v86": {
+      "failure_audit_blob_sha": "b8dee6a2fc72a9e01828e1c967622f46b15ca239",
+      "all_strict_fail": true,
+      "v54_final_48_target_any2_delta": -0.10530938384738871
+    },
+    "e043_e049_prospective_gap": {
+      "path": "analysis/prospective_v1/gaps/ROUND_1252.json",
+      "blob_sha": "9d0c2b9d882b3a2572ae7c85206858f8b678ee0c",
+      "status": "INCOMPLETE_GAP_NO_PRE_DRAW_FREEZE",
+      "missing_targets": [
+        1247,
+        1248,
+        1249,
+        1250,
+        1251
+      ],
+      "scope": "SEPARATE_FIVE_LINE_HISTORICAL_BRANCH"
+    },
+    "e085_guard": {
+      "tests_passed": 10,
+      "tests_failed": 0,
+      "integrated_into_delivery_entrypoints": false
+    }
+  },
+  "decisions": {
+    "model_promoted": false,
+    "allocator_promoted": false,
+    "strict_thresholds_changed": false,
+    "random_fallback_used": false,
+    "candidate_values_emitted": false,
+    "purchase_lines_emitted": false,
+    "freeze_or_seal_created": false,
+    "delivery_log_modified": false,
+    "new_delivery_event_appended": false,
+    "purchase_registry_modified": false,
+    "actual_purchase_claimed": false
+  }
+}
