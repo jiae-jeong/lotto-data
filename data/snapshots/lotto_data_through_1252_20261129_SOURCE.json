@@ -1,0 +1,66 @@
+{
+  "record_id": "LOTTO_DATA_SNAPSHOT_1252_20261129",
+  "append_only": true,
+  "generated_at_kst": "2026-11-29T08:25:26+09:00",
+  "canonical_source": {
+    "path": "lotto_data.csv",
+    "git_blob_sha": "be2fa07921a92f335aeb6e715b4f40098e297834",
+    "sha256": "2017cf2b76454011bf11567a40a491311bedcdf6aaf47179beba5cb399c30cb9",
+    "rows": 1251,
+    "cutoff": 1251,
+    "modified": false
+  },
+  "snapshot": {
+    "path": "data/snapshots/lotto_data_through_1252_20261129.csv",
+    "sha256": "404db1c9b3758586e23b8a08dc59886b7c0818ee09bcf8274ffd3d62ea4194c1",
+    "bytes": 43521,
+    "rows": 1252,
+    "round_min": 1,
+    "round_max": 1252,
+    "construction": "Exact original canonical bytes preserved, with only the new 1252 result row appended; no prior row edited or reconstructed."
+  },
+  "target_draw": {
+    "round": 1252,
+    "date": "2026-11-28",
+    "main_numbers": [
+      9,
+      19,
+      23,
+      28,
+      33,
+      44
+    ],
+    "bonus": 43
+  },
+  "provenance": {
+    "direct_official_api_retrieved": false,
+    "official_result_page_directly_retrieved": false,
+    "classification": "SECONDARY_CROSS_CHECKED_OPERATOR_ATTRIBUTED",
+    "sources": [
+      {
+        "publisher": "Yonhap News",
+        "url": "https://www.yna.co.kr/view/AKR20261128051800002",
+        "published_at_kst": "2026-11-28T21:11:00+09:00",
+        "reports_result_attributed_to_Donghaeng_Lottery": true
+      },
+      {
+        "publisher": "Newsis",
+        "url": "https://m.newsis.com/view/NISX20261128_0003887294",
+        "published_at_kst": "2026-11-28T21:11:23+09:00",
+        "reports_result_attributed_to_Donghaeng_Lottery": true
+      }
+    ],
+    "cross_check_agreement": true
+  },
+  "validation": {
+    "data_rows": 1252,
+    "rounds_contiguous": true,
+    "missing_rounds": 0,
+    "duplicate_rounds": 0,
+    "six_distinct_main_numbers_each": true,
+    "main_numbers_in_1_to_45": true,
+    "bonus_valid_and_distinct": true,
+    "blank_interior_line_preserved_from_canonical": true,
+    "canonical_file_modified": false
+  }
+}
