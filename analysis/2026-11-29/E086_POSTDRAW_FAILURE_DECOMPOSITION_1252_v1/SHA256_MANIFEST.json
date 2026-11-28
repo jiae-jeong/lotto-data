@@ -1,0 +1,47 @@
+{
+  "study_id": "E086_POSTDRAW_FAILURE_DECOMPOSITION_1252_v1",
+  "append_only": true,
+  "generated_at_kst": "2026-11-29T08:25:26+09:00",
+  "entries": {
+    "data/snapshots/lotto_data_through_1252_20261129.csv": {
+      "git_blob_sha": "80367b9623e021250c58f197865ecff2b2a128f2",
+      "sha256": "404db1c9b3758586e23b8a08dc59886b7c0818ee09bcf8274ffd3d62ea4194c1",
+      "bytes": 43521
+    },
+    "data/snapshots/lotto_data_through_1252_20261129_SOURCE.json": {
+      "git_blob_sha": "41472ea900fe175281bf84781bce06f6dcfdca1c",
+      "sha256": "944207036a822693d21b971114d901189fd2258b4b8d7cb6fffa52051c8fd6a1",
+      "bytes": 2028
+    },
+    "analysis/2026-11-29/E086_POSTDRAW_FAILURE_DECOMPOSITION_1252_v1/RESULTS.json": {
+      "git_blob_sha": "f1a02bf03747ce2a7ec9982f18945972a5a5af69",
+      "sha256": "5b52ec4793c8bfa6ff790697a252ed8c734b7f8ee4ef89916a473f2864f7f917",
+      "bytes": 7607
+    },
+    "analysis/2026-11-29/E086_POSTDRAW_FAILURE_DECOMPOSITION_1252_v1/REPORT.md": {
+      "git_blob_sha": "78df797bbfbd4e95e74272201251b6edd0b535b5",
+      "sha256": "2d6d2ded59c25ffae4f1ffd3490be2f59cabb1cadb94cc3951beb0f00c45ce0f",
+      "bytes": 4025
+    },
+    "research/weekly_purchase/1252/ERROR_NOTE_RECOMMENDATION_REVIEW_1252_20261129.json": {
+      "git_blob_sha": "8e2a1a83b4f9709c673847b91689ba2445ef6de5",
+      "sha256": "7809e35323cb36f3be8ae62010f472c9411707fcbf317d0500bcb63caed3c0cb",
+      "bytes": 2973
+    },
+    "research/weekly_purchase/1252/E086_COMPLETION_20261129.json": {
+      "git_blob_sha": "3b45c083cad575c5bc507f55fd6c8f5005284fb7",
+      "sha256": "911ea2586873c9cfa71ba13b92aa5aeb4303dda8c2d10f5cb77bdeac8648b5bf",
+      "bytes": 970
+    },
+    "research/daily/2026-11-29_DAILY_RESEARCH_REPORT.md": {
+      "git_blob_sha": "1f7bd52d2517c9e0d65913d398c130132cabef35",
+      "sha256": "f8b594233b5b5cec0c4aae4dc85c6e31d7d8523159831fc0f0bbf88d2ddb2877",
+      "bytes": 3226
+    },
+    "lotto_project_state_2026-11-29.md": {
+      "git_blob_sha": "c8dcc9ce4525b5204402c9905617686c697e37d6",
+      "sha256": "54c63a4723abf1fb0755905e9023593426ae62ea553866c1d90365375325e871",
+      "bytes": 3938
+    }
+  }
+}
