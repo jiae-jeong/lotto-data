@@ -1,0 +1,19 @@
+{
+  "record_type": "APPEND_ONLY_E087_INDEPENDENT_REPRODUCTION_ADDENDUM",
+  "recorded_at_kst": "2026-11-30T08:38:27+09:00",
+  "study_id": "E087_CANDIDATE_MARGIN_REGIME_3LINE_v1",
+  "preregistration_path": "research/weekly_purchase/1253/E087_CANDIDATE_MARGIN_REGIME_PREREG_20261130.json",
+  "preregistration_blob_sha": "67d07b4c786bbe9f013b857c717f85f069022b4a",
+  "independent_reproduction_path": "analysis/2026-11-30/E087_CANDIDATE_MARGIN_REGIME_3LINE_v1/INDEPENDENT_REPRODUCTION.json",
+  "independent_reproduction_git_blob_sha_pending": true,
+  "independent_checker_path": "automation/e087_independent_reproduction_v1.js",
+  "independent_checker_git_blob_sha": "df5410a15afd2482bea788db8a600d0c68b1cc79",
+  "result": "PASS_INDEPENDENT_REPRODUCTION",
+  "targets_recomputed": 652,
+  "exact_target_matches": 652,
+  "mismatches": 0,
+  "note": "The independently simplified consensus algebra reproduced every saved target margin and candidate-recall hit count exactly. This is implementation verification, not new predictive evidence or prospective confirmation.",
+  "strict_gate_changed": false,
+  "promotion": false,
+  "append_only": true
+}
