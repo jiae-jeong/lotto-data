@@ -1,0 +1,51 @@
+{
+  "study_id": "E087_CANDIDATE_MARGIN_REGIME_3LINE_v1",
+  "generated_at_kst": "2026-11-30T08:38:27+09:00",
+  "append_only": true,
+  "source": {
+    "path": "data/snapshots/lotto_data_through_1252_20261129.csv",
+    "sha256": "404db1c9b3758586e23b8a08dc59886b7c0818ee09bcf8274ffd3d62ea4194c1",
+    "git_blob_sha": "80367b9623e021250c58f197865ecff2b2a128f2"
+  },
+  "preregistration": {
+    "path": "research/weekly_purchase/1253/E087_CANDIDATE_MARGIN_REGIME_PREREG_20261130.json",
+    "git_blob_sha": "67d07b4c786bbe9f013b857c717f85f069022b4a"
+  },
+  "runner": {
+    "path": "automation/e087_candidate_margin_regime_v1.js",
+    "git_blob_sha": "0e895afd250ad25fcdf218900de5ec75fdfedc9b"
+  },
+  "outputs": {
+    "analysis/2026-11-30/E087_CANDIDATE_MARGIN_REGIME_3LINE_v1/RESULTS.json": {
+      "git_blob_sha": "9e2e1f96eb5cc1fb87d5fe3e6d746ed94e75d708",
+      "sha256": "c7d87213a4f7dd37e3d3e5c065286f9956aef92f318ab6527d4f1e06b6837aec",
+      "post_write_content_match": true
+    },
+    "analysis/2026-11-30/E087_CANDIDATE_MARGIN_REGIME_3LINE_v1/VERIFICATION.json": {
+      "git_blob_sha": "879f5384f6b916b5632fb6e85fc93c01feaf5fbf",
+      "sha256": "6047482bdcfc4e2ffe9bcb3cd9a2e23449b15583cf9121baacb9a9e0c9538174",
+      "post_write_content_match": true
+    },
+    "analysis/2026-11-30/E087_CANDIDATE_MARGIN_REGIME_3LINE_v1/PER_TARGET_METRICS.csv": {
+      "git_blob_sha": "4019fa5b9339c220913b2ab6371cfac426248a6f",
+      "sha256": "b2bdc2fe32219fdf48c659d703a25363101c50969cf861f366cfb14964306e6d",
+      "post_write_content_match": true
+    },
+    "analysis/2026-11-30/E087_CANDIDATE_MARGIN_REGIME_3LINE_v1/BLOCK_SUMMARY.csv": {
+      "git_blob_sha": "1884ec5331afe6b2d18a4f50382da8990acdc41b",
+      "sha256": "87043ef1155f968b9b32895e7faea4d129b9b4349674a28e9f82837cd835942e",
+      "post_write_content_match": true
+    },
+    "analysis/2026-11-30/E087_CANDIDATE_MARGIN_REGIME_3LINE_v1/REPORT.md": {
+      "git_blob_sha": "c892a4940df1989da48f4a10fc456b6e59937254",
+      "sha256": "67e8a072729c234b23d264e9c84a8e41630b5fdf4101de991f86bf3a243238b4",
+      "post_write_content_match": true
+    },
+    "research/weekly_purchase/1253/E087_COMPLETION_20261130.json": {
+      "git_blob_sha": "94b686b05904a3c67707b0a449a563b57733f14b",
+      "sha256": "876b6f9d17653d485ee5607501193014c52816bc3a3d98e9e5758cae1fddc143",
+      "post_write_content_match": true
+    }
+  },
+  "all_post_write_content_matches": true
+}
