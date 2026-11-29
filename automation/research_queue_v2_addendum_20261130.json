@@ -1,0 +1,29 @@
+{
+  "recorded_at_kst": "2026-11-30T08:38:27+09:00",
+  "append_only": true,
+  "base_queue_path": "automation/research_queue_v2.json",
+  "base_queue_blob_sha": "a830d03dd5bab001eba1b4a35f6830efb3d2d505",
+  "previous_addendum_path": "automation/research_queue_v2_addendum_20261126.json",
+  "previous_addendum_blob_sha": "2704ab7949a3a9cfd84f3e2b7f260fceab9ed226",
+  "new_study": {
+    "id": "E087_CANDIDATE_MARGIN_REGIME_3LINE_v1",
+    "preregistration": "research/weekly_purchase/1253/E087_CANDIDATE_MARGIN_REGIME_PREREG_20261130.json",
+    "preregistration_blob_sha": "67d07b4c786bbe9f013b857c717f85f069022b4a",
+    "runner": "automation/e087_candidate_margin_regime_v1.js",
+    "runner_blob_sha": "0e895afd250ad25fcdf218900de5ec75fdfedc9b",
+    "completion": "research/weekly_purchase/1253/E087_COMPLETION_20261130.json",
+    "status": "COMPLETE_HISTORICAL_DIAGNOSTIC_NO_CANDIDATE_REGIME_EDGE",
+    "question": "Does the frozen consensus TOP30/TOP31 score margin identify target rounds with different candidate recall?",
+    "result": "Training-only median margin; outer 601..1252 high-low candidate_recall@30 difference +0.406 pp, Bonferroni 99% CI [-2.215, +2.959] pp; 8/13 positive full 50-target blocks; no candidate regime evidence, no promotion."
+  },
+  "unresolved_queue_items": {
+    "H1250_A": "SPEC_FROZEN_IMPLEMENTATION_PENDING; historical five-line only; no dispatch/external nested result",
+    "H1250_B": "SPEC_FROZEN_IMPLEMENTATION_PENDING; historical five-line only; no dispatch/external nested result",
+    "E085": "guard regression tests passed; not integrated into delivery entrypoints",
+    "prospective_confirmation": "minimum target count and completion rule remain unspecified; do not invent"
+  },
+  "next_start": {
+    "priority": "Independent reproduction of E087 runner, then a separately preregistered cutoff-1252 three-line allocator/exact-null validation; no reuse of E087 outer outcomes for tuning.",
+    "strict_gate": "Unchanged; target1253 NOT_READY; no candidate display, no purchase lines, no random fallback."
+  }
+}
