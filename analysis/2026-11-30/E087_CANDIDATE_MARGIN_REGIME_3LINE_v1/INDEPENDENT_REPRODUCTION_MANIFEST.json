@@ -1,0 +1,32 @@
+{
+  "study_id": "E087_CANDIDATE_MARGIN_REGIME_3LINE_v1",
+  "append_only": true,
+  "generated_at_kst": "2026-11-30T08:38:27+09:00",
+  "source_sha256": "404db1c9b3758586e23b8a08dc59886b7c0818ee09bcf8274ffd3d62ea4194c1",
+  "source_git_blob_sha": "80367b9623e021250c58f197865ecff2b2a128f2",
+  "runner_git_blob_sha": "0e895afd250ad25fcdf218900de5ec75fdfedc9b",
+  "independent_checker_git_blob_sha": "df5410a15afd2482bea788db8a600d0c68b1cc79",
+  "files": {
+    "analysis/2026-11-30/E087_CANDIDATE_MARGIN_REGIME_3LINE_v1/INDEPENDENT_REPRODUCTION.json": {
+      "git_blob_sha": "ea2ad71854d682a8ebd1e5787dc39ce6dc73bf23",
+      "sha256": "5a8eab4312d9a4148603793b4802bf8591dcd17a9a250f0cc123a36044a5697e",
+      "verified_content_readback": true
+    },
+    "research/weekly_purchase/1253/E087_REPRODUCTION_ADDENDUM_20261130.json": {
+      "git_blob_sha": "cb8734e4e70a05acf4d4a351ecc1bf6927589cb9",
+      "sha256": "94965258feda9cfc30ee02d4df1b8936299be7b944b4874d1820278a93ae3d35",
+      "verified_content_readback": true
+    },
+    "automation/research_queue_v2_addendum_20261130_E087_REPRODUCTION.json": {
+      "git_blob_sha": "5623a362b9d0d84d5b306eff42d5311c17944b19",
+      "sha256": "2782e2ff467867dbdfacf01d42834ee16412d6a023a08ad64ed381640485aabe",
+      "verified_content_readback": true
+    }
+  },
+  "all_files_read_back": true,
+  "independent_reproduction": {
+    "targets": 652,
+    "exact_matches": 652,
+    "mismatches": 0
+  }
+}
