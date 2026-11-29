@@ -1,0 +1,24 @@
+{
+  "recorded_at_kst": "2026-11-30T08:38:27+09:00",
+  "append_only": true,
+  "base_queue_path": "automation/research_queue_v2.json",
+  "base_queue_blob_sha": "a830d03dd5bab001eba1b4a35f6830efb3d2d505",
+  "previous_addendum_path": "automation/research_queue_v2_addendum_20261130.json",
+  "previous_addendum_blob_sha": "8d1cc47cb6c86d9ec987303d91e566104d769867",
+  "study_id": "E087_CANDIDATE_MARGIN_REGIME_3LINE_v1",
+  "independent_reproduction": {
+    "path": "analysis/2026-11-30/E087_CANDIDATE_MARGIN_REGIME_3LINE_v1/INDEPENDENT_REPRODUCTION.json",
+    "checker_path": "automation/e087_independent_reproduction_v1.js",
+    "checker_git_blob_sha": "df5410a15afd2482bea788db8a600d0c68b1cc79",
+    "status": "PASS",
+    "targets": 652,
+    "exact_matches": 652,
+    "mismatches": 0
+  },
+  "next_start": {
+    "priority": "Begin a separately preregistered cutoff-1252 three-line allocator validation with exact geometry-matched null, matched random, nested/rolling evaluation, Bonferroni-adjusted moving-block intervals, 50-target stability and strict gate unchanged.",
+    "no_reuse_of_e087_outer_outcomes_for_tuning": true,
+    "prospective_confirmation_rule": "Unspecified in MASTER; do not invent.",
+    "strict_gate": "Target 1253 NOT_READY; no candidate values, TOP30, core/tail or purchase lines; no random fallback."
+  }
+}
