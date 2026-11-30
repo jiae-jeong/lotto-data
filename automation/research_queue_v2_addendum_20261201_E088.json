@@ -1,0 +1,28 @@
+{
+  "recorded_at_kst": "2026-12-01T08:20:09+09:00",
+  "append_only": true,
+  "base_queue_path": "automation/research_queue_v2.json",
+  "base_queue_blob_sha": "a830d03dd5bab001eba1b4a35f6830efb3d2d505",
+  "previous_addendum_path": "automation/research_queue_v2_addendum_20261130_E087_REPRODUCTION.json",
+  "previous_addendum_blob_sha": "5623a362b9d0d84d5b306eff42d5311c17944b19",
+  "new_study": {
+    "id": "E088_TOP30_FIXED_BANK_THREE_LINE_ALLOCATOR_v1",
+    "preregistration_blob_sha": "b63f026f62eb1ab73371c7ee7155272863377e5d",
+    "runner_blob_sha": "3a714ff784165185a7a1b82fa468a1719ed6e8f0",
+    "status": "COMPLETE_HISTORICAL_DIAGNOSTIC_STRICT_FAIL",
+    "target_range": "401..1252",
+    "targets": 852,
+    "strict_historical_gate_pass": false,
+    "any2_positive_50_target_block_share": 0.3888888888888889
+  },
+  "unresolved": {
+    "H1250_A": "FROZEN_FIVE_LINE_SPEC_IMPLEMENTATION_PENDING_NO_DISPATCH_OR_EXTERNAL_NESTED_RESULT",
+    "H1250_B": "FROZEN_FIVE_LINE_SPEC_IMPLEMENTATION_PENDING_NO_DISPATCH_OR_EXTERNAL_NESTED_RESULT",
+    "prospective_confirmation": "MINIMUM_TARGET_COUNT_AND_COMPLETION_RULE_UNSPECIFIED_DO_NOT_INVENT",
+    "E085": "TESTED_BUT_NOT_INTEGRATED_IN_DELIVERY_ENTRYPOINTS"
+  },
+  "next_start": {
+    "priority": "No historical retuning from E088. Continue only with a new independently preregistered hypothesis or operational validation. Keep target1253 NOT_READY.",
+    "strict_gate": "Unchanged; no candidate values, TOP30, core/tail or purchase lines; no random fallback."
+  }
+}
