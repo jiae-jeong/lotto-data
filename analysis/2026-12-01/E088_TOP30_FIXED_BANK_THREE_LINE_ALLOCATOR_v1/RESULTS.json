@@ -1,0 +1,236 @@
+{
+  "study_id": "E088_TOP30_FIXED_BANK_THREE_LINE_ALLOCATOR_v1",
+  "evidence_class": "HISTORICAL_CUTOFF_SAFE_ROLLING_DIAGNOSTIC_NOT_CLEAN_HOLDOUT_NOT_PROSPECTIVE",
+  "data": {
+    "path": "data/snapshots/lotto_data_through_1252_20261129.csv",
+    "cutoff": 1252,
+    "rows": 1252,
+    "sha256": "404db1c9b3758586e23b8a08dc59886b7c0818ee09bcf8274ffd3d62ea4194c1",
+    "git_blob_sha": "80367b9623e021250c58f197865ecff2b2a128f2"
+  },
+  "target_range": [
+    401,
+    1252
+  ],
+  "targets": 852,
+  "candidate_stage": {
+    "top_k": {
+      "10": {
+        "observed_recall": 0.21654929577464752,
+        "exact_uniform_expectation": 0.2222222222222222,
+        "delta": -0.005672926447574295,
+        "adjusted_ci": [
+          -0.01995305164319244,
+          0.006064162754303591
+        ]
+      },
+      "15": {
+        "observed_recall": 0.32570422535211246,
+        "exact_uniform_expectation": 0.3333333333333333,
+        "delta": -0.007629107981220658,
+        "adjusted_ci": [
+          -0.02386541471048518,
+          0.004890453834115808
+        ]
+      },
+      "20": {
+        "observed_recall": 0.43035993740219136,
+        "exact_uniform_expectation": 0.4444444444444444,
+        "delta": -0.014084507042253532,
+        "adjusted_ci": [
+          -0.031103286384976402,
+          0.0007824726134585376
+        ]
+      },
+      "25": {
+        "observed_recall": 0.5491001564945234,
+        "exact_uniform_expectation": 0.5555555555555556,
+        "delta": -0.006455399061032902,
+        "adjusted_ci": [
+          -0.024843505477308337,
+          0.007824726134585238
+        ]
+      },
+      "30": {
+        "observed_recall": 0.6606025039123632,
+        "exact_uniform_expectation": 0.6666666666666666,
+        "delta": -0.0060641627543035655,
+        "adjusted_ci": [
+          -0.02406103286384978,
+          0.009194053208137746
+        ]
+      }
+    },
+    "mean_bank_hits": 3.9636150234741785,
+    "mean_allocator_excluded_bank_hits": 1.6032863849765258
+  },
+  "portfolio_stage": {
+    "geometry": {
+      "lines": 3,
+      "numbers_per_line": 6,
+      "pairwise_disjoint": true,
+      "union_size": 18,
+      "overlap_distribution": {
+        "all_pairs_zero": true,
+        "pair_count_per_target": 3
+      }
+    },
+    "metrics": {
+      "max_hits": {
+        "observed_mean": 1.4894366197183098,
+        "exact_null": 1.514256248572755,
+        "delta_mean": -0.024819628854445212,
+        "adjusted_ci": [
+          -0.07881023918308457,
+          0.03738694391550689
+        ],
+        "lower_bound_gt_zero": false
+      },
+      "any2": {
+        "observed_mean": 0.4706572769953052,
+        "exact_null": 0.47497624326892623,
+        "delta_mean": -0.004318966273621185,
+        "adjusted_ci": [
+          -0.04539877848019419,
+          0.04497680837426588
+        ],
+        "lower_bound_gt_zero": false
+      },
+      "any3": {
+        "observed_mean": 0.06103286384976526,
+        "exact_null": 0.07135490714617204,
+        "delta_mean": -0.010322043296407101,
+        "adjusted_ci": [
+          -0.026753968179036292,
+          0.0072835905064102
+        ],
+        "lower_bound_gt_zero": false
+      },
+      "winning_union_coverage": {
+        "observed_mean": 2.3603286384976525,
+        "exact_null": 2.4000000000000017,
+        "delta_mean": -0.03967136150234936,
+        "adjusted_ci": [
+          -0.14530516431925217,
+          0.05892018779342656
+        ],
+        "lower_bound_gt_zero": false
+      }
+    },
+    "any2_positive_50_target_block_share": 0.3888888888888889,
+    "positive_blocks": 7,
+    "total_blocks": 18,
+    "block_lengths": [
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      2
+    ],
+    "max_hit_distribution": [
+      36,
+      415,
+      349,
+      52,
+      0,
+      0,
+      0
+    ],
+    "union_coverage_distribution": [
+      36,
+      135,
+      316,
+      235,
+      111,
+      19,
+      0
+    ]
+  },
+  "matched_random": {
+    "max_hits": {
+      "observed_minus_conditional_random": -0.01423122065727569,
+      "adjusted_ci": [
+        -0.05589788732394235,
+        0.03911384976525954
+      ]
+    },
+    "any2": {
+      "observed_minus_conditional_random": 0.0031690140845068208,
+      "adjusted_ci": [
+        -0.03027190923317706,
+        0.046116979655711945
+      ]
+    },
+    "any3": {
+      "observed_minus_conditional_random": -0.0070129107981221055,
+      "adjusted_ci": [
+        -0.022466744913927996,
+        0.011296948356807505
+      ]
+    },
+    "winning_union_coverage": {
+      "observed_minus_conditional_random": -0.014563771517994005,
+      "adjusted_ci": [
+        -0.08272691705790014,
+        0.072173317683884
+      ]
+    }
+  },
+  "matched_random_portfolio_count": 102240,
+  "exact_geometry_matched_null": {
+    "metrics": {
+      "max_hits": 1.514256248572755,
+      "any2": 0.47497624326892623,
+      "any3": 0.07135490714617204,
+      "any4": 0.004180448026165555,
+      "any5": 0.00008655553181928678,
+      "any6": 3.68321411996965e-7,
+      "winning_union_coverage": 2.4000000000000017
+    },
+    "max_hit_distribution": [
+      0.03634227372174054,
+      0.48868148300933334,
+      0.403621336122754,
+      0.06717445912000646,
+      0.004093892494346266,
+      0.00008618721040728982,
+      3.68321411996965e-7
+    ],
+    "probability_sum": 0.9999999999999999
+  },
+  "strict_historical_gate_pass": false,
+  "prospective_confirmation": {
+    "required": true,
+    "minimum_target_count": null,
+    "completion_rule": null,
+    "status": "UNSPECIFIED_IN_POLICY"
+  },
+  "strict_pass_ready": false,
+  "promotion": false,
+  "purchase_lines_generated": false,
+  "candidate_values_emitted": false,
+  "random_fallback": false,
+  "verification": {
+    "cutoff_violations": 0,
+    "geometry_violations": 0,
+    "candidate_bank_violations": 0,
+    "targets": 852,
+    "random_portfolios": 102240,
+    "bootstrap_replicates": 4000,
+    "block_length": 50,
+    "final_remainder_included": true
+  }
+}
