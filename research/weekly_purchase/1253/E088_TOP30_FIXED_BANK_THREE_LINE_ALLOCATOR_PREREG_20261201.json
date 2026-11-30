@@ -1,0 +1,157 @@
+{
+  "study_id": "E088_TOP30_FIXED_BANK_THREE_LINE_ALLOCATOR_v1",
+  "registered_at_kst": "2026-12-01T08:20:09+09:00",
+  "registration_status": "FROZEN_BEFORE_EVALUATION",
+  "target_round": 1253,
+  "target_data_cutoff": 1252,
+  "policy_id": "WEEKLY_THREE_LINE_POLICY_1251_PLUS",
+  "evidence_class": "HISTORICAL_CUTOFF_SAFE_ROLLING_DIAGNOSTIC_NOT_CLEAN_HOLDOUT_NOT_PROSPECTIVE",
+  "research_question": "With the E054 rolling-concentration posterior ranker held fixed, does restricting the candidate stage to its pre-target TOP30 and applying one corrected E045 structure allocator produce a three-line union18 portfolio that improves on the exact geometry-matched null, and does it add value over random allocation conditional on the same TOP30 bank?",
+  "novelty": "This is a three-line candidate-bank/allocator separation study. It is not H1250-A/B (five-line historical studies), E060 (repartitioning an already fixed union18), E079 (E045 structural objective versus score-only under sequential top16 pools), or E087 (candidate margin regime). Candidate ranking is frozen as E054; the new restriction to a fixed TOP30 bank and conditional matched-random allocator comparison are the single registered axis.",
+  "source": {
+    "path": "data/snapshots/lotto_data_through_1252_20261129.csv",
+    "cutoff": 1252,
+    "rows": 1252,
+    "sha256": "404db1c9b3758586e23b8a08dc59886b7c0818ee09bcf8274ffd3d62ea4194c1",
+    "git_blob_sha": "80367b9623e021250c58f197865ecff2b2a128f2"
+  },
+  "frozen_components": {
+    "candidate_model": "E054_THREE_LINE_ROLLING_CONCENTRATION_REGIME_v1",
+    "candidate_model_prereg_path": "research/weekly_purchase/1251/E054_THREE_LINE_ROLLING_CONCENTRATION_REGIME_PREREG_20261116.json",
+    "candidate_model_prereg_blob_sha": "e58c8cd0162709a0eeaa1b6c8b69d712a2bd1356",
+    "candidate_model_runner_path": "automation/three_line_rolling_concentration_regime_e054_v1.py",
+    "candidate_model_runner_blob_sha": "3a660b23fc7b74a474cfbc984e7231f33e16d595",
+    "allocator_reference_path": "automation/three_line_research_1251_v1.py",
+    "allocator_reference_blob_sha": "ea74fb93f9e5704810a0d51b9a08b49f29fa3513",
+    "allocator_corrected_reference_path": "automation/three_line_research_1251_e075_corrected_v2.py",
+    "allocator_corrected_reference_blob_sha": "c4c8a97f2aa0ca2f98f84f79e07f54278bd1e3e6",
+    "runner_path": "automation/e088_top30_fixed_bank_three_line_allocator_v1.js",
+    "runner_blob_sha": "6f341de6ff730d132683611bf8f825d3432c2863",
+    "runner_commit_sha": "1dea4225c078368ed34f79880e9e93e70ea711f1"
+  },
+  "design": {
+    "target_rounds": "401..1252 inclusive",
+    "target_count": 852,
+    "training_cutoff_rule": "For each target t, HHI, regime, exposure, success counts, posterior scores and TOP30 are computed from draws through t-1 only. The target outcome is read only after candidate bank and portfolio are fixed.",
+    "candidate_stage": {
+      "score": "E054 unchanged: (success[regime,n]+6)/(regime_exposure+45)",
+      "regime": "HIGH when HHI of main-number counts in t-100..t-1 is >= median of up to 200 earlier valid rolling-100-draw HHI windows ending t-300..t-101; otherwise LOW.",
+      "training_outcomes": "u=301..t-1; each outcome u is assigned its regime from data through u-1.",
+      "ranking": "score descending, then number ascending",
+      "candidate_bank": "exactly TOP30 from all 45 numbers; fixed before allocator",
+      "metrics": [
+        "candidate_recall@10",
+        "candidate_recall@15",
+        "candidate_recall@20",
+        "candidate_recall@25",
+        "candidate_recall@30"
+      ]
+    },
+    "allocator": {
+      "id": "E088_TOP30_E045_CORRECTED_v1",
+      "input": "The exact TOP30 bank from the candidate stage; no additions, removals or re-ranking.",
+      "per_line_pool": "Top 16 currently unused bank members in E054 score order.",
+      "line_count": 3,
+      "numbers_per_line": 6,
+      "geometry": "pairwise-disjoint; union18",
+      "objective": "sum(score) - 0.022*abs(odd_count-3) - 0.020*abs(count_at_most_22-3) - 0.010*max(0,consecutive_pairs-2) + 0.004*occupied_decade_bands",
+      "objective_order": "Sort each candidate six-number subset ascending before consecutive-pair calculation and lexicographic tie-break, per corrected E075 implementation.",
+      "tie_break": "lexicographically lower sorted six-number ticket",
+      "selection_randomness": false,
+      "variants": 1,
+      "parameter_search": false
+    },
+    "evaluation": "Single fixed rolling walk-forward; no adaptive hyperparameter/model selection, so nested selector stage is not applicable. No E087 outer outcome is used for tuning."
+  },
+  "comparator": {
+    "exact_geometry_matched_null": {
+      "geometry": "three pairwise-disjoint six-number tickets, union18",
+      "mean_max_hit": 1.514256248572755,
+      "p_any2": 0.47497624326892623,
+      "p_any3": 0.07135490714617204,
+      "p_any4": 0.004180448026165553,
+      "p_any5": 0.00008655553181928678,
+      "p_any6": 3.68321411996965e-7,
+      "expected_union_coverage": 2.4,
+      "draw_space": "C(45,6)=8,145,060"
+    },
+    "conditional_matched_random": {
+      "portfolios_per_target": 120,
+      "method": "Uniformly sample 18 distinct members from the same pre-target TOP30 bank, then uniformly shuffle and partition into three ordered six-number lines; preserves candidate bank and union18 geometry.",
+      "seed_rule": "xorshift32 seed = (20261201088 + target_round*1009) mod 2^32",
+      "random_selection_not_used_for_model": true
+    }
+  },
+  "inference": {
+    "strict_metrics": [
+      "max_hits",
+      "any2",
+      "any3",
+      "winning_union_coverage"
+    ],
+    "family_alpha": 0.05,
+    "alpha_per_metric": 0.0125,
+    "ci": "Two-sided percentile moving-block bootstrap of per-target deltas versus exact geometry-matched null; 4,000 replicates; 50-target moving blocks; final remainder block retained.",
+    "bootstrap_seed_rule": "20261201088 + metric_index*9001; metric order max_hits, any2, any3, winning_union_coverage",
+    "candidate_recall_family": {
+      "family_alpha": 0.05,
+      "family_size": 5,
+      "alpha_per_k": 0.01
+    },
+    "candidate_recall_seed_rule": "20261202088 + K_index*9001",
+    "matched_random_seed_rule": "20261203088 + metric_index*9001",
+    "block_stability": "Non-overlapping consecutive 50-target blocks; retain and include final remainder in denominator and report separately.",
+    "any2_positive_block_share_min": 0.65,
+    "no_threshold_relaxation": true,
+    "no_alpha_change": true,
+    "no_block_length_change": true,
+    "no_comparator_change": true
+  },
+  "contamination": {
+    "previously_inspected_live_history_rounds": [
+      1244,
+      1245,
+      1246,
+      1247,
+      1248,
+      1249,
+      1250,
+      1251,
+      1252
+    ],
+    "clean_holdout": false,
+    "prospective_confirmation": false,
+    "prospective_minimum_target_count": null,
+    "prospective_completion_rule": null,
+    "note": "Historical targets 401..1252 are diagnostic only; all are previously observed. Do not describe them as untouched or prospective."
+  },
+  "decision_rules": {
+    "strict_historical_pass": "All four adjusted CI lower bounds strictly >0 AND any2-positive non-overlapping 50-target block share >=0.65 AND no leakage/geometry violations.",
+    "strict_pass_ready": "Cannot be claimed without a separately specified and satisfied prospective confirmation minimum and completion rule; both remain unspecified in MASTER.",
+    "if_fail": "Preserve failure; no tuning or rerun with altered thresholds; select a genuinely independent future research question.",
+    "no_promotion": true,
+    "no_candidate_values_output": true,
+    "no_TOP30_output": true,
+    "no_core_tail_output": true,
+    "no_purchase_lines_output": true,
+    "no_random_fallback": true,
+    "no_delivery_event": true
+  },
+  "outputs": [
+    "analysis/2026-12-01/E088_TOP30_FIXED_BANK_THREE_LINE_ALLOCATOR_v1/RESULTS.json",
+    "analysis/2026-12-01/E088_TOP30_FIXED_BANK_THREE_LINE_ALLOCATOR_v1/PER_TARGET_METRICS.csv",
+    "analysis/2026-12-01/E088_TOP30_FIXED_BANK_THREE_LINE_ALLOCATOR_v1/MATCHED_RANDOM_SUMMARY.csv",
+    "analysis/2026-12-01/E088_TOP30_FIXED_BANK_THREE_LINE_ALLOCATOR_v1/BLOCK_SUMMARY.csv",
+    "analysis/2026-12-01/E088_TOP30_FIXED_BANK_THREE_LINE_ALLOCATOR_v1/VERIFICATION.json",
+    "analysis/2026-12-01/E088_TOP30_FIXED_BANK_THREE_LINE_ALLOCATOR_v1/REPORT.md",
+    "analysis/2026-12-01/E088_TOP30_FIXED_BANK_THREE_LINE_ALLOCATOR_v1/SHA256_MANIFEST.json",
+    "research/weekly_purchase/1253/E088_COMPLETION_20261201.json"
+  ],
+  "guardrails": [
+    "Do not use the target draw before fixing its TOP30 bank and three-line portfolio.",
+    "No candidate numbers, TOP30, core/tail or purchase lines in outputs or user-facing report.",
+    "No threshold, alpha, block length, score, objective or seed changes after evaluation.",
+    "Do not convert H1250 five-line evidence into three-line evidence.",
+    "No delivery event and no purchase confirmation mutation."
+  ]
+}
