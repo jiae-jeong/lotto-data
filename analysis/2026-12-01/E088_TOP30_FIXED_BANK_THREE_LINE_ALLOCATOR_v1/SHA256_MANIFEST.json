@@ -1,0 +1,15 @@
+{
+  "algorithm": "SHA-256",
+  "files": {
+    "RESULTS.json": "a9f4a5664afcd9d7fde22065ca250d4577102cf1a1ac7589df45442a23eeb6a3",
+    "PER_TARGET_METRICS.csv": "cff67cc33cc727d59be21eae439ed6c968d8596ddb9e3a6d9f6ac979b6936d4f",
+    "MATCHED_RANDOM_SUMMARY.csv": "95273097678e3b5596488a15c8c8823c84b3e4550b0949944882b6b11a75d7e4",
+    "BLOCK_SUMMARY.csv": "e9f8d293551b3458b11926cc07fc588f7e67d0bc735c2fb8e1270eae451fa7d3",
+    "VERIFICATION.json": "c8a4bdce88518956efae4cdedcc39dab9937bbffe4bfbe1c23f45aba271b2cf1",
+    "REPORT.md": "1a8774a6582884be5a66c4e249ea9ae9f2773d75946482652f1513074e757237"
+  },
+  "runner_blob_sha": "3a714ff784165185a7a1b82fa468a1719ed6e8f0",
+  "prereg_blob_sha": "b63f026f62eb1ab73371c7ee7155272863377e5d",
+  "repair_addendum_blob_sha": "75375e9ec79b33e5a5c03593e1c5d6907c0bc6d2",
+  "source_sha256": "404db1c9b3758586e23b8a08dc59886b7c0818ee09bcf8274ffd3d62ea4194c1"
+}
