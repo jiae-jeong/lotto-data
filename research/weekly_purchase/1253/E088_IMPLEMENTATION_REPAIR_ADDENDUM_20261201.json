@@ -1,0 +1,29 @@
+{
+  "record_type": "APPEND_ONLY_E088_PREEXECUTION_PRNG_REPAIR",
+  "recorded_at_kst": "2026-12-01T08:20:09+09:00",
+  "study_id": "E088_TOP30_FIXED_BANK_THREE_LINE_ALLOCATOR_v1",
+  "original_preregistration_path": "research/weekly_purchase/1253/E088_TOP30_FIXED_BANK_THREE_LINE_ALLOCATOR_PREREG_20261201.json",
+  "original_preregistration_blob_sha": "b63f026f62eb1ab73371c7ee7155272863377e5d",
+  "original_runner_path": "automation/e088_top30_fixed_bank_three_line_allocator_v1.js",
+  "original_runner_blob_sha": "6f341de6ff730d132683611bf8f825d3432c2863",
+  "correction_reason": "Pre-execution source review found modulo-reduction in integer random index selection. This can introduce a tiny finite-state modulo bias and is inconsistent with the preregistered uniform matched-random and bootstrap start selection.",
+  "corrected_runner_path": "automation/e088_top30_fixed_bank_three_line_allocator_v2.js",
+  "corrected_runner_blob_sha": "3a714ff784165185a7a1b82fa468a1719ed6e8f0",
+  "corrected_runner_commit_sha": "a4897a383799fa903c06b5a6496bc1858fd68ddc",
+  "correction": "Use xorshift32 output with rejection sampling for each bounded integer draw in both matched-random shuffles and moving-block bootstrap start indices.",
+  "impact": {
+    "candidate_model_changed": false,
+    "candidate_bank_changed": false,
+    "allocator_objective_changed": false,
+    "target_range_changed": false,
+    "comparator_changed": false,
+    "random_seed_rules_changed": false,
+    "bootstrap_design_changed": false,
+    "strict_thresholds_changed": false,
+    "evaluation_started_before_correction": false,
+    "any_results_observed": false,
+    "preregistration_design_changed": false
+  },
+  "execution_authority": "Use corrected v2 runner only. Preserve v1 source and its preregistration hash as immutable history.",
+  "append_only": true
+}
