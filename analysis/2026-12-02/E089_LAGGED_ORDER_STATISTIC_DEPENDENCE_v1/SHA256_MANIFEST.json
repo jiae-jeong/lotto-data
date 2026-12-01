@@ -1,0 +1,36 @@
+{
+  "study_id": "E089_LAGGED_ORDER_STATISTIC_DEPENDENCE_v1",
+  "source": {
+    "path": "data/snapshots/lotto_data_through_1252_20261129.csv",
+    "sha256": "404db1c9b3758586e23b8a08dc59886b7c0818ee09bcf8274ffd3d62ea4194c1",
+    "git_blob_sha": "80367b9623e021250c58f197865ecff2b2a128f2"
+  },
+  "preregistration": {
+    "path": "research/weekly_purchase/1253/E089_LAGGED_ORDER_STATISTIC_DEPENDENCE_PREREG_20261202.json",
+    "git_blob_sha": "4f990f48d18926451af7c57e5cad1ec8f1d16592"
+  },
+  "runner": {
+    "path": "automation/e089_lagged_order_statistic_dependence_v1.js",
+    "git_blob_sha": "d51a2b453907bbc801eb23c6dbc2329f713fe02d",
+    "sha256": "d8718a978128be03b98ff28b4436aaf34026e299cef3dc7b41a7efe4f32abb55"
+  },
+  "outputs": {
+    "analysis/2026-12-02/E089_LAGGED_ORDER_STATISTIC_DEPENDENCE_v1/RESULTS.json": {
+      "git_blob_sha": "dc4ab5e4e4766caa39a48b15fb1c53c7913ee3ed",
+      "sha256": "6162f0259263f7cec288065d72ac8d18e81fbd5469c4b915f2966859d2cc47ae"
+    },
+    "analysis/2026-12-02/E089_LAGGED_ORDER_STATISTIC_DEPENDENCE_v1/BLOCK_SUMMARY.csv": {
+      "git_blob_sha": "5563f319590110ae8841e33d1899c5b7c5b04365",
+      "sha256": "7abaa4729e7347667f8184a7ee7b57311ce7c6cbaf29104e2f3c52b999c77693"
+    },
+    "analysis/2026-12-02/E089_LAGGED_ORDER_STATISTIC_DEPENDENCE_v1/VERIFICATION.json": {
+      "git_blob_sha": "09858f7d864f2e6e1a5b56ce5400e622d9145d56",
+      "sha256": "d0771fcd8e7d011efe62a9b674efb2d5444cfa2f849425d9753fa30fc241a599"
+    },
+    "analysis/2026-12-02/E089_LAGGED_ORDER_STATISTIC_DEPENDENCE_v1/REPORT.md": {
+      "git_blob_sha": "5168440ca5d539c5d2c28ade1867e7a657e32233",
+      "sha256": "316d8c45f3cf6adcd723f1a542df40d99dea30dee8b242bceaeecffb2f9079a4"
+    }
+  },
+  "append_only": true
+}
