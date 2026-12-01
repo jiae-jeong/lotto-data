@@ -1,0 +1,44 @@
+{
+  "record_id": "DAILY_MASTER_FRESHNESS_FAILURE_20261202_RUN_46685301030",
+  "recorded_at_kst": "2026-12-02T08:16:52+09:00",
+  "append_only": true,
+  "workflow": {
+    "name": "daily-lotto-master-v5",
+    "run_id": 46685301030,
+    "run_url": "https://github.com/jiae-jeong/lotto-data/actions/runs/46685301030",
+    "head_sha": "ea5d242d211451d0c8d478844e28f200dc4a853e",
+    "created_at_utc": "2026-12-01T15:57:17Z",
+    "created_at_kst": "2026-12-02T00:57:17+09:00",
+    "conclusion": "failure"
+  },
+  "executed_steps": {
+    "compile_and_policy_tests": "PASS",
+    "unit_tests_passed": 9,
+    "unit_tests_failed": 0,
+    "data_freshness_guard": "FAIL",
+    "failure_message": "STALE_DATASET: latest=1251, expected_completed_at_least=1252, next_round=1252, no_verified_recovery_row=true",
+    "full_daily_master": "SKIPPED",
+    "candidate_recall": "SKIPPED",
+    "protocol_recovery_and_audit": "SKIPPED",
+    "strict_model_validation": "SKIPPED"
+  },
+  "root_cause": {
+    "canonical_path": "lotto_data.csv",
+    "canonical_cutoff": 1251,
+    "guard_source_path": "automation/data_freshness_guard.py",
+    "guard_reads_only_canonical": true,
+    "verified_snapshot_path": "data/snapshots/lotto_data_through_1252_20261129.csv",
+    "snapshot_cutoff": 1252,
+    "snapshot_rows": 1252,
+    "snapshot_sha256": "404db1c9b3758586e23b8a08dc59886b7c0818ee09bcf8274ffd3d62ea4194c1",
+    "snapshot_git_blob_sha": "80367b9623e021250c58f197865ecff2b2a128f2",
+    "snapshot_metadata_verified": true,
+    "canonical_unchanged_by_design": true
+  },
+  "interpretation": "The workflow's stale-data signal is caused by the guard's single-file input choice, not by absence of a verified 1252 snapshot. Simply relaxing the guard would be unsafe because downstream scripts also read lotto_data.csv and would still compute at cutoff 1251.",
+  "_recommended_correction": "Add a fail-closed runtime overlay step that verifies snapshot SHA-256, byte count, row count, contiguous rounds, number validity, canonical Git blob/prefix, and source provenance; backs up canonical lotto_data.csv; overlays the verified snapshot only in the ephemeral runner workspace; runs freshness and downstream MASTER; restores canonical before any commit and via an always() cleanup; add regression tests proving canonical remains unchanged.",
+  "production_patch_applied": false,
+  "canonical_file_modified": false,
+  "workflow_schedule_changed": false,
+  "model_or_strict_gate_changed": false
+}
