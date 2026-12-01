@@ -1,0 +1,413 @@
+{
+  "study_id": "E089_LAGGED_ORDER_STATISTIC_DEPENDENCE_v1",
+  "status": "COMPLETE_HISTORICAL_EXCHANGEABILITY_DIAGNOSTIC_NO_DETECTABLE_LINEAR_LAG1_DEPENDENCE",
+  "evidence_class": "HISTORICAL_EXCHANGEABILITY_DIAGNOSTIC_NOT_PREDICTIVE_NOT_PROSPECTIVE",
+  "target_round": 1253,
+  "target_data_cutoff": 1252,
+  "preregistration": {
+    "path": "research/weekly_purchase/1253/E089_LAGGED_ORDER_STATISTIC_DEPENDENCE_PREREG_20261202.json",
+    "git_blob_sha": "4f990f48d18926451af7c57e5cad1ec8f1d16592"
+  },
+  "runner": {
+    "path": "automation/e089_lagged_order_statistic_dependence_v1.js",
+    "git_blob_sha": "d51a2b453907bbc801eb23c6dbc2329f713fe02d",
+    "sha256": "d8718a978128be03b98ff28b4436aaf34026e299cef3dc7b41a7efe4f32abb55"
+  },
+  "data": {
+    "path": "data/snapshots/lotto_data_through_1252_20261129.csv",
+    "rows": 1252,
+    "round_min": 1,
+    "round_max": 1252,
+    "cutoff": 1252,
+    "sha256": "404db1c9b3758586e23b8a08dc59886b7c0818ee09bcf8274ffd3d62ea4194c1",
+    "sha256_recomputed_in_available_runtime": true,
+    "git_blob_sha": "80367b9623e021250c58f197865ecff2b2a128f2",
+    "bytes": 43521,
+    "source_metadata_path": "data/snapshots/lotto_data_through_1252_20261129_SOURCE.json",
+    "source_metadata_git_blob_sha": "41472ea900fe175281bf84781bce06f6dcfdca1c"
+  },
+  "integrity": {
+    "rounds_contiguous": true,
+    "missing_rounds": 0,
+    "duplicate_rounds": 0,
+    "invalid_main_rows": 0,
+    "invalid_bonus_rows": 0,
+    "blank_physical_lines_ignored": 2,
+    "canonical_lotto_data_csv_modified": false,
+    "future_leakage_applicable": false,
+    "source_sha256_matches_metadata": true,
+    "source_git_blob_matches_metadata": true
+  },
+  "execution": {
+    "runtime": "available V8 JavaScript isolate",
+    "native_node_runner_executed": false,
+    "permutations": 9999,
+    "seed": 20261202089,
+    "prng": "xorshift32 with rejection-sampled bounded integers and Fisher-Yates",
+    "randomization_reproduced_from_frozen_spec": true
+  },
+  "statistic": {
+    "description": "maximum absolute Pearson correlation among 36 lag-1 cross-correlations between the six sorted order-statistic positions of draw t and draw t+1",
+    "number_of_correlations": 36,
+    "draw_vectors": 1252,
+    "lag_pairs": 1251
+  },
+  "observed": {
+    "max_abs_correlation": 0.05372895252309355,
+    "max_pair": {
+      "previous_sorted_position": 3,
+      "next_sorted_position": 5,
+      "correlation": 0.05372895252309355
+    },
+    "lag1_correlation_matrix": [
+      [
+        -0.028368881965157917,
+        -0.03074171905253895,
+        -0.008645766395966394,
+        -0.03312385515759719,
+        0.001279164971542094,
+        0.017591210310095376
+      ],
+      [
+        0.0036630595476974045,
+        0.0095527963267538,
+        0.01971622599998683,
+        0.00006979724855369341,
+        0.03373975629205256,
+        -0.00479863652329164
+      ],
+      [
+        0.03341999803588593,
+        0.007331392702646845,
+        0.02390866746164358,
+        0.008332000171280905,
+        0.05372895252309355,
+        0.013137029052111534
+      ],
+      [
+        0.03754873844604035,
+        0.005828890703979906,
+        0.004636750019138513,
+        -0.0032043918677646978,
+        0.0368046076184187,
+        0.006792468835882246
+      ],
+      [
+        0.02121400322713969,
+        -0.013928478494744724,
+        -0.008294472853341889,
+        -0.016518260096888452,
+        0.002301452407917373,
+        -0.0043111686464122655
+      ],
+      [
+        0.021168386278226634,
+        -0.00038673365617723256,
+        -0.0035407014858700706,
+        -0.011192217854172005,
+        -0.019672493767757378,
+        -0.02284038142146427
+      ]
+    ],
+    "maxT_adjusted_p_matrix": [
+      [
+        0.9987,
+        0.996,
+        1,
+        0.9898,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        0.9871,
+        1
+      ],
+      [
+        0.9887,
+        1,
+        0.9994,
+        1,
+        0.6347,
+        1
+      ],
+      [
+        0.9646,
+        1,
+        1,
+        1,
+        0.9714,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0.9997
+      ]
+    ],
+    "global_maxT_p": 0.6347
+  },
+  "null_distribution": {
+    "max_statistic_exceedances": 6346,
+    "permutations": 9999,
+    "global_maxT_p": 0.6347,
+    "q95": 0.0864052555864707,
+    "q99": 0.10118815666005819,
+    "monte_carlo_p_resolution": 0.0001,
+    "alpha": 0.05
+  },
+  "blocks": {
+    "rule": "non-overlapping 50-draw blocks; final 2-draw remainder retained and marked too short",
+    "complete_50_draw_blocks": 25,
+    "final_remainder": {
+      "start_round": 1251,
+      "end_round": 1252,
+      "target_count": 2,
+      "status": "TOO_SHORT"
+    },
+    "complete_block_max_abs_lag1_cross_rank_correlation": [
+      {
+        "start_round": 1,
+        "end_round": 50,
+        "max_abs_correlation": 0.32530661347271617
+      },
+      {
+        "start_round": 51,
+        "end_round": 100,
+        "max_abs_correlation": 0.30461602615718425
+      },
+      {
+        "start_round": 101,
+        "end_round": 150,
+        "max_abs_correlation": 0.2742114409386294
+      },
+      {
+        "start_round": 151,
+        "end_round": 200,
+        "max_abs_correlation": 0.2857646918016274
+      },
+      {
+        "start_round": 201,
+        "end_round": 250,
+        "max_abs_correlation": 0.3156525367382473
+      },
+      {
+        "start_round": 251,
+        "end_round": 300,
+        "max_abs_correlation": 0.2924375989855578
+      },
+      {
+        "start_round": 301,
+        "end_round": 350,
+        "max_abs_correlation": 0.1885587381766923
+      },
+      {
+        "start_round": 351,
+        "end_round": 400,
+        "max_abs_correlation": 0.26414244636907896
+      },
+      {
+        "start_round": 401,
+        "end_round": 450,
+        "max_abs_correlation": 0.2777330442861567
+      },
+      {
+        "start_round": 451,
+        "end_round": 500,
+        "max_abs_correlation": 0.4456034202860503
+      },
+      {
+        "start_round": 501,
+        "end_round": 550,
+        "max_abs_correlation": 0.2976018387824048
+      },
+      {
+        "start_round": 551,
+        "end_round": 600,
+        "max_abs_correlation": 0.28757035497810174
+      },
+      {
+        "start_round": 601,
+        "end_round": 650,
+        "max_abs_correlation": 0.3373816901225182
+      },
+      {
+        "start_round": 651,
+        "end_round": 700,
+        "max_abs_correlation": 0.37008372499241393
+      },
+      {
+        "start_round": 701,
+        "end_round": 750,
+        "max_abs_correlation": 0.3250906982447477
+      },
+      {
+        "start_round": 751,
+        "end_round": 800,
+        "max_abs_correlation": 0.3163365143758445
+      },
+      {
+        "start_round": 801,
+        "end_round": 850,
+        "max_abs_correlation": 0.2065442999996168
+      },
+      {
+        "start_round": 851,
+        "end_round": 900,
+        "max_abs_correlation": 0.23104182737923384
+      },
+      {
+        "start_round": 901,
+        "end_round": 950,
+        "max_abs_correlation": 0.35471871994246
+      },
+      {
+        "start_round": 951,
+        "end_round": 1000,
+        "max_abs_correlation": 0.3219605003939614
+      },
+      {
+        "start_round": 1001,
+        "end_round": 1050,
+        "max_abs_correlation": 0.30293181562276866
+      },
+      {
+        "start_round": 1051,
+        "end_round": 1100,
+        "max_abs_correlation": 0.21252047019781006
+      },
+      {
+        "start_round": 1101,
+        "end_round": 1150,
+        "max_abs_correlation": 0.46711329171313287
+      },
+      {
+        "start_round": 1151,
+        "end_round": 1200,
+        "max_abs_correlation": 0.29076280443907837
+      },
+      {
+        "start_round": 1201,
+        "end_round": 1250,
+        "max_abs_correlation": 0.2693180447041953
+      }
+    ],
+    "interpretation": "descriptive only; no block-level significance claim"
+  },
+  "descriptive": {
+    "number_frequency": {
+      "min": 138,
+      "max": 188,
+      "mean": 166.93333333333334,
+      "sd": 10.403845442911965
+    },
+    "recent_windows": {
+      "10": {
+        "min": 0,
+        "max": 5,
+        "mean": 1.3333333333333333,
+        "expected_per_number": 1.3333333333333333
+      },
+      "30": {
+        "min": 1,
+        "max": 10,
+        "mean": 4,
+        "expected_per_number": 4
+      },
+      "50": {
+        "min": 3,
+        "max": 12,
+        "mean": 6.666666666666667,
+        "expected_per_number": 6.666666666666667
+      },
+      "100": {
+        "min": 9,
+        "max": 21,
+        "mean": 13.333333333333334,
+        "expected_per_number": 13.333333333333334
+      }
+    },
+    "current_gap": {
+      "min": 0,
+      "max": 26,
+      "mean": 6.844444444444444,
+      "median": 4
+    },
+    "historical_max_gap": {
+      "min": 27,
+      "max": 73,
+      "mean": 39.84444444444444
+    },
+    "mean_interappearance_gap": 7.4867961894397395,
+    "draw_sum": {
+      "mean": 138.31389776357827,
+      "sd": 30.622973143841893,
+      "min": 48,
+      "max": 238
+    },
+    "odd_count_distribution": [
+      17,
+      84,
+      285,
+      416,
+      332,
+      99,
+      19
+    ],
+    "low_1_22_count_distribution": [
+      17,
+      113,
+      315,
+      414,
+      283,
+      94,
+      16
+    ],
+    "decade_band_occurrences": [
+      1618,
+      1749,
+      1618,
+      1704,
+      823
+    ],
+    "unique_pairs_observed": 990,
+    "total_possible_pairs": 990,
+    "unique_triples_observed": 11826,
+    "total_possible_triples": 14190,
+    "unseen_triples": 2364
+  },
+  "conclusion": "The familywise maxT permutation test does not detect linear lag-1 dependence among sorted order-statistic positions (global p=0.6347). This does not prove complete independence and is not evidence of predictive edge.",
+  "purchase_policy": {
+    "candidate_recall_recalculated_today": false,
+    "latest_candidate_and_allocator_evidence": "E088 on 2026-12-01",
+    "E088_strict_historical_gate": "FAIL",
+    "E088_any2_positive_50_target_block_share": 0.3888888888888889,
+    "prospective_confirmation": "UNSPECIFIED_IN_POLICY",
+    "strict_pass_ready": false,
+    "freeze_seal": false
+  },
+  "output_controls": {
+    "candidate_values_emitted": false,
+    "top30_emitted": false,
+    "core_tail_emitted": false,
+    "purchase_lines_generated": false,
+    "random_fallback": false,
+    "delivery_log_mutated": false,
+    "purchase_confirmation_registry_mutated": false
+  },
+  "append_only": true
+}
