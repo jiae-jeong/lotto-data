@@ -1,0 +1,73 @@
+{
+  "study_id": "E089_LAGGED_ORDER_STATISTIC_DEPENDENCE_v1",
+  "registered_at_kst": "2026-12-02T08:16:52+09:00",
+  "registration_status": "FROZEN_BEFORE_EVALUATION",
+  "target_round": 1253,
+  "target_data_cutoff": 1252,
+  "policy_id": "WEEKLY_THREE_LINE_POLICY_1251_PLUS",
+  "evidence_class": "HISTORICAL_EXCHANGEABILITY_DIAGNOSTIC_NOT_PREDICTIVE_NOT_PROSPECTIVE",
+  "research_question": "Across the 1,252 observed draws, is there detectable linear lag-1 dependence between any pair of sorted order-statistic positions of consecutive six-number draw vectors?",
+  "novelty": "E066-E074 tested selected categorical or low-dimensional draw-transition features; E087 tested a candidate-margin regime; E088 tested a fixed candidate bank and three-line allocator. E089 instead tests the full 6x6 lag-1 cross-correlation matrix of sorted within-draw order statistics using a familywise maxT row-permutation test. It is an independence diagnostic, not a candidate or purchase model.",
+  "source": {
+    "path": "data/snapshots/lotto_data_through_1252_20261129.csv",
+    "cutoff": 1252,
+    "rows": 1252,
+    "sha256": "404db1c9b3758586e23b8a08dc59886b7c0818ee09bcf8274ffd3d62ea4194c1",
+    "git_blob_sha": "80367b9623e021250c58f197865ecff2b2a128f2",
+    "source_metadata_path": "data/snapshots/lotto_data_through_1252_20261129_SOURCE.json",
+    "source_metadata_blob_sha": "41472ea900fe175281bf84781bce06f6dcfdca1c",
+    "direct_official_api_retrieved": false,
+    "provenance": "SECONDARY_CROSS_CHECKED_OPERATOR_ATTRIBUTED",
+    "cross_checked_sources": [
+      "https://www.yna.co.kr/view/AKR20261128051800002",
+      "https://www.newsis.com/view/NISX20261128_0003887293"
+    ]
+  },
+  "runner": {
+    "path": "automation/e089_lagged_order_statistic_dependence_v1.js",
+    "git_blob_sha": "d51a2b453907bbc801eb23c6dbc2329f713fe02d",
+    "runner_commit_sha": "966c5c51f0ce086f474d8a868df87e4a8ada0f41",
+    "implementation": "Pure deterministic JavaScript; native Node CLI is the repository runner. If native Node is unavailable, execute an independently transcribed inline V8 implementation and disclose the execution mode."
+  },
+  "design": {
+    "draw_vector": "Sort the six main numbers within each draw in ascending order; bonus number is excluded.",
+    "tested_matrix": "All 36 Pearson correlations corr(X[t, i], X[t+1, j]) for i,j in 1..6.",
+    "primary_statistic": "Maximum absolute value across the 36 lag-1 cross-position correlations.",
+    "null_hypothesis": "Chronological draw vectors are exchangeable under random permutation; no serial order carries linear lag-1 information beyond the fixed marginal and within-draw distributions.",
+    "permutation_method": "Uniform Fisher-Yates permutation of complete draw vectors without circular wrap.",
+    "permutations": 9999,
+    "prng": "xorshift32 with rejection-sampled bounded integers",
+    "seed": 20261202089,
+    "p_value": "Monte Carlo p=(1+number of permuted max statistics >= observed max)/(9999+1).",
+    "multiplicity": "Single maxT global test controls familywise error across all 36 correlations; report each cell's maxT-adjusted p-value using the same maximum-statistic distribution.",
+    "secondary_descriptives": [
+      "full 6x6 observed lag-1 correlation matrix",
+      "six same-position diagonal lag-1 correlations",
+      "95th and 99th percentiles of permutation max-statistic distribution",
+      "within-block max absolute lag-1 cross-correlation for non-overlapping 50-draw blocks"
+    ],
+    "block_rule": "25 complete 50-draw blocks plus final 2-draw remainder, retained and reported as too short for correlation estimation.",
+    "target_range": "1..1252 historical draw sequence",
+    "no_model_selection": true,
+    "no_candidate_stage": true,
+    "no_allocator_stage": true,
+    "no_ticket_generation": true
+  },
+  "decision_rules": {
+    "alpha": 0.05,
+    "if_global_p_below_alpha": "Record evidence of at least one linear lag-1 cross-position association in the historical sequence; investigate data/provenance and replicate on future data only after a separate prospective design. Do not alter candidate or allocator policy.",
+    "if_global_p_at_or_above_alpha": "No detectable linear lag-1 cross-position association under this test; this does not prove full independence or rule out nonlinear dependence.",
+    "no_candidate_or_allocator_promotion": true,
+    "strict_three_line_purchase_gate": "Not evaluated by E089; remains unchanged and governed by the MASTER four-metric strict gate plus 50-target block stability and separately specified prospective confirmation.",
+    "no_prospective_claim": true
+  },
+  "guardrails": [
+    "Use only the verified 1..1252 historical snapshot; target 1253 cutoff is 1252.",
+    "Do not read or emit candidate ranks, TOP30, core/tail, or purchase lines.",
+    "Do not change permutations, seed, matrix size, statistic, or alpha after evaluation.",
+    "Do not describe the historical permutation test as prospective or untouched confirmation.",
+    "Do not convert this diagnostic into a candidate score or allocator rule.",
+    "Do not create a DELIVERY_LOG event; no numbers are displayed."
+  ],
+  "append_only": true
+}
