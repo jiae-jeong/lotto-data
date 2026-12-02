@@ -1,0 +1,32 @@
+{
+  "record_id": "DAILY_MASTER_FRESHNESS_FAILURE_RECONFIRM_20261203",
+  "recorded_at_kst": "2026-12-03T08:50:08+09:00",
+  "workflow_path": ".github/workflows/daily-lotto-master-v4.yml",
+  "workflow_display_name": "daily-lotto-master-v5",
+  "runs": [
+    {
+      "id": 46935273018,
+      "created_at_utc": "2026-12-02T17:59:50Z",
+      "conclusion": "failure",
+      "failed_step": "Enforce draw-time-aware data freshness",
+      "downstream_master": "skipped"
+    },
+    {
+      "id": 46974468087,
+      "created_at_utc": "2026-12-02T21:27:10Z",
+      "conclusion": "failure",
+      "failed_step": "Enforce draw-time-aware data freshness",
+      "downstream_master": "skipped"
+    }
+  ],
+  "guard_path": "automation/data_freshness_guard.py",
+  "guard_blob_sha": "2ac194a315ff58a52d4ddc1cc76967287e4393e5",
+  "guard_reads_only_canonical": true,
+  "guard_mutates_canonical_by_append": true,
+  "verified_snapshot_cutoff": 1252,
+  "canonical_cutoff_reported": 1251,
+  "production_patch_applied": false,
+  "canonical_changed": false,
+  "schedule_changed": false,
+  "append_only": true
+}
