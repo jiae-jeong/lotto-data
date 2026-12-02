@@ -1,0 +1,196 @@
+{
+  "date": "2026-12-03",
+  "target_round": 1253,
+  "cutoff": 1252,
+  "source_path": "data/snapshots/lotto_data_through_1252_20261129.csv",
+  "source_git_blob_sha": "80367b9623e021250c58f197865ecff2b2a128f2",
+  "registered_source_sha256": "404db1c9b3758586e23b8a08dc59886b7c0818ee09bcf8274ffd3d62ea4194c1",
+  "sha256_recomputed_this_run": false,
+  "row_count": 1252,
+  "contiguous": true,
+  "all_rows_valid": true,
+  "long_run_top": [
+    [
+      34,
+      188
+    ],
+    [
+      13,
+      184
+    ],
+    [
+      27,
+      184
+    ],
+    [
+      18,
+      183
+    ],
+    [
+      12,
+      180
+    ],
+    [
+      45,
+      177
+    ],
+    [
+      33,
+      176
+    ],
+    [
+      38,
+      175
+    ],
+    [
+      40,
+      175
+    ],
+    [
+      14,
+      174
+    ]
+  ],
+  "long_run_bottom": [
+    [
+      9,
+      138
+    ],
+    [
+      32,
+      147
+    ],
+    [
+      22,
+      148
+    ],
+    [
+      41,
+      151
+    ],
+    [
+      23,
+      152
+    ],
+    [
+      5,
+      155
+    ],
+    [
+      25,
+      155
+    ],
+    [
+      29,
+      157
+    ],
+    [
+      2,
+      158
+    ],
+    [
+      30,
+      158
+    ]
+  ],
+  "recent_leaders": {
+    "10": [
+      [
+        18,
+        5
+      ],
+      [
+        28,
+        4
+      ]
+    ],
+    "30": [
+      [
+        18,
+        10
+      ],
+      [
+        13,
+        8
+      ]
+    ],
+    "50": [
+      [
+        18,
+        12
+      ],
+      [
+        27,
+        11
+      ],
+      [
+        28,
+        11
+      ],
+      [
+        38,
+        11
+      ]
+    ],
+    "100": [
+      [
+        27,
+        21
+      ],
+      [
+        38,
+        20
+      ],
+      [
+        16,
+        19
+      ],
+      [
+        28,
+        19
+      ]
+    ]
+  },
+  "gap": {
+    "mean": 6.8444444444,
+    "median": 4,
+    "max": 26,
+    "max_number": 17
+  },
+  "structure": {
+    "all": {
+      "mean_odd": 3.0662939297,
+      "mean_low_le22": 2.9416932907,
+      "mean_sum": 138.3138977636,
+      "consecutive_pairs_per_draw": 0.6621405751,
+      "repeat_prev_per_draw": 0.826538769
+    },
+    "last100": {
+      "mean_odd": 3.07,
+      "mean_low_le22": 2.85,
+      "mean_sum": 138.51,
+      "consecutive_pairs_per_draw": 0.64,
+      "repeat_prev_per_draw": 0.8383838384
+    },
+    "last50_mean_sum": 141.42,
+    "last30_mean_sum": 141.9
+  },
+  "pairs_observed": 990,
+  "pairs_total": 990,
+  "triples_observed": 11826,
+  "triples_total": 14190,
+  "delivery_1252_review": {
+    "line_hits": [
+      1,
+      1,
+      0
+    ],
+    "max_hit": 1,
+    "any2": false,
+    "union_coverage": 2,
+    "bonus_match": false
+  },
+  "strict_status": "STRICT_FAIL_NOT_READY",
+  "prospective_confirmation": "UNEVALUATED_RULE_UNSPECIFIED",
+  "freeze_seal": false
+}
