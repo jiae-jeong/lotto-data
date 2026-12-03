@@ -1,0 +1,58 @@
+{
+  "record_id": "FRIDAY_AUDIT_TARGET_1253_20261204",
+  "recorded_at_kst": "2026-12-04T08:52:03+09:00",
+  "target_round": 1253,
+  "cutoff_round": 1252,
+  "canonical_data": "lotto_data.csv",
+  "data_rows": 1252,
+  "data_git_blob_sha": "80367b9623e021250c58f197865ecff2b2a128f2",
+  "data_update_commit": "1644380ebbdde24e5fe26cf580a90642ca50d597",
+  "latest_draw": {
+    "round": 1252,
+    "date": "2026-11-28",
+    "main": [
+      9,
+      19,
+      23,
+      28,
+      33,
+      44
+    ],
+    "bonus": 43
+  },
+  "source_crosscheck": {
+    "primary_source_page": "https://m.dhlottery.co.kr/lt645/result",
+    "secondary_sources": [
+      "https://www.lottolottery.co.kr/results/1252",
+      "https://lottomoney.kr/results"
+    ],
+    "result_agreement": true,
+    "note": "Official result page was identified, but the searchable page extract did not expose the round-specific numbers; two independent secondary result pages agree on the recorded draw."
+  },
+  "maintenance_recheck": {
+    "previous_target": 1252,
+    "previous_model": "E054_THREE_LINE_ROLLING_CONCENTRATION_REGIME_v1",
+    "previous_allocator": "E045 choose_disjoint_ticket unchanged",
+    "prior_displayed_portfolio_postdraw": {
+      "line_hits": [
+        1,
+        0,
+        0
+      ],
+      "max_hit": 1,
+      "any2": false,
+      "any3": false,
+      "winning_union_coverage": "1/6"
+    },
+    "interpretation": "Single-target descriptive outcome only; not model-performance evidence and does not alter weights or strict status."
+  },
+  "current_model_status": "STRICT_FAIL; historical E054 strict gates remain failed; prospective confirmation rule/count unresolved",
+  "strict_portfolio_pass": false,
+  "thursday_freeze": "NOT VERIFIED / NO SEALED TARGET-1253 THREE-LINE ARTIFACT FOUND",
+  "friday_delivery": "WITHHELD under latest 2026-11-21 AGENTS policy because strict PASS, prospective confirmation, and Thursday seal are not established",
+  "no_random_or_fallback": true,
+  "friday_model_tuning": false,
+  "automation_schedule_or_state_changed": false,
+  "purchase_confirmation": "NOT_CONFIRMED",
+  "next_test": "Pre-register and resolve prospective confirmation completion rule; run dedicated target-1253 three-line geometry-matched strict evaluation only under its frozen specification."
+}
