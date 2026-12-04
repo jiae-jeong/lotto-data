@@ -1,5 +1,5 @@
 {
-  "generated_kst": "2026-12-04T10:45:15.784094+09:00",
+  "generated_kst": "2026-12-04T20:33:25.390603+09:00",
   "full_signal_scorecard_complete": true,
   "scope": "all signal families that directly affect the operational five-ticket selector, plus fresh A/C/contrarian ablations and B pair/triple model evidence",
   "active_weekly_signal_families": [
@@ -22,8 +22,8 @@
   "successor_leakage_failures": 0,
   "evidence": {
     "active_scorecard": "analysis/2026-12-04/FULL_SIGNAL_SCORECARD.csv",
-    "successor_ablation": "analysis/2026-12-04/MASTER_FULL_V5_014510_998569/AC_CONTRARIAN_SIGNAL_ABLATION.csv",
-    "b_model_scorecard": "analysis/2026-12-04/MASTER_FULL_V4_014020_699681/B_MODEL_SCORECARD.csv"
+    "successor_ablation": "analysis/2026-12-04/MASTER_FULL_V5_113319_065265/AC_CONTRARIAN_SIGNAL_ABLATION.csv",
+    "b_model_scorecard": "analysis/2026-12-04/MASTER_FULL_V4_112653_624106/B_MODEL_SCORECARD.csv"
   },
   "partially_covered_inside_structure_profile_but_not_isolated": [],
   "integrity_note": "Every predictive signal row is evaluated only after constructing its ticket from prior draws."
