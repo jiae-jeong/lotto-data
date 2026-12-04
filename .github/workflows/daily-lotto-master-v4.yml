@@ -9,6 +9,8 @@ on:
     branches: [main]
     paths:
       - 'automation/data_freshness_guard.py'
+      - 'automation/verified_snapshot_overlay_v1.py'
+      - 'automation/tests_v2/test_verified_snapshot_overlay_v1.py'
       - 'automation/daily_master_full_v4.py'
       - 'automation/daily_master_full_v5.py'
       - 'automation/protocol_completion_audit.py'
@@ -53,22 +55,18 @@ jobs:
 
       - name: Compile protocol and policy readiness guards
         run: |
-          python -m py_compile automation/protocol_recovery_v1.py automation/learning_loop_gate_v1.py automation/three_line_readiness_guard_v1.py automation/tests_v2/test_three_line_readiness_guard_v1.py automation/tests_v2/test_actual_purchase_provenance_v1.py
-          python -B -m unittest automation.tests_v2.test_three_line_readiness_guard_v1 automation.tests_v2.test_actual_purchase_provenance_v1 -v
+          python -m py_compile automation/protocol_recovery_v1.py automation/learning_loop_gate_v1.py automation/three_line_readiness_guard_v1.py automation/verified_snapshot_overlay_v1.py automation/tests_v2/test_three_line_readiness_guard_v1.py automation/tests_v2/test_actual_purchase_provenance_v1.py automation/tests_v2/test_verified_snapshot_overlay_v1.py
+          python -B -m unittest automation.tests_v2.test_three_line_readiness_guard_v1 automation.tests_v2.test_actual_purchase_provenance_v1 automation.tests_v2.test_verified_snapshot_overlay_v1 -v
 
       - name: Enforce draw-time-aware data freshness
         shell: bash
         run: |
           set -euo pipefail
           RUN_DATE="$(TZ=Asia/Seoul date +%F)"
+          # Overlay only a provenance-verified snapshot in this ephemeral runner.
+          # The exact canonical bytes are backed up and restored before output commits.
+          python -B automation/verified_snapshot_overlay_v1.py prepare "$RUN_DATE" "$RUNNER_TEMP/lotto_data.canonical.backup"
           python -B automation/data_freshness_guard.py "$RUN_DATE"
-          if ! git diff --quiet -- lotto_data.csv; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add lotto_data.csv
-            git commit -m "data: add verified latest round"
-            git push origin HEAD:main
-          fi
 
       - name: Run full DAILY MASTER compute
         shell: bash
@@ -521,6 +519,13 @@ jobs:
 
 
           fi
+      - name: Restore canonical lotto_data.csv after runtime snapshot overlay
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -B automation/verified_snapshot_overlay_v1.py restore "$RUNNER_TEMP/lotto_data.canonical.backup"
+
       - name: Preserve validated outputs
         shell: bash
         run: |
