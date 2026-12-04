@@ -8,8 +8,8 @@
   ],
   "training_cutoff_rule": "training_through_round = target_round - 1",
   "source_runs": {
-    "v4": "analysis/2026-12-04/MASTER_FULL_V4_010007_655659",
-    "v5": "analysis/2026-12-04/MASTER_FULL_V5_010422_705160"
+    "v4": "analysis/2026-12-04/MASTER_FULL_V4_012152_524966",
+    "v5": "analysis/2026-12-04/MASTER_FULL_V5_012928_589930"
   },
   "leakage_checks": {
     "B": {
