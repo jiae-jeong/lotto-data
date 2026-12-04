@@ -1,4 +1,5 @@
 name: daily-lotto-master-v5
+# Regression fixture correction: duplicate-main validation is covered in the Node test step.
 
 on:
   schedule:
