@@ -1,0 +1,29 @@
+{
+  "study_id": "E090_SUCCESSOR_HIGH_HIT_TAIL_FALSIFICATION_v1",
+  "status": "COMPLETE_HISTORICAL_DIAGNOSTIC_NO_BONFERRONI_SIGNIFICANT_HIGH_HIT_EDGE",
+  "completed_at_kst": "2026-12-05T08:46:10+09:00",
+  "target_round": 1253,
+  "target_data_cutoff": 1252,
+  "preregistration_path": "research/weekly_purchase/1253/E090_SUCCESSOR_HIGH_HIT_TAIL_FALSIFICATION_PREREG_20261205.json",
+  "preregistration_blob_sha": "7bf217773909f568b4401b6e030585e065846b0e",
+  "source_path": "analysis/2026-12-04/MASTER_FULL_V5_113319_065265/AC_CONTRARIAN_WALKFORWARD.csv",
+  "source_blob_sha": "a7f1e73790c1775c0207dd3b9c3943c7375c5775",
+  "result_path": "analysis/2026-12-05/E090_SUCCESSOR_HIGH_HIT_TAIL_FALSIFICATION_v1/RESULTS.json",
+  "result_blob_sha": "31ad12842344d1918cc18bc51f55084754126516",
+  "verification_path": "analysis/2026-12-05/E090_SUCCESSOR_HIGH_HIT_TAIL_FALSIFICATION_v1/VERIFICATION.json",
+  "verification_status": "PASS_COMPUTATION_AND_LEDGER_INTEGRITY",
+  "target_count": 1052,
+  "models": [
+    "A_v2",
+    "C_v2",
+    "contrarian_v2"
+  ],
+  "strict_purchase_gate_evaluated": false,
+  "candidate_or_allocator_promotion": false,
+  "prospective_confirmation": false,
+  "no_candidate_values_emitted": true,
+  "no_purchase_lines_generated": true,
+  "no_delivery_event": true,
+  "purchase_confirmation_count": 0,
+  "append_only": true
+}
