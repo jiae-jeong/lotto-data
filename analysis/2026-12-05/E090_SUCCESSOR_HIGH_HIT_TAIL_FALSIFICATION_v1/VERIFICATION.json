@@ -1,0 +1,42 @@
+{
+  "study_id": "E090_SUCCESSOR_HIGH_HIT_TAIL_FALSIFICATION_v1",
+  "verification_status": "PASS_COMPUTATION_AND_LEDGER_INTEGRITY",
+  "preregistration_blob_sha": "7bf217773909f568b4401b6e030585e065846b0e",
+  "source": {
+    "path": "analysis/2026-12-04/MASTER_FULL_V5_113319_065265/AC_CONTRARIAN_WALKFORWARD.csv",
+    "git_blob_sha": "a7f1e73790c1775c0207dd3b9c3943c7375c5775",
+    "linked_data_sha256": "404db1c9b3758586e23b8a08dc59886b7c0818ee09bcf8274ffd3d62ea4194c1"
+  },
+  "result_blob_sha": "31ad12842344d1918cc18bc51f55084754126516",
+  "checks": {
+    "target_range_contiguous": "201..1252",
+    "target_count": 1052,
+    "rows_per_model": 1052,
+    "models": [
+      "A_v2",
+      "C_v2",
+      "contrarian_v2"
+    ],
+    "training_through_equals_target_minus_one": true,
+    "six_unique_numbers_per_ticket": true,
+    "all_ticket_numbers_1_to_45": true,
+    "missing_or_duplicate_target_model_rows": 0,
+    "invalid_hit_counts": 0,
+    "block_count": 21,
+    "remainder_targets": 2,
+    "bootstrap_replicates": 5000,
+    "seed": 20261205090,
+    "family_size": 6,
+    "bonferroni_alpha_per_test": 0.008333333333333333
+  },
+  "independent_recalculation": "Point estimates and block-bootstrap intervals reproduced from stored per-target hit ledger; this is an independent inference pass, not a second full model prediction run.",
+  "limitations": [
+    "The stored walk-forward ledger supplies hit counts; this study does not independently reconstruct historical draw outcomes and ticket hits from raw draw CSV.",
+    "All 201..1252 targets are historical and previously inspected; not a clean holdout or prospective confirmation.",
+    "Single-ticket successor results cannot satisfy the separate three-line portfolio strict gate."
+  ],
+  "append_only": true,
+  "no_candidate_values_or_purchase_lines_emitted": true,
+  "no_delivery_event_created": true,
+  "purchase_confirmation": "NOT_CONFIRMED"
+}
