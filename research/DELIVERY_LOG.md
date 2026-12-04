@@ -157,3 +157,22 @@ This ledger records combinations displayed to the user, whether or not they were
 - Freeze/seal: no Thursday target-1253 seal existed. These are a deterministic application of the existing fixed E054/E045 formulas, not claimed as reproduction of a sealed Thursday artifact. No Friday model search/tuning, random selection, arbitrary selection, or fallback was performed.
 - Purchase confirmation: `NOT_CONFIRMED`; display is not evidence of purchase.
 - Artifact: `research/weekly_purchase/1253/RESEARCH_SELECTED_LINES_1253_20261204.json`; create commit `a81c8f9389208bb56e28da7518d5ac68d9e8cf23`.
+
+
+
+## CORRECTION EVENT 2026-12-04 — target round 1253 — balanced-signal research selection
+
+- User-requested correction: the earlier same-day E054/E045 target-1253 output exactly repeated the target-1252 three-line portfolio. The earlier event and artifact remain preserved; this appended event records the corrected lines displayed after the user requested an actual revised selection.
+- Exact lines displayed:
+  1. 13, 16, 17, 18, 31, 42
+  2. 12, 15, 20, 30, 37, 38
+  3. 3, 6, 24, 34, 39, 43
+- Model: pre-existing `CANDIDATE_RECALL_BALANCED_SIGNAL_V1` from `automation/candidate_recall_v1.py`; formula averages standardized frequency in the prior 30 draws and standardized gap since last appearance. Model source blob: `65d5e68740d09eaa7a8d7e0643ed3ad9c665a014`.
+- Allocator: unchanged deterministic E045 `choose_disjoint_ticket`; three sequential calls with selected numbers removed after each line. Allocator source blob: `ea74fb93f9e5704810a0d51b9a08b49f29fa3513`.
+- New executable runner: `automation/research_selected_balanced_three_line_v1.js`, blob `06d33391dd7cdc153e099c456f7028e4462ec3ae`; regression test: `automation/tests_v2/research_selected_balanced_three_line_v1.test.js`. Workflow now includes the Node test in its test step.
+- Target/cutoff: 1253 / 1252. Source: `data/snapshots/lotto_data_through_1252_20261129.csv`; 1,252 validated contiguous rows; SHA256 `404db1c9b3758586e23b8a08dc59886b7c0818ee09bcf8274ffd3d62ea4194c1`; Git blob `80367b9623e021250c58f197865ecff2b2a128f2`.
+- Geometry: exactly three six-number lines; all numbers 1–45; pairwise disjoint; union18; deterministic; no target-round leakage; no parameter search, random, arbitrary, or fallback selection.
+- Evidence status: balanced signal's cutoff-safe single-ticket point estimate over 1,052 targets was 0.82795 mean hits versus 0.8 uniform expectation, but candidate-recall comparisons were mixed (balanced TOP15 recall 0.33682 vs random 0.33285; TOP30 0.66160 vs random 0.66641). These point estimates do not establish a predictive edge. The exact new three-line combination has not passed its dedicated strict three-line walk-forward test; `strict_portfolio_pass=false`. Label: “연구 기반 추천번호, 통계적 우위 미입증”.
+- Freeze/seal: no Thursday seal existed. This was generated as a user-requested Friday correction and is not represented as a scheduled sealed reproduction.
+- Purchase confirmation: `NOT_CONFIRMED`; display is not evidence of purchase.
+- Corrected artifact: `research/weekly_purchase/1253/RESEARCH_SELECTED_LINES_1253_20261204_BALANCED_V1.json`; commit `6383eb16e5853e29be7f17a6b715fc6940f70634`.
