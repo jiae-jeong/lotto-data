@@ -1,0 +1,76 @@
+{
+  "study_id": "E090_SUCCESSOR_HIGH_HIT_TAIL_FALSIFICATION_v1",
+  "registered_at_kst": "2026-12-05T08:46:10+09:00",
+  "registration_status": "FROZEN_BEFORE_EVALUATION",
+  "evidence_class": "HISTORICAL_CUTOFF_SAFE_DIAGNOSTIC_NOT_CLEAN_HOLDOUT_NOT_PROSPECTIVE",
+  "research_question": "Do any of the three recovered successor single-ticket models improve 3+ or 4+ hit rates over the exact uniform 6-of-45 baseline across the full prequential target range 201..1252, after family-wise correction and non-overlapping 50-target block uncertainty?",
+  "novelty_statement": "AGENTS research priority 3 asks whether models improve the high-hit tail rather than only mean hits or 2+. The latest 2026-12-04 strict validation tested mean hits and 2+ as its primary endpoints; this study isolates 3+ and 4+ tail outcomes with a frozen family of six tests.",
+  "source": {
+    "path": "analysis/2026-12-04/MASTER_FULL_V5_113319_065265/AC_CONTRARIAN_WALKFORWARD.csv",
+    "expected_models": [
+      "A_v2",
+      "C_v2",
+      "contrarian_v2"
+    ],
+    "expected_targets": [
+      201,
+      1252
+    ],
+    "expected_target_count": 1052,
+    "source_data_path": "data/snapshots/lotto_data_through_1252_20261129.csv",
+    "data_cutoff": 1252,
+    "data_sha256": "404db1c9b3758586e23b8a08dc59886b7c0818ee09bcf8274ffd3d62ea4194c1",
+    "data_git_blob_sha": "80367b9623e021250c58f197865ecff2b2a128f2"
+  },
+  "endpoints": {
+    "primary": [
+      "rate_ge3",
+      "rate_ge4"
+    ],
+    "descriptive": [
+      "rate_ge5",
+      "rate_ge6",
+      "mean_hits",
+      "rate_ge2"
+    ],
+    "exact_uniform_baseline": {
+      "mean_hits": 0.8,
+      "rate_ge3": 0.023834078570323606,
+      "rate_ge4": 0.0013934826753885178,
+      "rate_ge5": 0.00002885184393976226,
+      "rate_ge6": 1.2277380399898834e-7
+    },
+    "family_size": 6,
+    "family_alpha": 0.05,
+    "bonferroni_alpha_per_test": 0.008333333333333333,
+    "interval": "Two-sided percentile moving-block bootstrap, CI confidence 1-alpha_per_test"
+  },
+  "design": {
+    "cutoff_rule": "For target t, training_through_round must equal t-1; each target outcome is evaluated only after the stored ticket is fixed.",
+    "block_length": 50,
+    "full_nonoverlap_blocks": 21,
+    "final_remainder_targets": 2,
+    "bootstrap_replicates": 5000,
+    "seed": 20261205090,
+    "resampling": "Resample the 21 complete 50-target blocks with replacement; retain the final 2-target remainder in every replicate. Recompute model hit-rate minus exact uniform baseline for each endpoint.",
+    "no_model_selection_or_parameter_tuning": true,
+    "no_new_candidate_or_ticket_generation": true
+  },
+  "integrity": {
+    "require_exactly_one_row_per_target_model": true,
+    "require_targets_contiguous": true,
+    "require_training_through_equals_target_minus_one": true,
+    "require_ticket_six_unique_integers_1_to_45": true,
+    "recompute_hit_counts_from_outcome_data_not_possible_from_this_ledger": true,
+    "therefore_hit_count_validation": "Compare stored hit counts to the frozen validated master output; no independent outcome reconstruction in this study."
+  },
+  "guardrails": {
+    "historical_not_prospective": true,
+    "no_clean_holdout_claim": true,
+    "no_purchase_policy_promotion": true,
+    "no_candidate_values_or_purchase_lines_output": true,
+    "no_random_fallback": true,
+    "no_strict_three_line_gate_claim": true
+  },
+  "decision_rule": "A model-endpoint is supported only if its Bonferroni-adjusted CI lower bound is strictly above zero. This diagnostic does not satisfy the separate three-line portfolio strict gate."
+}
