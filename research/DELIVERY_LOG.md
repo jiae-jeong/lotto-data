@@ -139,3 +139,21 @@ This ledger records combinations displayed to the user, whether or not they were
 - Freeze/seal: no Thursday seal existed; this recovery delivery is not misrepresented as a Thursday freeze. No Friday model search/tuning or random/fallback selection was performed.
 - Purchase confirmation: `NOT_CONFIRMED`; no assumption that the user purchased these lines.
 - Artifact: `research/weekly_purchase/1252/RESEARCH_SELECTED_LINES_1252_20261127.json`; artifact commit SHA: 1fde63b85aff9b3dc65bcb69a9d49284b0467746.
+
+
+## Event 2026-12-04 — target round 1253
+- Delivery timestamp: 2026-12-04 10:19:26 KST.
+- Delivery status: `RESEARCH_SELECTED_NUMBERS_DELIVERED_ON_USER_REQUEST_NOT_STRICT_PASS`; label: **연구 기반 추천번호, 통계적 우위 미입증**.
+- Exact lines displayed:
+  1. 7, 12, 18, 27, 33, 34
+  2. 13, 16, 21, 36, 44, 45
+  3. 2, 11, 14, 24, 35, 43
+- Model: `E054_THREE_LINE_ROLLING_CONCENTRATION_REGIME_v1`; frozen runner blob SHA `3a660b23fc7b74a474cfbc984e7231f33e16d595`; preregistration blob SHA `e58c8cd0162709a0eeaa1b6c8b69d712a2bd1356`.
+- Allocator: deterministic `E045 choose_disjoint_ticket`; blob SHA `ea74fb93f9e5704810a0d51b9a08b49f29fa3513`; three sequential calls, removing each selected line before the next; no final-selection randomness.
+- Target/cutoff: 1253 / 1252. Source: `data/snapshots/lotto_data_through_1252_20261129.csv`; 1,252 rows, rounds contiguous 1..1252; SHA256 `404db1c9b3758586e23b8a08dc59886b7c0818ee09bcf8274ffd3d62ea4194c1`; Git blob SHA `80367b9623e021250c58f197865ecff2b2a128f2`.
+- Target regime: LOW; current 100-draw HHI 0.023238888888888896; reference median 0.02338888888888889 across 200 pre-target reference windows; LOW-regime training exposure 418; trained outcomes 301..1252 only.
+- Integrity: exactly 3 lines x 6; all numbers 1..45; no within-line duplicates; pairwise-disjoint lines; union size 18; cutoff excludes target 1253; zero source-row validation errors. The same implementation replayed target 1252 and exactly matched its preserved three lines before computing target 1253.
+- Strict status: `strict_portfolio_pass=false`; `STRICT_FAIL`; prospective confirmation minimum/count rule remains unspecified. No PASS promotion or predictive-superiority claim.
+- Freeze/seal: no Thursday target-1253 seal existed. These are a deterministic application of the existing fixed E054/E045 formulas, not claimed as reproduction of a sealed Thursday artifact. No Friday model search/tuning, random selection, arbitrary selection, or fallback was performed.
+- Purchase confirmation: `NOT_CONFIRMED`; display is not evidence of purchase.
+- Artifact: `research/weekly_purchase/1253/RESEARCH_SELECTED_LINES_1253_20261204.json`; create commit `a81c8f9389208bb56e28da7518d5ac68d9e8cf23`.
