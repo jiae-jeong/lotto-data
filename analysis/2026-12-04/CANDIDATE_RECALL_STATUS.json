@@ -1,0 +1,134 @@
+{
+  "generated_date_kst": "2026-12-04",
+  "data_cutoff": 1252,
+  "walkforward_start_round": 201,
+  "targets": 1052,
+  "k_values": [
+    10,
+    15,
+    20,
+    25,
+    30
+  ],
+  "signals": [
+    "recent30",
+    "gap",
+    "momentum",
+    "balanced",
+    "contrarian",
+    "consensus"
+  ],
+  "matched_random_sets_per_target": 200,
+  "matched_random_sets_total": 210400,
+  "no_future_leakage": true,
+  "momentum_rank_rule": "exact integer 2*count(last10)-count(previous20); lower number breaks exact ties; normalized momentum remains in consensus",
+  "latest_completed_target_trace": {
+    "target_round": 1252,
+    "signals": {
+      "recent30": {
+        "winning_number_ranks": {
+          "9": 18,
+          "19": 10,
+          "23": 21,
+          "28": 12,
+          "33": 42,
+          "44": 15
+        },
+        "recall_at_k": {
+          "10": 0.16666666666666666,
+          "15": 0.5,
+          "20": 0.6666666666666666,
+          "25": 0.8333333333333334,
+          "30": 0.8333333333333334
+        }
+      },
+      "gap": {
+        "winning_number_ranks": {
+          "9": 15,
+          "19": 42,
+          "23": 37,
+          "28": 39,
+          "33": 9,
+          "44": 17
+        },
+        "recall_at_k": {
+          "10": 0.16666666666666666,
+          "15": 0.3333333333333333,
+          "20": 0.5,
+          "25": 0.5,
+          "30": 0.5
+        }
+      },
+      "momentum": {
+        "winning_number_ranks": {
+          "9": 26,
+          "19": 34,
+          "23": 11,
+          "28": 5,
+          "33": 37,
+          "44": 39
+        },
+        "recall_at_k": {
+          "10": 0.16666666666666666,
+          "15": 0.3333333333333333,
+          "20": 0.3333333333333333,
+          "25": 0.3333333333333333,
+          "30": 0.5
+        }
+      },
+      "balanced": {
+        "winning_number_ranks": {
+          "9": 23,
+          "19": 29,
+          "23": 34,
+          "28": 28,
+          "33": 27,
+          "44": 9
+        },
+        "recall_at_k": {
+          "10": 0.16666666666666666,
+          "15": 0.16666666666666666,
+          "20": 0.16666666666666666,
+          "25": 0.3333333333333333,
+          "30": 0.8333333333333334
+        }
+      },
+      "contrarian": {
+        "winning_number_ranks": {
+          "9": 16,
+          "19": 39,
+          "23": 32,
+          "28": 37,
+          "33": 7,
+          "44": 23
+        },
+        "recall_at_k": {
+          "10": 0.16666666666666666,
+          "15": 0.16666666666666666,
+          "20": 0.3333333333333333,
+          "25": 0.5,
+          "30": 0.5
+        }
+      },
+      "consensus": {
+        "winning_number_ranks": {
+          "9": 23,
+          "19": 43,
+          "23": 34,
+          "28": 16,
+          "33": 25,
+          "44": 21
+        },
+        "recall_at_k": {
+          "10": 0.0,
+          "15": 0.0,
+          "20": 0.16666666666666666,
+          "25": 0.6666666666666666,
+          "30": 0.6666666666666666
+        }
+      }
+    }
+  },
+  "interpretation_rule": "Candidate recall is evaluated before ticket construction. A portfolio failure must not be blamed on candidate ranking when the winning numbers were already inside the fixed candidate set.",
+  "scorecard": "CANDIDATE_RECALL_SCORECARD.csv"
+}
