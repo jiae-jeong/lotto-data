@@ -30,7 +30,7 @@ test('target must be exactly one round after the training cutoff', () => {
 });
 
 test('source parser rejects duplicate mains and malformed rows', () => {
-  const bad = fixture().replace('1,2026.01.01,4,11,18,25,32,39,1', '1,2026.01.01,4,4,18,25,32,39,1');
+  const bad = fixture().replace('1,2026.01.01,10,17,24,31,38,45,1', '1,2026.01.01,10,10,24,31,38,45,1');
   assert.throws(() => parseDraws(bad), /Invalid main numbers/);
   assert.throws(() => parseDraws('round,date,no1,no2,no3,no4,no5,no6,bonus\n1,2026.01.01,1,2,3\n'), /Malformed CSV/);
 });
