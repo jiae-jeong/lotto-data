@@ -1,0 +1,215 @@
+{
+  "record_id": "TARGET_1253_RESEARCH_SELECTED_BALANCED_LINES_V1_20261204_CORRECTION",
+  "recorded_at_kst": "2026-12-04T10:38:13.660+09:00",
+  "append_only": true,
+  "correction_of": "research/weekly_purchase/1253/RESEARCH_SELECTED_LINES_1253_20261204.json",
+  "correction_reason": "The first same-day output repeated the entire target-1252 portfolio. At the user's explicit request, a separate deterministic candidate/allocator path was executed using an already-existing cutoff-safe candidate signal instead of reproducing the unchanged E054 ranking.",
+  "target_round": 1253,
+  "data_cutoff": 1252,
+  "source_data_path": "data/snapshots/lotto_data_through_1252_20261129.csv",
+  "data_rows": 1252,
+  "data_sha256": "404db1c9b3758586e23b8a08dc59886b7c0818ee09bcf8274ffd3d62ea4194c1",
+  "source_data_git_blob_sha": "80367b9623e021250c58f197865ecff2b2a128f2",
+  "model": "CANDIDATE_RECALL_BALANCED_SIGNAL_V1",
+  "model_source_path": "automation/candidate_recall_v1.py",
+  "model_source_git_blob_sha": "65d5e68740d09eaa7a8d7e0643ed3ad9c665a014",
+  "model_formula": "balanced[n] = (zscore(count(n in prior 30 draws)) + zscore(gap_since_latest_appearance(n)))/2; population standard deviation; exact ties by number ascending.",
+  "model_walkforward_evidence": {
+    "targets": 1052,
+    "no_future_leakage": true,
+    "single_ticket_mean_hits": 0.8279467680608364,
+    "exact_uniform_single_ticket_mean_hits": 0.8,
+    "candidate_recall_at_15": 0.336818757921495,
+    "matched_random_recall_at_15": 0.33285487959442334,
+    "candidate_recall_at_30": 0.6615969581749049,
+    "matched_random_recall_at_30": 0.6664100126742712,
+    "status": "MEASURED_CUTOFF_SAFE_NOT_AUTO_PROMOTED; point estimates are mixed and do not establish a predictive edge."
+  },
+  "allocator": "E045 choose_disjoint_ticket",
+  "allocator_source_path": "automation/three_line_research_1251_v1.py",
+  "allocator_source_git_blob_sha": "ea74fb93f9e5704810a0d51b9a08b49f29fa3513",
+  "runner_path": "automation/research_selected_balanced_three_line_v1.js",
+  "runner_git_blob_sha": "06d33391dd7cdc153e099c456f7028e4462ec3ae",
+  "runner_test_path": "automation/tests_v2/research_selected_balanced_three_line_v1.test.js",
+  "allocator_formula": "Three sequential calls; role_score=global_score=balanced score; top 16 available candidates; unchanged E045 structure adjustment; remove selected numbers after each line.",
+  "parameter_search": false,
+  "final_selection_randomness": false,
+  "final_lines": [
+    [
+      13,
+      16,
+      17,
+      18,
+      31,
+      42
+    ],
+    [
+      12,
+      15,
+      20,
+      30,
+      37,
+      38
+    ],
+    [
+      3,
+      6,
+      24,
+      34,
+      39,
+      43
+    ]
+  ],
+  "line_count": 3,
+  "numbers_per_line": 6,
+  "union_size": 18,
+  "pairwise_disjoint": true,
+  "selected_candidate_ranks": [
+    [
+      {
+        "number": 13,
+        "rank": 2
+      },
+      {
+        "number": 16,
+        "rank": 5
+      },
+      {
+        "number": 17,
+        "rank": 4
+      },
+      {
+        "number": 18,
+        "rank": 1
+      },
+      {
+        "number": 31,
+        "rank": 6
+      },
+      {
+        "number": 42,
+        "rank": 3
+      }
+    ],
+    [
+      {
+        "number": 12,
+        "rank": 9
+      },
+      {
+        "number": 15,
+        "rank": 7
+      },
+      {
+        "number": 20,
+        "rank": 10
+      },
+      {
+        "number": 30,
+        "rank": 8
+      },
+      {
+        "number": 37,
+        "rank": 12
+      },
+      {
+        "number": 38,
+        "rank": 11
+      }
+    ],
+    [
+      {
+        "number": 3,
+        "rank": 13
+      },
+      {
+        "number": 6,
+        "rank": 16
+      },
+      {
+        "number": 24,
+        "rank": 15
+      },
+      {
+        "number": 34,
+        "rank": 14
+      },
+      {
+        "number": 39,
+        "rank": 17
+      },
+      {
+        "number": 43,
+        "rank": 18
+      }
+    ]
+  ],
+  "top20_balanced_candidates": [
+    18,
+    13,
+    42,
+    17,
+    16,
+    31,
+    15,
+    30,
+    12,
+    20,
+    38,
+    37,
+    3,
+    34,
+    24,
+    6,
+    39,
+    43,
+    22,
+    19
+  ],
+  "same_as_target_1252_portfolio": false,
+  "previous_target_1252_portfolio": [
+    [
+      7,
+      12,
+      18,
+      27,
+      33,
+      34
+    ],
+    [
+      13,
+      16,
+      21,
+      36,
+      44,
+      45
+    ],
+    [
+      2,
+      11,
+      14,
+      24,
+      35,
+      43
+    ]
+  ],
+  "no_future_leakage": true,
+  "strict_portfolio_pass": false,
+  "strict_gate_status": "NOT_VALIDATED_FOR_THIS_BALANCED_PLUS_E045_PORTFOLIO; no STRICT PASS or predictive-superiority claim.",
+  "delivery_status": "RESEARCH_SELECTED_NUMBERS_DELIVERED_ON_USER_REQUEST_NOT_STRICT_PASS",
+  "delivery_label": "연구 기반 추천번호, 통계적 우위 미입증",
+  "selection_rationale": "Used the pre-existing cutoff-safe balanced candidate signal from candidate_recall_v1.py and the unchanged deterministic E045 allocator. The balanced signal has mixed, small point-estimate results; this exact three-line portfolio has not passed the dedicated strict three-line walk-forward test. No tuning, randomization, arbitrary selection, or fallback was used.",
+  "freeze_seal_status": "NO_THURSDAY_SEAL; generated as a user-requested Friday correction, not represented as a Thursday-sealed artifact.",
+  "validation": {
+    "source_rows": 1252,
+    "rounds_contiguous": "1..1252",
+    "row_integrity_errors": 0,
+    "six_distinct_main_numbers_each": true,
+    "main_numbers_in_1_to_45": true,
+    "bonus_valid_and_distinct": true,
+    "cutoff_exclusive_of_target": true,
+    "training_cutoff_rule": "training_through_round = target_round - 1",
+    "line_geometry": "three pairwise-disjoint six-number lines; union18"
+  },
+  "purchase_confirmation": "NOT_CONFIRMED"
+}
