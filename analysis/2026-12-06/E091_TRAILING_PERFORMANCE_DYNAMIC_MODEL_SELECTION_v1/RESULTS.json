@@ -1,0 +1,181 @@
+{
+  "study_id": "E091_TRAILING_PERFORMANCE_DYNAMIC_MODEL_SELECTION_v1",
+  "classification": "EXPLORATORY_HISTORICAL_DIAGNOSTIC_POSTHOC_NOT_CONFIRMATORY",
+  "evaluated_at_kst": "2026-12-06T08:20:07+09:00",
+  "source": {
+    "path": "analysis/2026-12-04/MASTER_FULL_V5_113319_065265/AC_CONTRARIAN_WALKFORWARD.csv",
+    "blob_sha": "a7f1e73790c1775c0207dd3b9c3943c7375c5775",
+    "targets": [
+      201,
+      1252
+    ],
+    "rows": 3156
+  },
+  "models": [
+    "A_v2",
+    "C_v2",
+    "contrarian_v2"
+  ],
+  "rule": "At target t, choose the model with highest mean stored hits over the immediately preceding w targets; ties resolved in fixed order A_v2, C_v2, contrarian_v2. Evaluate chosen model on t only. No same-target information used.",
+  "windows": {
+    "25": {
+      "n": 1027,
+      "selected": {
+        "A_v2": 393,
+        "C_v2": 200,
+        "contrarian_v2": 434
+      },
+      "mean_hits": 0.7419668938656281,
+      "delta_vs_uniform_0_8": -0.05803310613437088,
+      "delta_ci_99_444": [
+        -0.1300876338851011,
+        0.010126582278480945
+      ],
+      "comparisons": {
+        "A_v2": {
+          "mean_delta": -0.05063291139240506,
+          "positive_blocks": 5,
+          "blocks": 20,
+          "positive_share": 0.25,
+          "ci_99_444": [
+            -0.11197663096397274,
+            0.011684518013631937
+          ]
+        },
+        "C_v2": {
+          "mean_delta": -0.05160662122687439,
+          "positive_blocks": 5,
+          "blocks": 20,
+          "positive_share": 0.25,
+          "ci_99_444": [
+            -0.10418695228821812,
+            0.006815968841285297
+          ]
+        },
+        "contrarian_v2": {
+          "mean_delta": -0.053554040895813046,
+          "positive_blocks": 6,
+          "blocks": 20,
+          "positive_share": 0.3,
+          "ci_99_444": [
+            -0.12560856864654332,
+            0.018500486854917234
+          ]
+        }
+      },
+      "remainder_targets": 27
+    },
+    "50": {
+      "n": 1002,
+      "selected": {
+        "A_v2": 399,
+        "C_v2": 198,
+        "contrarian_v2": 405
+      },
+      "mean_hits": 0.7455089820359282,
+      "delta_vs_uniform_0_8": -0.054491017964070784,
+      "delta_ci_99_444": [
+        -0.10538922155688452,
+        0.003393213572854178
+      ],
+      "comparisons": {
+        "A_v2": {
+          "mean_delta": -0.05089820359281437,
+          "positive_blocks": 2,
+          "blocks": 20,
+          "positive_share": 0.1,
+          "ci_99_444": [
+            -0.09780439121756487,
+            -0.003992015968063872
+          ]
+        },
+        "C_v2": {
+          "mean_delta": -0.05289421157684631,
+          "positive_blocks": 4,
+          "blocks": 20,
+          "positive_share": 0.2,
+          "ci_99_444": [
+            -0.10179640718562874,
+            -0.00998003992015968
+          ]
+        },
+        "contrarian_v2": {
+          "mean_delta": -0.038922155688622756,
+          "positive_blocks": 7,
+          "blocks": 20,
+          "positive_share": 0.35,
+          "ci_99_444": [
+            -0.10079840319361277,
+            0.023952095808383235
+          ]
+        }
+      },
+      "remainder_targets": 2
+    },
+    "100": {
+      "n": 952,
+      "selected": {
+        "A_v2": 342,
+        "C_v2": 212,
+        "contrarian_v2": 398
+      },
+      "mean_hits": 0.7741596638655462,
+      "delta_vs_uniform_0_8": -0.025840336134454026,
+      "delta_ci_99_444": [
+        -0.07521008403361218,
+        0.020378151260503845
+      ],
+      "comparisons": {
+        "A_v2": {
+          "mean_delta": -0.02100840336134454,
+          "positive_blocks": 4,
+          "blocks": 19,
+          "positive_share": 0.21052631578947367,
+          "ci_99_444": [
+            -0.05357142857142857,
+            0.015756302521008403
+          ]
+        },
+        "C_v2": {
+          "mean_delta": -0.01995798319327731,
+          "positive_blocks": 5,
+          "blocks": 19,
+          "positive_share": 0.2631578947368421,
+          "ci_99_444": [
+            -0.05567226890756303,
+            0.01365546218487395
+          ]
+        },
+        "contrarian_v2": {
+          "mean_delta": -0.01050420168067227,
+          "positive_blocks": 8,
+          "blocks": 19,
+          "positive_share": 0.42105263157894735,
+          "ci_99_444": [
+            -0.06932773109243698,
+            0.04201680672268908
+          ]
+        }
+      },
+      "remainder_targets": 2
+    }
+  },
+  "bootstrap": {
+    "replicates": 10000,
+    "block_length": 50,
+    "complete_nonoverlap_blocks_resampled": true,
+    "final_remainder_fixed_in_each_replicate": true,
+    "seed": 20261206092,
+    "family_comparisons": 9,
+    "per_comparison_two_sided_alpha": 0.005555555555555556,
+    "ci_confidence": 0.9944444444444445
+  },
+  "conclusion": "No trailing-window dynamic selection advantage. The dynamic selector's point mean was below the uniform 0.8 baseline for all windows; intervals included zero. Paired deltas versus static components were non-positive and mostly negative. Historical exploratory only; not clean holdout, not prospective, not a three-line portfolio test.",
+  "limitations": [
+    "Analysis plan was not committed as preregistration before calculation; therefore results are explicitly exploratory and not confirmatory.",
+    "The source ledger stores per-target hit counts; outcomes were not independently reconstructed from raw draws in E091.",
+    "Single-ticket component results cannot qualify the three-line portfolio gate.",
+    "No model promotion or purchase-line generation."
+  ],
+  "append_only": true
+}
