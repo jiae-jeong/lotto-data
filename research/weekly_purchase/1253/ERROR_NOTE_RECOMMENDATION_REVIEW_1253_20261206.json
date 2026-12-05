@@ -1,0 +1,79 @@
+{
+  "review_id": "ERROR_NOTE_RECOMMENDATION_REVIEW_1253_20261206",
+  "created_at_kst": "2026-12-06",
+  "append_only": true,
+  "target_round": 1253,
+  "draw_date": "2026-12-05",
+  "actual_main_numbers": [
+    6,
+    12,
+    16,
+    20,
+    32,
+    41
+  ],
+  "bonus_number": 18,
+  "source_verification": {
+    "official_donghaeng_qr": "https://qr.dhlottery.co.kr/?v=1253q061216203241q061216203241q061216203241q061216203241q061216203241161958328614540157",
+    "secondary": [
+      "https://www.yna.co.kr/view/AKR20261205051600002",
+      "https://nwww.newsis.com/view/NISX20261205_0003897180"
+    ],
+    "agreement": true
+  },
+  "pre_draw_artifacts": [
+    {
+      "path": "research/weekly_purchase/1253/RESEARCH_SELECTED_LINES_1253_20261204.json",
+      "blob_sha": "6e1851e19bea8a1d49b5ef9f86de688127f06590",
+      "model": "E054_THREE_LINE_ROLLING_CONCENTRATION_REGIME_v1",
+      "allocator": "E045 choose_disjoint_ticket",
+      "cutoff": 1252,
+      "strict_pass": false,
+      "freeze": "NO_THURSDAY_SEAL",
+      "line_hits": [
+        1,
+        1,
+        0
+      ],
+      "max_hit": 1,
+      "any2": false,
+      "any3": false,
+      "union_coverage": 2,
+      "bonus_18_present": true
+    },
+    {
+      "path": "research/weekly_purchase/1253/RESEARCH_SELECTED_LINES_1253_20261204_BALANCED_V1.json",
+      "blob_sha": "c7890c8a744cb5091bec599bb6cdd3e62e465892",
+      "model": "CANDIDATE_RECALL_BALANCED_SIGNAL_V1",
+      "allocator": "E045 choose_disjoint_ticket",
+      "cutoff": 1252,
+      "strict_pass": false,
+      "freeze": "NO_THURSDAY_SEAL_USER_REQUESTED_CORRECTION",
+      "line_hits": [
+        1,
+        2,
+        1
+      ],
+      "max_hit": 2,
+      "any2": true,
+      "any3": false,
+      "union_coverage": 4,
+      "bonus_18_present": true
+    }
+  ],
+  "geometry": {
+    "both_portfolios_three_lines_six_numbers_pairwise_disjoint_union18": true,
+    "exact_uniform_null": {
+      "expected_max_hit": 1.514256248572755,
+      "p_any2": 0.47497624326892623,
+      "p_any3": 0.07135490714617204,
+      "p_any4": 0.004180448026165553,
+      "expected_union_coverage": 2.4
+    }
+  },
+  "interpretation": "One-target descriptive comparison only. Balanced correction achieved max-hit 2, any2, and union coverage 4/6; the original E054 output achieved max-hit 1 and union 2/6. Neither reached any3 or a prize tier. This single draw cannot establish superiority, update model weights, or satisfy prospective confirmation.",
+  "purchase_confirmation": "NOT_CONFIRMED",
+  "actual_purchase": "UNKNOWN",
+  "source_lines_reconstructed": false,
+  "historical_artifacts_modified": false
+}
