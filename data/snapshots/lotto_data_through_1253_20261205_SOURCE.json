@@ -1,0 +1,63 @@
+{
+  "record_id": "LOTTO_DATA_SNAPSHOT_1253_20261205",
+  "append_only": true,
+  "generated_at_kst": "2026-12-08T08:39:36+09:00",
+  "canonical_source": {
+    "path": "lotto_data.csv",
+    "git_blob_sha": "80367b9623e021250c58f197865ecff2b2a128f2",
+    "sha256": "404db1c9b3758586e23b8a08dc59886b7c0818ee09bcf8274ffd3d62ea4194c1",
+    "rows": 1252,
+    "cutoff": 1252,
+    "modified": false
+  },
+  "snapshot": {
+    "path": "data/snapshots/lotto_data_through_1253_20261205.csv",
+    "sha256": "a11d30805405fd3b37a21b65f45681dcc24e8780ef3c933f2b6a13f54c84c644",
+    "bytes": 43557,
+    "rows": 1253,
+    "round_min": 1,
+    "round_max": 1253,
+    "construction": "Append-only successor snapshot; prior 1252 source preserved unchanged. Existing snapshot Git blob 0bc9c0a44d4dc7511f3e052e03958267577256dd."
+  },
+  "target_draw": {
+    "round": 1253,
+    "date": "2026-12-05",
+    "main_numbers": [
+      6,
+      12,
+      16,
+      20,
+      32,
+      41
+    ],
+    "bonus": 18
+  },
+  "provenance": {
+    "direct_official_result_qr_verified": true,
+    "classification": "OFFICIAL_QR_PLUS_INDEPENDENT_SECONDARY_CROSS_CHECK",
+    "sources": [
+      {
+        "publisher": "Donghaeng Lottery",
+        "url": "https://qr.dhlottery.co.kr/?v=1253q061216203241q061216203241q061216203241q061216203241q061216203241161958328614540157",
+        "role": "official QR result"
+      },
+      {
+        "publisher": "Yonhap News",
+        "url": "https://www.yna.co.kr/view/AKR20261205051600002",
+        "role": "independent secondary cross-check"
+      }
+    ],
+    "cross_check_agreement": true
+  },
+  "validation": {
+    "data_rows": 1253,
+    "rounds_contiguous": true,
+    "missing_rounds": 0,
+    "duplicate_rounds": 0,
+    "six_distinct_main_numbers_each": true,
+    "main_numbers_in_1_to_45": true,
+    "bonus_valid_and_distinct": true,
+    "canonical_file_modified": false,
+    "evidence_basis": "1253 snapshot metadata/hash and immutable target-1253 error-note source verification; canonical source identity matches 1252 snapshot metadata and Git blob."
+  }
+}
