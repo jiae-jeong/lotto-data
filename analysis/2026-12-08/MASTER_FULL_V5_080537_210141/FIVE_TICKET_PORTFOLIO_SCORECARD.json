@@ -1,0 +1,58 @@
+{
+  "max_hits": {
+    "policy_mean": 1.6619183285849952,
+    "matched_random_mean": 1.72881861348528,
+    "delta": -0.06690028490028488
+  },
+  "any_ge2": {
+    "policy_mean": 0.5735992402659069,
+    "matched_random_mean": 0.6181956315289648,
+    "delta": -0.04459639126305792
+  },
+  "any_ge3": {
+    "policy_mean": 0.09401709401709402,
+    "matched_random_mean": 0.11358879392212726,
+    "delta": -0.01957169990503324
+  },
+  "any_ge4": {
+    "policy_mean": 0.007597340930674264,
+    "matched_random_mean": 0.006961063627730295,
+    "delta": 0.0006362773029439696
+  },
+  "any_ge5": {
+    "policy_mean": 0.0,
+    "matched_random_mean": 0.00016429249762583097,
+    "delta": -0.00016429249762583097
+  },
+  "any_ge6": {
+    "policy_mean": 0.0,
+    "matched_random_mean": 9.49667616334283e-07,
+    "delta": -9.49667616334283e-07
+  },
+  "winning_union_coverage": {
+    "policy_mean": 2.8442545109211776,
+    "matched_random_mean": 3.0661975308641973,
+    "delta": -0.22194301994301968
+  },
+  "ticket_union_size": {
+    "policy_mean": 21.695156695156694,
+    "matched_random_mean": 22.997468186134853,
+    "delta": -1.302311490978159
+  },
+  "mean_pair_overlap": {
+    "policy_mean": 0.9056980056980057,
+    "matched_random_mean": 0.7999901234567904,
+    "delta": 0.1057078822412153
+  },
+  "max_pair_overlap": {
+    "policy_mean": 3.925925925925926,
+    "matched_random_mean": 2.09459069325736,
+    "delta": 1.831335232668566
+  },
+  "policy_version": "RESEARCH_ONLY_FIVE_TICKET_V1",
+  "targets": 1053,
+  "random_bundles_per_target": 1000,
+  "random_bundles_total": 1053000,
+  "research_only": true,
+  "promotion_to_weekly_policy": false
+}
