@@ -1,0 +1,24 @@
+{
+  "date_kst": "2026-12-10",
+  "study": "adjacent_draw_overlap_exploratory_v1",
+  "data": {
+    "path": "data/snapshots/lotto_data_through_1253_20261205.csv",
+    "git_blob_sha": "0bc9c0a44d4dc7511f3e052e03958267577256dd",
+    "sha256": "a11d30805405fd3b37a21b65f45681dcc24e8780ef3c933f2b6a13f54c84c644"
+  },
+  "code": {
+    "path": "research/daily/2026-12-10_adjacent_draw_overlap_audit.py",
+    "git_blob_sha": "4a301cb86ed4003454b5b36800f075f1023026e5"
+  },
+  "report": {
+    "path": "research/daily/2026-12-10_DAILY_RESEARCH_REPORT.md",
+    "git_blob_sha": "217bde96d56d492bc70a08d32df05fa1b242b948"
+  },
+  "execution": {
+    "runtime": "in-session JavaScript computation over fetched immutable CSV; equivalent Python reproduction script preserved",
+    "draws": 1253,
+    "transitions": 1252,
+    "nonblank_records": 1253,
+    "round_sequence": "1..1253 contiguous"
+  }
+}
