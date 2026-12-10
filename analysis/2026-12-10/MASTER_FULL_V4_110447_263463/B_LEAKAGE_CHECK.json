@@ -1,0 +1,6 @@
+{
+  "prediction_records": 8424,
+  "targets": 1053,
+  "leakage_failures": 0,
+  "rule": "training_through_round = target_round-1"
+}
