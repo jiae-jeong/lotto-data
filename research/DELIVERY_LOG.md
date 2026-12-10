@@ -176,3 +176,21 @@ This ledger records combinations displayed to the user, whether or not they were
 - Freeze/seal: no Thursday seal existed. This was generated as a user-requested Friday correction and is not represented as a scheduled sealed reproduction.
 - Purchase confirmation: `NOT_CONFIRMED`; display is not evidence of purchase.
 - Corrected artifact: `research/weekly_purchase/1253/RESEARCH_SELECTED_LINES_1253_20261204_BALANCED_V1.json`; commit `6383eb16e5853e29be7f17a6b715fc6940f70634`.
+
+
+## Event 2026-12-11 — target round 1254
+- Delivery timestamp: 2026-12-11 08:56 KST.
+- Delivery status: `RESEARCH_SELECTED_NUMBERS_DELIVERED_ON_USER_REQUEST_NOT_STRICT_PASS`; label: **연구 기반 추천번호, 통계적 우위 미입증**.
+- Exact lines displayed:
+  1. 13, 17, 18, 30, 31, 42
+  2. 3, 15, 16, 34, 37, 38
+  3. 7, 19, 22, 24, 28, 43
+- Model: `CANDIDATE_RECALL_BALANCED_SIGNAL_V1`; source `automation/candidate_recall_v1.py`; blob SHA `65d5e68740d09eaa7a8d7e0643ed3ad9c665a014`.
+- Allocator: deterministic `E045 choose_disjoint_ticket`; `automation/three_line_research_1251_v1.py`; blob SHA `ea74fb93f9e5704810a0d51b9a08b49f29fa3513`; runner `automation/research_selected_balanced_three_line_v1.js`; blob SHA `06d33391dd7cdc153e099c456f7028e4462ec3ae`.
+- Target/cutoff: 1254 / 1253. Source: `data/snapshots/lotto_data_through_1253_20261211.csv`; 1,253 contiguous validated rows; SHA256 `a11d30805405fd3b37a21b65f45681dcc24e8780ef3c933f2b6a13f54c84c644`; source Git blob SHA `9f20d157643e56567cfcca2ee6f660818cc22746`. Base 1,252-row snapshot SHA256 `404db1c9b3758586e23b8a08dc59886b7c0818ee09bcf8274ffd3d62ea4194c1` exactly matched its prior logged value; round 1253 was appended from the 2026-12-05 result corroborated by Donghaeng Lottery QR and Yonhap.
+- Integrity: exactly 3 lines × 6; all numbers 1–45; no within-line duplicates; pairwise-disjoint lines; union size 18; deterministic; cutoff excludes target 1254; 0 row-integrity errors.
+- Regression: the unchanged runner logic replayed target 1253 from cutoff 1252 and exactly matched the preserved target-1253 balanced artifact before target-1254 selection.
+- Strict status: `strict_portfolio_pass=false`; `STRICT_FAIL / RESEARCH_ONLY`; the target-1254 exact portfolio is not strict-gate validated. No PASS promotion or predictive-superiority claim.
+- Freeze/seal: no Thursday seal existed; this is a manual same-day deterministic application, not claimed as reproduction of a Thursday-sealed artifact. No Friday model search/tuning, random selection, arbitrary selection, or fallback was performed.
+- Purchase confirmation: `NOT_CONFIRMED`; display is not evidence of purchase.
+- Artifact: `research/weekly_purchase/1254/RESEARCH_SELECTED_LINES_1254_20261211_BALANCED_V1.json`; create commit SHA `fa05247226b17d63b2fbf0de11c1b189d3b904ec`.
