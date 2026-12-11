@@ -1,5 +1,5 @@
 {
-  "generated_kst": "2026-12-11T09:06:32.509388+09:00",
+  "generated_kst": "2026-12-11T21:01:01.057135+09:00",
   "scope": "Only sources explicitly confirmed by the user or backed by a preserved receipt in PURCHASE_CONFIRMATION_REGISTRY.json are included in the actual-purchase aggregate. Filenames, displayed recommendations, and pre-draw FINAL artifacts alone do not prove purchase.",
   "data_cutoff": 1253,
   "purchase_confirmation_status": "NO_CONFIRMED_PURCHASES",
