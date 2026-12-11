@@ -1,0 +1,62 @@
+{
+  "study_id": "R1254_REGIME_SUM_PERSISTENCE_20261212_V1",
+  "preregistration_commit": "bb71de447753bf82240c030a5cab7f507808e161",
+  "calculation_code": "research/daily/2026-12-12_R1254_REGIME_SUM_PERSISTENCE.js",
+  "source": {
+    "path": "data/snapshots/lotto_data_through_1253_20261205.csv",
+    "git_blob": "0bc9c0a44d4dc7511f3e052e03958267577256dd",
+    "sha256": "a11d30805405fd3b37a21b65f45681dcc24e8780ef3c933f2b6a13f54c84c644",
+    "rows": 1253,
+    "rounds": "1..1253"
+  },
+  "evaluation": {
+    "targets": 1053,
+    "first": 201,
+    "last": 1253,
+    "prior_only": true
+  },
+  "primary": {
+    "comparison": "fixed theoretical mean 138 minus trailing-50 mean forecast",
+    "metric": "mean squared-error improvement; positive favors trailing-50",
+    "estimate": -18.500366571699907,
+    "mae_improvement": -0.28393162393162386,
+    "moving_block_bootstrap": {
+      "replicates": 20000,
+      "block_length": 50,
+      "seed": 12541212,
+      "ci95_lower": -29.227702564102557,
+      "ci95_upper": -6.221356505223205,
+      "bootstrap_share_positive": 0.0021
+    }
+  },
+  "secondary": {
+    "comparison": "expanding historical mean minus trailing-50 mean forecast",
+    "mse_improvement": -16.459261200887404,
+    "mae_improvement": -0.2547436503983782,
+    "ci95_lower": -27.164998267410564,
+    "ci95_upper": -4.605930673094945,
+    "bootstrap_share_positive": 0.00475,
+    "interpretation": "descriptive secondary comparison; not a second confirmatory claim"
+  },
+  "validation": {
+    "sequential_rounds": true,
+    "six_main_numbers_unique_and_in_range": true,
+    "bonus_excluded": true,
+    "target_inputs_cutoff_safe": true,
+    "leakage_failures": 0
+  },
+  "decision": {
+    "trailing50_regime_forecast": "REJECT_FOR_THIS_TARGET_AND_METRIC",
+    "model_weights_changed": false,
+    "candidate_selection_changed": false,
+    "three_line_allocator_changed": false,
+    "prospective_confirmation": false,
+    "strict_purchase_gate": "NOT_EVALUATED_BY_THIS_STUDY",
+    "numbers_generated_or_displayed": false
+  },
+  "limitations": [
+    "Historical exploratory analysis; no future prospective confirmation.",
+    "This predicts only the sum statistic, not winning numbers or ticket performance.",
+    "The result cannot qualify the three-line allocator or establish lottery predictive edge."
+  ]
+}
