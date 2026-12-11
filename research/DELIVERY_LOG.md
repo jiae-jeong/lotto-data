@@ -194,3 +194,10 @@ This ledger records combinations displayed to the user, whether or not they were
 - Freeze/seal: no Thursday seal existed; this is a manual same-day deterministic application, not claimed as reproduction of a Thursday-sealed artifact. No Friday model search/tuning, random selection, arbitrary selection, or fallback was performed.
 - Purchase confirmation: `NOT_CONFIRMED`; display is not evidence of purchase.
 - Artifact: `research/weekly_purchase/1254/RESEARCH_SELECTED_LINES_1254_20261211_BALANCED_V1.json`; create commit SHA `fa05247226b17d63b2fbf0de11c1b189d3b904ec`.
+
+
+## CORRECTION EVENT 2026-12-11 — target round 1254 — source Git blob SHA
+- Correction applies to `research/weekly_purchase/1254/RESEARCH_SELECTED_LINES_1254_20261211_BALANCED_V1.json`; original artifact remains preserved.
+- The first delivery event recorded the source file's create commit SHA in the field labelled Git blob SHA. A fresh fetch of `data/snapshots/lotto_data_through_1253_20261211.csv` returned the actual source blob SHA `0bc9c0a44d4dc7511f3e052e03958267577256dd`; the create commit SHA is `9f20d157643e56567cfcca2ee6f660818cc22746`.
+- Corrected immutable artifact: `research/weekly_purchase/1254/RESEARCH_SELECTED_LINES_1254_20261211_BALANCED_V1_CORRECTION.json`; Git commit SHA `4de40e03566597002cae1f2ba8e33895c0691270`.
+- The source file bytes, SHA256, data cutoff, model/allocator code hashes, three selected lines, strict status and purchase-confirmation status are unchanged. No number was recalculated or replaced.
