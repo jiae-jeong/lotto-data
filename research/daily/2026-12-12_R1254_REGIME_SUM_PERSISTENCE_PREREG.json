@@ -1,0 +1,37 @@
+{
+  "study_id": "R1254_REGIME_SUM_PERSISTENCE_20261212_V1",
+  "registered_at_kst": "2026-12-12T08:39:01+09:00",
+  "status": "PREREGISTERED_BEFORE_EVALUATION",
+  "question": "Does a trailing 50-draw sum regime improve one-step-ahead prediction of the next draw's six-main-number sum versus fixed theoretical mean 138 and expanding historical mean?",
+  "source": {
+    "path": "data/snapshots/lotto_data_through_1253_20261205.csv",
+    "git_blob": "0bc9c0a44d4dc7511f3e052e03958267577256dd",
+    "sha256": "a11d30805405fd3b37a21b65f45681dcc24e8780ef3c933f2b6a13f54c84c644",
+    "cutoff": 1253,
+    "rows": 1253
+  },
+  "target_window": {
+    "first_target": 201,
+    "last_target": 1253,
+    "minimum_prior_history": 50
+  },
+  "predictors": {
+    "fixed_theoretical": "138 for every target",
+    "expanding_mean": "mean of six-main-number sums from rounds 1..t-1",
+    "trailing50_mean": "mean of six-main-number sums from rounds t-50..t-1"
+  },
+  "primary_metric": "paired squared-error improvement: baseline squared error minus trailing50 squared error; positive favors trailing50",
+  "secondary_metric": "paired absolute-error improvement",
+  "inference": {
+    "method": "circular moving-block bootstrap over ordered target loss differences",
+    "replicates": 20000,
+    "block_length": 50,
+    "seed": 12541212,
+    "alpha": 0.05,
+    "ci": "two-sided percentile 95%"
+  },
+  "multiplicity": "one primary comparison (trailing50 vs fixed 138); expanding-mean comparison secondary descriptive only",
+  "decision_rule": "No signal promotion unless primary 95% CI lower bound > 0; this is historical exploration and cannot count as prospective confirmation or qualify the three-line allocator.",
+  "leakage": "For target t, predictors use only rounds <=t-1.",
+  "exclusions": "No tuning of window length, target range, or metric after seeing results; no ticket numbers generated."
+}
