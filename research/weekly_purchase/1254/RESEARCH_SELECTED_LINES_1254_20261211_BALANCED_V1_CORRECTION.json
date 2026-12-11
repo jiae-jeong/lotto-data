@@ -1,0 +1,256 @@
+{
+  "record_id": "TARGET_1254_RESEARCH_SELECTED_BALANCED_LINES_V1_20261211_CORRECTION",
+  "recorded_at_kst": "2026-12-11 08:56 KST",
+  "append_only": true,
+  "target_round": 1254,
+  "data_cutoff": 1253,
+  "source_data_path": "data/snapshots/lotto_data_through_1253_20261211.csv",
+  "data_rows": 1253,
+  "data_sha256": "a11d30805405fd3b37a21b65f45681dcc24e8780ef3c933f2b6a13f54c84c644",
+  "source_data_git_blob_sha": "0bc9c0a44d4dc7511f3e052e03958267577256dd",
+  "data_provenance": {
+    "base_snapshot_path": "data/snapshots/lotto_data_through_1252_20261129.csv",
+    "base_snapshot_git_blob_sha": "80367b9623e021250c58f197865ecff2b2a128f2",
+    "base_snapshot_sha256": "404db1c9b3758586e23b8a08dc59886b7c0818ee09bcf8274ffd3d62ea4194c1",
+    "appended_round": 1253,
+    "appended_date": "2026.12.05",
+    "appended_main_numbers": [
+      6,
+      12,
+      16,
+      20,
+      32,
+      41
+    ],
+    "appended_bonus": 18,
+    "corroboration": [
+      "https://qr.dhlottery.co.kr/?v=1253q061216203241q061216203241q061216203241q061216203241q061216203241161958328614540157",
+      "https://www.yna.co.kr/view/AKR20261205051600002"
+    ],
+    "provenance_note": "Rounds 1..1252 retained byte-for-byte from the repository's verified 1252-draw snapshot. Round 1253 appended from the 2026-12-05 result corroborated by the Donghaeng Lottery QR result page and Yonhap News."
+  },
+  "model": "CANDIDATE_RECALL_BALANCED_SIGNAL_V1",
+  "model_source_path": "automation/candidate_recall_v1.py",
+  "model_source_git_blob_sha": "65d5e68740d09eaa7a8d7e0643ed3ad9c665a014",
+  "candidate_formula": "balanced[n] = (zscore(count(n in prior 30 draws)) + zscore(gap_since_latest_appearance(n)))/2; population standard deviation; exact ties by number ascending.",
+  "allocator": "E045 choose_disjoint_ticket",
+  "allocator_source_path": "automation/three_line_research_1251_v1.py",
+  "allocator_source_git_blob_sha": "ea74fb93f9e5704810a0d51b9a08b49f29fa3513",
+  "runner_path": "automation/research_selected_balanced_three_line_v1.js",
+  "runner_git_blob_sha": "06d33391dd7cdc153e099c456f7028e4462ec3ae",
+  "allocator_formula": "Three sequential calls; role_score=global_score=balanced score; top 16 available candidates; frozen E045 structure adjustment; remove selected numbers after each line.",
+  "parameter_search": false,
+  "friday_model_search": false,
+  "final_selection_randomness": false,
+  "random_or_fallback_selection": false,
+  "final_lines": [
+    [
+      13,
+      17,
+      18,
+      30,
+      31,
+      42
+    ],
+    [
+      3,
+      15,
+      16,
+      34,
+      37,
+      38
+    ],
+    [
+      7,
+      19,
+      22,
+      24,
+      28,
+      43
+    ]
+  ],
+  "line_count": 3,
+  "numbers_per_line": 6,
+  "union_size": 18,
+  "pairwise_disjoint": true,
+  "selected_candidate_ranks": [
+    [
+      {
+        "number": 13,
+        "rank": 1
+      },
+      {
+        "number": 17,
+        "rank": 4
+      },
+      {
+        "number": 18,
+        "rank": 2
+      },
+      {
+        "number": 30,
+        "rank": 7
+      },
+      {
+        "number": 31,
+        "rank": 5
+      },
+      {
+        "number": 42,
+        "rank": 3
+      }
+    ],
+    [
+      {
+        "number": 3,
+        "rank": 10
+      },
+      {
+        "number": 15,
+        "rank": 6
+      },
+      {
+        "number": 16,
+        "rank": 12
+      },
+      {
+        "number": 34,
+        "rank": 11
+      },
+      {
+        "number": 37,
+        "rank": 9
+      },
+      {
+        "number": 38,
+        "rank": 8
+      }
+    ],
+    [
+      {
+        "number": 7,
+        "rank": 19
+      },
+      {
+        "number": 19,
+        "rank": 16
+      },
+      {
+        "number": 22,
+        "rank": 15
+      },
+      {
+        "number": 24,
+        "rank": 13
+      },
+      {
+        "number": 28,
+        "rank": 17
+      },
+      {
+        "number": 43,
+        "rank": 14
+      }
+    ]
+  ],
+  "top20_balanced_candidates": [
+    13,
+    18,
+    42,
+    17,
+    31,
+    15,
+    30,
+    38,
+    37,
+    3,
+    34,
+    16,
+    24,
+    43,
+    22,
+    19,
+    28,
+    44,
+    7,
+    4
+  ],
+  "no_future_leakage": true,
+  "strict_portfolio_pass": false,
+  "strict_gate_status": "STRICT_FAIL / RESEARCH_ONLY; target-1254 exact three-line portfolio is not strict-gate validated; no predictive-superiority claim.",
+  "delivery_status": "RESEARCH_SELECTED_NUMBERS_DELIVERED_ON_USER_REQUEST_NOT_STRICT_PASS",
+  "delivery_label": "연구 기반 추천번호, 통계적 우위 미입증",
+  "selection_rationale": "Applied the pre-existing cutoff-safe CANDIDATE_RECALL_BALANCED_SIGNAL_V1 formula to rounds 1..1253 and the unchanged deterministic E045 allocator to produce three pairwise-disjoint lines. No model search, parameter tuning, randomization, arbitrary selection, post-hoc cherry-picking, or fallback was used.",
+  "regression_check": {
+    "target_1253_cutoff": 1252,
+    "stored_artifact_lines": [
+      [
+        13,
+        16,
+        17,
+        18,
+        31,
+        42
+      ],
+      [
+        12,
+        15,
+        20,
+        30,
+        37,
+        38
+      ],
+      [
+        3,
+        6,
+        24,
+        34,
+        39,
+        43
+      ]
+    ],
+    "recomputed_lines": [
+      [
+        13,
+        16,
+        17,
+        18,
+        31,
+        42
+      ],
+      [
+        12,
+        15,
+        20,
+        30,
+        37,
+        38
+      ],
+      [
+        3,
+        6,
+        24,
+        34,
+        39,
+        43
+      ]
+    ],
+    "exact_match": true
+  },
+  "freeze_seal_status": "NO_THURSDAY_SEAL; manual same-day deterministic reproduction/application on Friday. This is not represented as a Thursday-sealed artifact.",
+  "validation": {
+    "source_rows": 1253,
+    "rounds_contiguous": "1..1253",
+    "row_integrity_errors": 0,
+    "six_distinct_main_numbers_each": true,
+    "main_numbers_in_1_to_45": true,
+    "bonus_valid_and_distinct": true,
+    "cutoff_exclusive_of_target": true,
+    "training_cutoff_rule": "training_through_round = target_round - 1",
+    "line_geometry": "three pairwise-disjoint six-number lines; union18"
+  },
+  "purchase_confirmation": "NOT_CONFIRMED",
+  "correction_of": "research/weekly_purchase/1254/RESEARCH_SELECTED_LINES_1254_20261211_BALANCED_V1.json",
+  "correction_reason": "The first artifact used the create-file commit SHA in the field intended for the source file's Git blob SHA. The exact source file was fetched back from GitHub and its blob SHA is recorded correctly here; lines, data SHA, cutoff, model, allocator and all selection outputs are unchanged.",
+  "source_data_commit_sha": "9f20d157643e56567cfcca2ee6f660818cc22746"
+}
