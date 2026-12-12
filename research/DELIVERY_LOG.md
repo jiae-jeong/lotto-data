@@ -201,3 +201,15 @@ This ledger records combinations displayed to the user, whether or not they were
 - The first delivery event recorded the source file's create commit SHA in the field labelled Git blob SHA. A fresh fetch of `data/snapshots/lotto_data_through_1253_20261211.csv` returned the actual source blob SHA `0bc9c0a44d4dc7511f3e052e03958267577256dd`; the create commit SHA is `9f20d157643e56567cfcca2ee6f660818cc22746`.
 - Corrected immutable artifact: `research/weekly_purchase/1254/RESEARCH_SELECTED_LINES_1254_20261211_BALANCED_V1_CORRECTION.json`; Git commit SHA `4de40e03566597002cae1f2ba8e33895c0691270`.
 - The source file bytes, SHA256, data cutoff, model/allocator code hashes, three selected lines, strict status and purchase-confirmation status are unchanged. No number was recalculated or replaced.
+
+
+
+## POST-DRAW REVIEW — TARGET 1254 — 2026-12-13
+
+- Original pre-draw delivery artifact preserved unchanged: `research/weekly_purchase/1254/RESEARCH_SELECTED_LINES_1254_20261211_BALANCED_V1.json` (blob `f19e41651c9d871600abf3913d8e37325ff3f95e`). Its source-SHA correction artifact is also preserved unchanged (blob `01adfd94d0716e548ac85918a6afffa2a113a2e5`).
+- Draw date: 2026-12-12. Official Donghaeng result page and Yonhap/Newsis corroboration: main numbers 24, 33, 36, 39, 41, 43; bonus 23.
+- Exact originally displayed lines: (1) 13, 17, 18, 30, 31, 42; (2) 3, 15, 16, 34, 37, 38; (3) 7, 19, 22, 24, 28, 43.
+- Recomputed main-number hits by line: [0, 0, 2]. Bonus matches: [false, false, false]. Portfolio max-hit 2; any2+ yes; any3+/4+/5+/6+ no; winning-union coverage 2/6; uncovered winners 33, 36, 39, 41.
+- This is a single-target descriptive review, not evidence of predictive superiority or a reliable estimate of model performance. The original artifact's strict status remains STRICT_FAIL / RESEARCH_ONLY; no PASS promotion.
+- Purchase confirmation remains NOT_CONFIRMED. Display does not establish purchase.
+- Review artifact: `research/weekly_purchase/1254/POST_DRAW_REVIEW_1254_20261213.json`; create commit `412a53b8d45fc55256b4aab3b55ae910aa2b0b80`.
