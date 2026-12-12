@@ -1,0 +1,10 @@
+{
+  "record_id": "TARGET_1254_POSTDRAW_DECOMPOSITION_SOURCE_BLOB_CORRECTION_20261213",
+  "append_only": true,
+  "corrects": "research/weekly_purchase/1254/POST_DRAW_CANDIDATE_ALLOCATOR_DECOMPOSITION_20261213.json",
+  "prior_record_blob_sha": "7af6b350ed9d743ddd24bb2ef951cefcaca592cf",
+  "field": "source_blob_sha",
+  "incorrect_value": "0bc9c0a44d0716e548ac85918a6afffa2a113a2e5",
+  "corrected_value": "0bc9c0a44d4dc7511f3e052e03958267577256dd",
+  "note": "Only the source Git blob SHA field is corrected. Data SHA-256, cutoff, calculation, ranks, recall, reproduced lines, and post-draw metrics are unchanged."
+}
