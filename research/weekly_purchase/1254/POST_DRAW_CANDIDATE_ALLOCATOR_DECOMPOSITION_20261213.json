@@ -1,0 +1,85 @@
+{
+  "record_id": "TARGET_1254_POSTDRAW_CANDIDATE_ALLOCATOR_DECOMPOSITION_20261213",
+  "append_only": true,
+  "target_round": 1254,
+  "training_cutoff": 1253,
+  "source_path": "data/snapshots/lotto_data_through_1253_20261211.csv",
+  "source_blob_sha": "0bc9c0a44d0716e548ac85918a6afffa2a113a2e5",
+  "source_sha256": "a11d30805405fd3b37a21b65f45681dcc24e8780ef3c933f2b6a13f54c84c644",
+  "model": "CANDIDATE_RECALL_BALANCED_SIGNAL_V1",
+  "model_blob_sha": "65d5e68740d09eaa7a8d7e0643ed3ad9c665a014",
+  "allocator": "E045 choose_disjoint_ticket",
+  "allocator_blob_sha": "ea74fb93f9e5704810a0d51b9a08b49f29fa3513",
+  "method": "Recomputed balanced rank from exactly 1..1253 using prior-30 frequency and gap z-scores; reproduced the stored deterministic three-line allocator output byte-for-byte at the line-array level.",
+  "official_winners": [
+    24,
+    33,
+    36,
+    39,
+    41,
+    43
+  ],
+  "winner_ranks": {
+    "24": 13,
+    "33": 45,
+    "36": 35,
+    "39": 21,
+    "41": 40,
+    "43": 14
+  },
+  "candidate_recall": {
+    "10": 0,
+    "15": 2,
+    "20": 2,
+    "25": 3,
+    "30": 3
+  },
+  "allocator_reproduction_exact": true,
+  "reproduced_lines": [
+    [
+      13,
+      17,
+      18,
+      30,
+      31,
+      42
+    ],
+    [
+      3,
+      15,
+      16,
+      34,
+      37,
+      38
+    ],
+    [
+      7,
+      19,
+      22,
+      24,
+      28,
+      43
+    ]
+  ],
+  "per_line_hits": [
+    0,
+    0,
+    2
+  ],
+  "max_hit": 2,
+  "any2": true,
+  "any3": false,
+  "union_coverage": 2,
+  "winning_numbers_excluded_from_top30": [
+    33,
+    36,
+    39
+  ],
+  "winning_numbers_in_top30_but_not_allocated": [
+    24,
+    43
+  ],
+  "diagnosis": "Three of six winners were outside TOP30 (ranks 35, 40, 45). Three winners were in TOP30; two were allocated together in line 3 and one (39, rank 21) was not allocated. This is a single-target descriptive decomposition, not a basis for tuning or model promotion.",
+  "caveat": "Historical rank reconstruction uses only cutoff 1253. The round-1254 outcome is used solely after the stored pre-draw artifact is fixed. Single-target diagnostics do not establish predictive edge.",
+  "purchase_confirmation": "NOT_CONFIRMED"
+}
