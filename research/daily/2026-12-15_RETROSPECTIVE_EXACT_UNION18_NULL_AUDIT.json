@@ -1,0 +1,47 @@
+{
+  "record_id": "RETROSPECTIVE_EXACT_DISJOINT_UNION18_NULL_1254_20261215",
+  "recorded_at_kst": "2026-12-15 08:33 KST",
+  "append_only": true,
+  "study_type": "RETROSPECTIVE_EXACT_NULL_AUDIT_NOT_CONFIRMATORY",
+  "target_round": 1254,
+  "preserved_delivery_artifact": "research/weekly_purchase/1254/RESEARCH_SELECTED_LINES_1254_20261211_BALANCED_V1.json",
+  "preserved_delivery_blob_sha": "f19e41651c9d871600abf3913d8e37325ff3f95e",
+  "post_draw_review": "research/weekly_purchase/1254/POST_DRAW_REVIEW_1254_20261213.json",
+  "post_draw_review_blob_sha": "b4e11a85a1556cdb579c876063589cc246c7f719",
+  "geometry": {
+    "lines": 3,
+    "numbers_per_line": 6,
+    "pairwise_disjoint": true,
+    "union_size": 18,
+    "outside_numbers": 27
+  },
+  "enumeration": {
+    "sample_space_size": 8145060,
+    "method": "Exact combinatorial enumeration over hit counts (a,b,c) in three disjoint six-number lines and d=6-a-b-c outside the union; multiplicity C(6,a)C(6,b)C(6,c)C(27,d).",
+    "total_weight_equals_C45_6": true,
+    "expected_max_hit": 1.5142562485727544,
+    "probability_any_line_2_or_more": 0.4749762432689262,
+    "probability_any_line_3_or_more": 0.07135490714617204,
+    "expected_union_coverage": 2.4,
+    "probability_union_coverage_at_least_2": 0.7852502007351695,
+    "probability_union_coverage_at_least_3": 0.455584120927286
+  },
+  "observed_1254": {
+    "line_hits": [0,0,2],
+    "max_hit": 2,
+    "any2": true,
+    "any3": false,
+    "union_coverage": 2,
+    "winning_union_coverage_fraction": 0.3333333333333333
+  },
+  "interpretation": [
+    "The exact null was independently enumerated for the preserved pairwise-disjoint union18 geometry.",
+    "The observed 1254 outcome (max-hit 2, any2 true, any3 false, union coverage 2) is an ordinary single-draw descriptive outcome under this null; it does not demonstrate model advantage or failure.",
+    "This is retrospective because the target outcome was already observed; it is not prospective confirmation, nested walk-forward evidence, or a strict purchase-policy validation.",
+    "The exact null applies only to disjoint union18 portfolios. It must not be transferred to overlapping-line geometries."
+  ],
+  "purchase_confirmation": "NOT_CONFIRMED",
+  "strict_portfolio_pass": false,
+  "model_change": "NONE",
+  "candidate_numbers_or_purchase_lines_published": false
+}
