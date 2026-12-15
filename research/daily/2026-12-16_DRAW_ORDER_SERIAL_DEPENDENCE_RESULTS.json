@@ -1,0 +1,34 @@
+{
+  "record_id": "RESULT_20261216_DRAW_ORDER_SERIAL_DEPENDENCE",
+  "append_only": true,
+  "prereg_commit": "cac85bd467afc467443fe95b5c082c89b5f486ad",
+  "source_blob_sha": "0bc9c0a44d4dc7511f3e052e03958267577256dd",
+  "source_rows": 1253,
+  "parsed_nonblank_rows": 1253,
+  "first_round": 1,
+  "last_round": 1253,
+  "contiguous": true,
+  "valid_numbers": true,
+  "metrics": [
+    {
+      "name": "sum",
+      "lag1_autocorrelation": 0.00839036883790412,
+      "permutations": 100000,
+      "two_sided_exceedances": 76860,
+      "add_one_p": 0.7686023139768602,
+      "bonferroni_alpha": 0.025,
+      "significant": false
+    },
+    {
+      "name": "odd_count",
+      "lag1_autocorrelation": 0.015394565247017537,
+      "permutations": 100000,
+      "two_sided_exceedances": 58390,
+      "add_one_p": 0.5839041609583904,
+      "bonferroni_alpha": 0.025,
+      "significant": false
+    }
+  ],
+  "method": "Complete draw rows permuted jointly across time; statistic is Pearson lag-1 autocorrelation of feature sequence; xorshift32 seed 20261216; two-sided add-one Monte Carlo p.",
+  "caveat": "Permutation null assumes exchangeable draw order. This tests serial dependence in aggregate draw features only, not individual number predictability or purchase-policy superiority."
+}
