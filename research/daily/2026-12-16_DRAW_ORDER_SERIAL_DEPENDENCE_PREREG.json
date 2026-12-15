@@ -1,0 +1,20 @@
+{
+  "record_id": "HYPOTHESIS_20261216_DRAW_ORDER_SERIAL_DEPENDENCE",
+  "registered_at_kst": "2026-12-16 08:43 KST",
+  "append_only": true,
+  "study_type": "NEW_EXPLORATORY_TEST_NOT_PURCHASE_VALIDATION",
+  "question": "Do consecutive draw-level aggregate features (sum of six main numbers and odd-count) exhibit serial dependence beyond exchangeable draw order?",
+  "source": "data/snapshots/lotto_data_through_1253_20261211.csv",
+  "source_expected_rows": 1253,
+  "source_cutoff": 1253,
+  "target_information_rule": "No prediction target is constructed; each statistic uses only the fixed historical sequence through 1253.",
+  "metrics": [
+    "lag1_Pearson_autocorrelation_of_draw_sum",
+    "lag1_Pearson_autocorrelation_of_odd_count"
+  ],
+  "null": "Permutation of complete draw rows across time, preserving each draw's internal six-number structure and marginal distribution.",
+  "test": "Two-sided Monte Carlo permutation test; 100000 permutations; deterministic xorshift32 seed 20261216; add-one p-value.",
+  "multiplicity": "Bonferroni family alpha 0.05 across two prespecified metrics; per-metric alpha 0.025.",
+  "exclusions": "No model tuning, no number ranking, no candidate or purchase lines, no use of target 1254 outcome in estimation.",
+  "interpretation_limit": "A serial-dependence result would be descriptive/exploratory and would not establish number-level predictability or three-line purchase superiority."
+}
