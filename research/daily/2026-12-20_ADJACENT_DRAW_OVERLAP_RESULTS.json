@@ -1,0 +1,97 @@
+{
+  "study_id": "E1256_ADJACENT_DRAW_SET_OVERLAP_EXACT_NULL_V1",
+  "evidence_class": "RETROSPECTIVE_EXPLORATORY_NOT_CONFIRMATORY",
+  "data_cutoff": 1255,
+  "base_snapshot": "data/snapshots/lotto_data_through_1253_20261205.csv",
+  "base_blob_sha": "0bc9c0a44d4dc7511f3e052e03958267577256dd",
+  "base_registered_sha256": "a11d30805405fd3b37a21b65f45681dcc24e8780ef3c933f2b6a13f54c84c644",
+  "appended_working_rows": [
+    {
+      "round": 1254,
+      "date": "2026-12-12",
+      "main": [
+        24,
+        33,
+        36,
+        39,
+        41,
+        43
+      ],
+      "bonus": 23,
+      "sources": [
+        "Yonhap",
+        "Newsis"
+      ]
+    },
+    {
+      "round": 1255,
+      "date": "2026-12-19",
+      "main": [
+        4,
+        14,
+        16,
+        23,
+        31,
+        45
+      ],
+      "bonus": 27,
+      "sources": [
+        "Yonhap",
+        "Newsis"
+      ]
+    }
+  ],
+  "validation": {
+    "rows": 1255,
+    "transitions": 1254,
+    "sequence_errors": 0,
+    "invalid_main_rows": 0,
+    "bonuses_in_main": false,
+    "canonical_snapshot_modified": false,
+    "working_copy_only": true
+  },
+  "null": {
+    "distribution": "Hypergeometric(N=45,K=6,n=6)",
+    "category_order": [
+      "0",
+      "1",
+      "2",
+      "3+"
+    ],
+    "probabilities": [
+      0.40056463672459136,
+      0.4241272624142732,
+      0.15147402229081186,
+      0.023834078570323606
+    ],
+    "expected_counts": [
+      502.3080544526376,
+      531.8555870674986,
+      189.94842395267807,
+      29.887934527185802
+    ]
+  },
+  "observed": {
+    "counts": [
+      484,
+      533,
+      211,
+      26
+    ],
+    "mean_shared_numbers": 0.8237639553429027,
+    "expected_mean": 0.8,
+    "pearson_chi_square": 3.5086099829364596,
+    "df": 3,
+    "asymptotic_p_value": 0.3196471506019674
+  },
+  "latest_transition": {
+    "round_1254_to_1255_shared_main_numbers": 0
+  },
+  "interpretation": "No evidence of adjacent-draw overlap distribution departure from the independent uniform 6/45 null in this exploratory retrospective test. No predictive claim or model change.",
+  "limitations": [
+    "Asymptotic chi-square reference; smallest expected category count is 29.89.",
+    "The study is retrospective and cannot count as untouched or prospective confirmation.",
+    "No candidate bank, portfolio allocator, nested strict gate, Bonferroni CI, or 50-target policy block test was run."
+  ],
+  "decision": "NO_MODEL_PROMOTION; NO_CANDIDATE_OR_PURCHASE_LINES; TARGET_1256_NOT_READY"
+}
