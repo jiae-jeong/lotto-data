@@ -1,0 +1,18 @@
+{
+  "study_id": "E1256_ADJACENT_DRAW_SET_OVERLAP_EXACT_NULL_V1",
+  "registered_at_kst": "2026-12-20T08:18:18+09:00",
+  "append_only": true,
+  "evidence_class": "RETROSPECTIVE_EXPLORATORY_NOT_CONFIRMATORY",
+  "question": "Across adjacent Lotto 6/45 draws, does the number of shared main numbers differ from the exact independent-draw hypergeometric null?",
+  "data_cutoff": 1255,
+  "target_range": "round transitions 2..1255 inclusive",
+  "sample_size": 1254,
+  "unit": "intersection size of the six main numbers in draw t and draw t-1; bonus excluded",
+  "null": "For independent uniform 6-of-45 draws, X ~ Hypergeometric(N=45,K=6,n=6), P(X=k)=C(6,k)C(39,6-k)/C(45,6).",
+  "primary_statistic": "Pearson goodness-of-fit statistic over categories 0,1,2,3+; exact null category probabilities aggregated accordingly.",
+  "decision": "Exploratory only; report the asymptotic chi-square reference and expected counts. No model promotion or purchase-policy change regardless of result.",
+  "multiplicity": "Single prespecified primary omnibus statistic; descriptive only, no confirmatory family claim.",
+  "leakage": "This is retrospective and uses observed rounds through 1255. It is not an untouched holdout or prospective confirmation.",
+  "exclusions": "Bonus numbers excluded. No post-hoc category changes, no candidate-number generation, no 3-line allocator tuning.",
+  "source_plan": "Repository snapshot through 1253 plus separately corroborated official results for 1254 and 1255; working copy only. Canonical source remains immutable."
+}
