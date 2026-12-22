@@ -1,0 +1,17 @@
+{
+  "study_id":"E1255_JOINT_SUM_ODD_STRUCTURAL_NULL_AUDIT",
+  "date":"2026-12-23",
+  "status":"PREREGISTERED_BEFORE_CALCULATION",
+  "evidence_class":"RETROSPECTIVE_DESCRIPTIVE_NULL_AUDIT_NOT_PREDICTIVE",
+  "question":"Is the 1255 draw's joint (main-number sum, odd-count) cell rare under uniform 6-of-45, and how often did that exact cell occur in the repository's 1..1252 historical series?",
+  "target_draw":1255,
+  "historical_source":"lotto_data.csv",
+  "historical_cutoff":1252,
+  "feature_definition":{"sum":"sum of six main numbers","odd_count":"count of odd main numbers","bonus_excluded":true},
+  "fixed_metrics":["target sum and odd_count","exact combinatorial probability of the target joint cell by enumerating all C(45,6) combinations","historical count of exact same (sum,odd_count) cell in rounds 1..1252","historical marginal means and standard deviations for sum and odd_count"],
+  "methods":{"sample_space":"all 8,145,060 unordered six-number subsets of 1..45","probability":"exact enumeration, not Monte Carlo","historical_comparison":"descriptive count only; no p-value or inferential claim because target cell is observed post-draw"},
+  "multiplicity":"No hypothesis screen and no model-selection use; single descriptive target-cell audit only.",
+  "leakage_controls":["1255 result is used only as a retrospective descriptive target","historical comparator ends at round 1252; 1253..1255 excluded from historical baseline","no candidate ranking, model weight, or purchase allocator changes"],
+  "decision_rule":"No predictive promotion regardless of rarity; any unusual cell is recorded as descriptive and requires a separately preregistered future test.",
+  "append_only":true
+}
