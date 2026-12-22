@@ -1,0 +1,52 @@
+{
+  "study_id": "E1255_JOINT_SUM_ODD_STRUCTURAL_NULL_AUDIT",
+  "prereg_commit": "1f7fbad08031caf8aa58bec2caf425d19a112f51",
+  "evidence_class": "RETROSPECTIVE_DESCRIPTIVE_NULL_AUDIT_NOT_PREDICTIVE",
+  "source_path": "lotto_data.csv",
+  "source_blob_sha": "80367b9623e021250c58f197865ecff2b2a128f2",
+  "source_nonblank_rows": 1252,
+  "first_round": 1,
+  "last_round": 1252,
+  "contiguous": true,
+  "number_validation": true,
+  "target": {
+    "round": 1255,
+    "draw_date": "2026-12-19",
+    "main_numbers": [
+      4,
+      14,
+      16,
+      23,
+      31,
+      45
+    ],
+    "bonus": 27,
+    "sum": 133,
+    "odd_count": 3,
+    "source": "Yonhap and Newsis reports dated 2026-12-19"
+  },
+  "historical_baseline": {
+    "cutoff": 1252,
+    "mean_sum": 138.31389776357827,
+    "population_sd_sum": 30.622973143841893,
+    "mean_odd_count": 3.06629392971246,
+    "population_sd_odd_count": 1.1540654642237411,
+    "exact_same_joint_cell_count": 14
+  },
+  "exact_uniform_6_of_45": {
+    "enumeration": "dynamic-programming exact count over all 45 choose 6 subsets",
+    "total_combinations": 8145060,
+    "target_cell_ways": 69142,
+    "target_cell_probability": 0.008488826356098052,
+    "enumeration_complete": true
+  },
+  "interpretation": "The target's sum and odd-count are close to historical means. The exact joint cell has probability about 0.849% under uniform 6/45 and occurred 14 times in 1,252 historical draws. Because the target cell is selected after observing round 1255, this is descriptive only; no p-value, predictive claim, model update, or candidate promotion.",
+  "caveats": [
+    "Canonical CSV is through 1252; no canonical cutoff-1255 snapshot or SHA-256 was created.",
+    "1253-1255 are excluded from the historical baseline.",
+    "A trailing blank CSV line was ignored; 1,252 nonblank data rows validated.",
+    "No 1255 pre-draw recommendation artifact was recovered in this run.",
+    "No 1255 recommendation numbers were reconstructed or displayed.",
+    "Strict three-line gate and prospective confirmation remain unmet."
+  ]
+}
