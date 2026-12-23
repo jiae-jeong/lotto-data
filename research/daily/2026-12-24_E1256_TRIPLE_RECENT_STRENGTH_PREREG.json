@@ -1,0 +1,20 @@
+{
+  "study_id": "E1256_TRIPLE_RECENT_STRENGTH_FALSIFICATION_V1",
+  "created_at_kst": "2026-12-24T08:13:32+09:00",
+  "evidence_class": "RETROSPECTIVE_CUTOFF_SAFE_EXPLORATORY",
+  "question": "Do triples with unusually high occurrence strength in the immediately preceding 50 draws recur in the next draw more often than the exact uniform triple-bank expectation?",
+  "source": "data/snapshots/lotto_data_through_1253_20261211.csv",
+  "source_blob_sha": "0bc9c0a44d4dc7511f3e052e03958267577256dd",
+  "source_sha256_claimed_in_repository": "a11d30805405fd3b37a21b65f45681dcc24e8780ef3c933f2b6a13f54c84c644",
+  "targets": "401..1253 inclusive",
+  "cutoff_rule": "For target t, use only draws 1..t-1. The target outcome is accessed only after the top-1000 triple set is frozen for that target.",
+  "feature": "For every unordered triple among C(45,3)=14190, compute recent_count over last min(50,t-1) draws and prior_count over the preceding min(150,max(0,t-151)) draws. Score = (recent_count+0.5)/(recent_window_length+1) - (prior_count+0.5)/(prior_window_length+1). At targets with fewer than 200 prior draws, use the available windows and include only targets t>=401 so full 50+150 history exists.",
+  "selection": "Select exactly top 1000 triples by score descending; ties by recent_count descending, prior_count ascending, then lexicographic triple ascending.",
+  "primary_metric": "Mean number of selected triples contained in the next draw (20 triples per draw).",
+  "exact_null": "For any fixed bank of 1000 distinct triples, expected hits per six-number draw = 1000*20/14190. This is an exact linearity-of-expectation reference; no independence assumption among triples.",
+  "secondary_metrics": ["50-target non-overlapping block mean deltas, retaining final remainder", "share of blocks with positive delta"],
+  "multiplicity": "One primary hypothesis and one primary metric; secondary block summaries are descriptive. No post-hoc alternative K or window search.",
+  "limitations": "Historical outcomes 401..1253 are already public and previously explored data; this is not untouched, prospective, or confirmatory. No model promotion or purchase readiness may result from this study.",
+  "decision_rule": "Any positive historical result is exploratory only. A non-positive result weakens this specific triple-recent-strength hypothesis. No candidate ranking or three-line allocator change is permitted.",
+  "append_only": true
+}
