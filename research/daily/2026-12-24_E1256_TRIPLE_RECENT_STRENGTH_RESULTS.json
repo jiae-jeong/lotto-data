@@ -1,0 +1,158 @@
+{
+  "study_id": "E1256_TRIPLE_RECENT_STRENGTH_FALSIFICATION_V1",
+  "prereg_commit": "ec452f521b924c6d2933168dad5da233e3834073",
+  "source_path": "data/snapshots/lotto_data_through_1253_20261211.csv",
+  "source_blob_sha": "0bc9c0a44d4dc7511f3e052e03958267577256dd",
+  "source_sha256": "not independently recomputed in this run",
+  "validated_rows": 1253,
+  "rounds": "1..1253",
+  "triples_total": 14190,
+  "targets": "401..1253",
+  "target_count": 853,
+  "score": "(recent50_count+0.5)/51 - (prior150_count+0.5)/151",
+  "selection": "top 1000 by score desc, recent count desc, prior count asc, lexicographic triple index asc",
+  "exact_null_expected_hits_per_target": 1.409443269908386,
+  "observed_mean_selected_triple_hits": 1.3774912075029304,
+  "mean_delta_vs_exact_null": -0.03195206240545561,
+  "block_size": 50,
+  "blocks": [
+    {
+      "from": 401,
+      "to": 450,
+      "n": 50,
+      "delta": -0.12944326990838598,
+      "positive": false
+    },
+    {
+      "from": 451,
+      "to": 500,
+      "n": 50,
+      "delta": 0.09055673009161393,
+      "positive": true
+    },
+    {
+      "from": 501,
+      "to": 550,
+      "n": 50,
+      "delta": -0.2094432699083861,
+      "positive": false
+    },
+    {
+      "from": 551,
+      "to": 600,
+      "n": 50,
+      "delta": -0.169443269908386,
+      "positive": false
+    },
+    {
+      "from": 601,
+      "to": 650,
+      "n": 50,
+      "delta": 0.2705567300916133,
+      "positive": true
+    },
+    {
+      "from": 651,
+      "to": 700,
+      "n": 50,
+      "delta": -0.22944326990838626,
+      "positive": false
+    },
+    {
+      "from": 701,
+      "to": 750,
+      "n": 50,
+      "delta": -0.20944326990838624,
+      "positive": false
+    },
+    {
+      "from": 751,
+      "to": 800,
+      "n": 50,
+      "delta": 0.29055673009161354,
+      "positive": true
+    },
+    {
+      "from": 801,
+      "to": 850,
+      "n": 50,
+      "delta": 0.5105567300916136,
+      "positive": true
+    },
+    {
+      "from": 851,
+      "to": 900,
+      "n": 50,
+      "delta": -0.04944326990838603,
+      "positive": false
+    },
+    {
+      "from": 901,
+      "to": 950,
+      "n": 50,
+      "delta": -0.04944326990838597,
+      "positive": false
+    },
+    {
+      "from": 951,
+      "to": 1000,
+      "n": 50,
+      "delta": -0.24944326990838625,
+      "positive": false
+    },
+    {
+      "from": 1001,
+      "to": 1050,
+      "n": 50,
+      "delta": -0.22944326990838604,
+      "positive": false
+    },
+    {
+      "from": 1051,
+      "to": 1100,
+      "n": 50,
+      "delta": -0.009443269908385994,
+      "positive": false
+    },
+    {
+      "from": 1101,
+      "to": 1150,
+      "n": 50,
+      "delta": 0.010556730091614073,
+      "positive": true
+    },
+    {
+      "from": 1151,
+      "to": 1200,
+      "n": 50,
+      "delta": -0.08944326990838602,
+      "positive": false
+    },
+    {
+      "from": 1201,
+      "to": 1250,
+      "n": 50,
+      "delta": -0.029443269908386017,
+      "positive": false
+    },
+    {
+      "from": 1251,
+      "to": 1253,
+      "n": 3,
+      "delta": -1.0761099365750528,
+      "positive": false
+    }
+  ],
+  "positive_blocks": 5,
+  "block_count": 18,
+  "positive_block_share": 0.2777777777777778,
+  "bootstrap": {
+    "method": "20,000 resamples of 17 complete 50-target block means; final 3-target remainder excluded from interval but retained in full-sample mean and block-share",
+    "seed": 20261224,
+    "ci95_full_block_mean_delta": [
+      -0.11767856402603316,
+      0.07879202420926085
+    ]
+  },
+  "interpretation": "Historical exploratory falsification only; no prospective or untouched status; no promotion."
+}
