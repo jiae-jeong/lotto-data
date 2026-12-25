@@ -213,3 +213,26 @@ This ledger records combinations displayed to the user, whether or not they were
 - This is a single-target descriptive review, not evidence of predictive superiority or a reliable estimate of model performance. The original artifact's strict status remains STRICT_FAIL / RESEARCH_ONLY; no PASS promotion.
 - Purchase confirmation remains NOT_CONFIRMED. Display does not establish purchase.
 - Review artifact: `research/weekly_purchase/1254/POST_DRAW_REVIEW_1254_20261213.json`; create commit `412a53b8d45fc55256b4aab3b55ae910aa2b0b80`.
+
+
+## Event 2026-12-25 — target round 1256
+
+- Delivery timestamp: 2026-12-25T10:37:53.083+09:00.
+- Delivery status: `RESEARCH_SELECTED_NUMBERS_DELIVERED_ON_USER_REQUEST_NOT_STRICT_PASS`.
+- Delivery label: **연구 기반 추천번호, 통계적 우위 미입증**.
+- Exact lines displayed:
+  1. 13, 15, 16, 17, 18, 38
+  2. 3, 22, 30, 34, 37, 42
+  3. 7, 23, 24, 28, 31, 44
+- Model: `CANDIDATE_RECALL_BALANCED_SIGNAL_V1`; source `automation/candidate_recall_v1.py`; blob SHA `65d5e68740d09eaa7a8d7e0643ed3ad9c665a014`.
+- Runner: `automation/research_selected_balanced_three_line_v1.js`; blob SHA `06d33391dd7cdc153e099c456f7028e4462ec3ae`.
+- Allocator: deterministic `E045 choose_disjoint_ticket`; source `automation/three_line_research_1251_v1.py`; blob SHA `ea74fb93f9e5704810a0d51b9a08b49f29fa3513`.
+- Target/cutoff: 1256 / 1255. Data snapshot: `data/snapshots/lotto_data_through_1255_20261225.csv`; 1,255 contiguous rows; SHA256 `b5049245a607bc9513f46d15ac38674a9d53f49b22d73e7a866fac201014b1ea`; Git blob SHA `cf732cd974d94ba17e46148fdc0082d4eeacc21e`.
+- New appended source rows: target 1254 (2026-12-12) and target 1255 (2026-12-19), cross-checked against Yonhap and Newsis for each draw. Provenance file: `data/snapshots/lotto_data_through_1255_20261225_SOURCE.json`; blob SHA `ae92ea0dc74692d5f4eaa04e9b11e8eedd297435`.
+- Integrity: exactly 3 lines × 6; all numbers 1–45; no within-line duplicates; pairwise-disjoint lines; union size 18; all 1,255 rows validated; no target-1256/future draw data used.
+- Regression: the unchanged deterministic runner/allocator replayed target 1254 using cutoff 1253 and exactly matched the preserved target-1254 balanced artifact.
+- Strict status: `RESEARCH_ONLY / NOT_VALIDATED_FOR_THIS_BALANCED_PLUS_E045_PORTFOLIO`; `strict_portfolio_pass=false`. No PASS promotion or predictive-superiority claim.
+- Selection rationale: pre-existing `CANDIDATE_RECALL_BALANCED_SIGNAL_V1` ranking (standardized prior-30-draw frequency plus standardized gap since last appearance), followed by the unchanged E045 deterministic allocator. No Friday model search, parameter tuning, randomization, arbitrary selection, or fallback was used.
+- Freeze/seal: no Thursday 1256 freeze/seal artifact was found. This is recorded as a deterministic user-requested Friday recovery using the existing fixed model/allocator, not as reproduction of a Thursday seal.
+- Purchase confirmation: `NOT_CONFIRMED`; delivery does not establish purchase.
+- Artifact: `research/weekly_purchase/1256/RESEARCH_SELECTED_LINES_1256_20261225_BALANCED_V1.json`; blob SHA `0ea1b30f0d575f856f2f92d968fe7e74db0f6f26`.
