@@ -1,0 +1,46 @@
+{
+  "study_id": "E1260_BALANCED_TOP30_PRIOR_BLOCK_REGIME_PERSISTENCE",
+  "registered_at_kst": "2026-12-26T08:08:00+09:00",
+  "status": "PREREGISTERED_BEFORE_REGIME_RESULT_CALCULATION",
+  "question": "Does the immediately preceding non-overlapping 50-target block's candidate_recall@30 delta versus the exact uniform expectation predict the next 50-target block's delta for the frozen balanced frequency-plus-gap ranker?",
+  "data": {
+    "path": "data/snapshots/lotto_data_through_1255_20261225.csv",
+    "git_blob_sha": "cf732cd974d94ba17e46148fdc0082d4eeacc21e",
+    "declared_sha256": "b5049245a607bc9513f46d15ac38674a9d53f49b22d73e7a866fac201014b1ea",
+    "cutoff": 1255,
+    "targets": "201..1255 inclusive",
+    "target_count": 1055
+  },
+  "frozen_model": {
+    "source": "automation/candidate_recall_v1.py",
+    "blob_sha": "65d5e68740d09eaa7a8d7e0643ed3ad9c665a014",
+    "ranker": "balanced=(zscore(prior30_frequency)+zscore(gap_since_last_appearance))/2; population SD; ascending number breaks ties",
+    "candidate_k": 30,
+    "target_cutoff": "only draws 1..t-1"
+  },
+  "outcome": {
+    "per_target": "number of winning main numbers in top30 minus exact uniform expectation 30*6/45=4",
+    "blocks": "non-overlapping chronological 50-target blocks beginning at target 201",
+    "remainder": "retain final 5-target residual block; report separately and do not discard"
+  },
+  "primary_test": {
+    "pairs": "for complete blocks 2..21, pair prior block mean delta with current block mean delta (20 sequential pairs)",
+    "statistic": "Spearman rank correlation",
+    "null": "two-sided permutation test by shuffling the 20 next-block outcomes relative to fixed preceding-block predictors",
+    "permutations": 100000,
+    "seed": 2026122601,
+    "alpha": 0.05,
+    "no_hyperparameter_search": true
+  },
+  "secondary": {
+    "classifier": "predict next block positive if previous complete block mean delta >0; compare accuracy with majority-class and always-positive baselines",
+    "residual_block": "predict final 5-target residual using preceding complete block, report descriptively only"
+  },
+  "limitations": [
+    "Historical data have prior exposure and are not untouched or prospective.",
+    "This is a candidate-stage regime persistence test, not the three-line portfolio strict gate.",
+    "No candidate numbers or purchase lines are authorized for display.",
+    "No promotion to a purchase model from this result."
+  ],
+  "append_only": true
+}
