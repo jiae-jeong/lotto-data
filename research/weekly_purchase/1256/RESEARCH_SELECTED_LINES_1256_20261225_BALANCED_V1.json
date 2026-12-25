@@ -1,0 +1,160 @@
+{
+  "record_id": "TARGET_1256_RESEARCH_SELECTED_BALANCED_LINES_V1",
+  "recorded_at_kst": "2026-12-25T10:37:53.083+09:00",
+  "append_only": true,
+  "target_round": 1256,
+  "draw_date": "2026-12-26",
+  "data_cutoff": 1255,
+  "source_data_path": "data/snapshots/lotto_data_through_1255_20261225.csv",
+  "data_rows": 1255,
+  "data_sha256": "b5049245a607bc9513f46d15ac38674a9d53f49b22d73e7a866fac201014b1ea",
+  "source_data_git_blob_sha": "cf732cd974d94ba17e46148fdc0082d4eeacc21e",
+  "source_provenance_path": "data/snapshots/lotto_data_through_1255_20261225_SOURCE.json",
+  "source_provenance_git_blob_sha": "1a1e1415e8c6bb118c91d199331e88d2be0341b6",
+  "model": "CANDIDATE_RECALL_BALANCED_SIGNAL_V1",
+  "model_source_path": "automation/candidate_recall_v1.py",
+  "model_source_git_blob_sha": "65d5e68740d09eaa7a8d7e0643ed3ad9c665a014",
+  "runner_source_path": "automation/research_selected_balanced_three_line_v1.js",
+  "runner_source_git_blob_sha": "06d33391dd7cdc153e099c456f7028e4462ec3ae",
+  "allocator": "E045 choose_disjoint_ticket",
+  "allocator_source_path": "automation/three_line_research_1251_v1.py",
+  "allocator_source_git_blob_sha": "ea74fb93f9e5704810a0d51b9a08b49f29fa3513",
+  "candidate_formula": "balanced[n]=(zscore(count(n in prior 30 draws))+zscore(gap since latest appearance(n)))/2; population standard deviation; score ties ranked by number ascending.",
+  "allocator_formula": "Three sequential deterministic E045 calls; top 16 available candidates per line; maximize frozen E045 line score with odd/low/consecutive/band adjustments; remove all selected numbers after each line; sort each final ticket ascending.",
+  "parameter_search": false,
+  "friday_tuning": false,
+  "final_selection_randomness": false,
+  "final_lines": [
+    [
+      13,
+      15,
+      16,
+      17,
+      18,
+      38
+    ],
+    [
+      3,
+      22,
+      30,
+      34,
+      37,
+      42
+    ],
+    [
+      7,
+      23,
+      24,
+      28,
+      31,
+      44
+    ]
+  ],
+  "line_count": 3,
+  "numbers_per_line": 6,
+  "union_size": 18,
+  "pairwise_disjoint": true,
+  "selected_candidate_ranks": [
+    [
+      {
+        "number": 13,
+        "rank": 1
+      },
+      {
+        "number": 15,
+        "rank": 5
+      },
+      {
+        "number": 16,
+        "rank": 4
+      },
+      {
+        "number": 17,
+        "rank": 3
+      },
+      {
+        "number": 18,
+        "rank": 2
+      },
+      {
+        "number": 38,
+        "rank": 6
+      }
+    ],
+    [
+      {
+        "number": 3,
+        "rank": 11
+      },
+      {
+        "number": 22,
+        "rank": 12
+      },
+      {
+        "number": 30,
+        "rank": 8
+      },
+      {
+        "number": 34,
+        "rank": 9
+      },
+      {
+        "number": 37,
+        "rank": 10
+      },
+      {
+        "number": 42,
+        "rank": 7
+      }
+    ],
+    [
+      {
+        "number": 7,
+        "rank": 14
+      },
+      {
+        "number": 23,
+        "rank": 16
+      },
+      {
+        "number": 24,
+        "rank": 15
+      },
+      {
+        "number": 28,
+        "rank": 13
+      },
+      {
+        "number": 31,
+        "rank": 17
+      },
+      {
+        "number": 44,
+        "rank": 19
+      }
+    ]
+  ],
+  "no_future_leakage": true,
+  "strict_portfolio_pass": false,
+  "strict_gate_status": "RESEARCH_ONLY / NOT_VALIDATED_FOR_THIS_BALANCED_PLUS_E045_PORTFOLIO",
+  "delivery_status": "RESEARCH_SELECTED_NUMBERS_DELIVERED_ON_USER_REQUEST_NOT_STRICT_PASS",
+  "delivery_label": "연구 기반 추천번호, 통계적 우위 미입증",
+  "selection_rationale": "Applied the pre-existing CANDIDATE_RECALL_BALANCED_SIGNAL_V1 and unchanged deterministic E045 allocator. The implementation was regression-checked on target 1254 using cutoff 1253 and reproduced the preserved 1254 artifact's exact three lines. No Friday model search, parameter tuning, randomization, arbitrary selection, or fallback was used.",
+  "freeze_seal_status": "NO_THURSDAY_SEAL_FOUND; this is a deterministic user-requested Friday recovery using the already-existing fixed model and allocator, not a claim that a Thursday seal existed.",
+  "validation": {
+    "source_rows": 1255,
+    "rounds_contiguous": "1..1255",
+    "row_integrity_errors": 0,
+    "six_distinct_main_numbers_each": true,
+    "main_numbers_in_1_to_45": true,
+    "bonus_valid_and_distinct": true,
+    "cutoff_exclusive_of_target": true,
+    "training_cutoff_rule": "training_through_round=target_round-1",
+    "line_count": 3,
+    "numbers_per_line": 6,
+    "pairwise_disjoint": true,
+    "union_size": 18,
+    "replay_target_1254_against_preserved_artifact": "EXACT_MATCH"
+  },
+  "purchase_confirmation": "NOT_CONFIRMED"
+}
