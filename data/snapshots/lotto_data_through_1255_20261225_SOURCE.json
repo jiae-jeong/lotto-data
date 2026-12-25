@@ -1,0 +1,61 @@
+{
+  "record_id": "LOTTO_DATA_SOURCE_1255_CUTOFF_20261225",
+  "created_at_kst": "2026-12-25T10:37:53.083+09:00",
+  "source_file": "data/snapshots/lotto_data_through_1255_20261225.csv",
+  "source_git_blob_sha": "cf732cd974d94ba17e46148fdc0082d4eeacc21e",
+  "source_sha256": "b5049245a607bc9513f46d15ac38674a9d53f49b22d73e7a866fac201014b1ea",
+  "rows": 1255,
+  "rounds": "1..1255 contiguous",
+  "base_snapshot": {
+    "path": "data/snapshots/lotto_data_through_1253_20261211.csv",
+    "git_blob_sha": "0bc9c0a44d4dc7511f3e052e03958267577256dd",
+    "sha256": "a11d30805405fd3b37a21b65f45681dcc24e8780ef3c933f2b6a13f54c84c644"
+  },
+  "appended_draws": [
+    {
+      "round": 1254,
+      "date": "2026-12-12",
+      "main_numbers": [
+        24,
+        33,
+        36,
+        39,
+        41,
+        43
+      ],
+      "bonus": 23,
+      "sources": [
+        "https://www.yna.co.kr/view/AKR20261212046900002",
+        "https://www.newsis.com/view/NISX20261212_0003906509"
+      ]
+    },
+    {
+      "round": 1255,
+      "date": "2026-12-19",
+      "main_numbers": [
+        4,
+        14,
+        16,
+        23,
+        31,
+        45
+      ],
+      "bonus": 27,
+      "sources": [
+        "https://www.yna.co.kr/view/AKR20261219059900002",
+        "https://www.newsis.com/view/NISX20261219_0000000000"
+      ]
+    }
+  ],
+  "cross_source_agreement": true,
+  "validation": {
+    "row_count": 1255,
+    "contiguous_rounds": true,
+    "six_unique_main_numbers_each": true,
+    "main_numbers_range_1_to_45": true,
+    "bonus_range_1_to_45": true,
+    "bonus_not_in_main": true,
+    "validation_errors": 0
+  },
+  "note": "A derived immutable snapshot: preserved the repository's verified 1..1253 source bytes and appended rounds 1254 and 1255 from two corroborating result reports for each draw. Direct Donghaeng API payload was not retrieved."
+}
