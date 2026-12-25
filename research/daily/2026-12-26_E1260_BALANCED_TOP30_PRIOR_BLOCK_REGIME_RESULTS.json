@@ -1,0 +1,157 @@
+{
+  "study_id": "E1260_BALANCED_TOP30_PRIOR_BLOCK_REGIME_PERSISTENCE",
+  "recorded_at_kst": "2026-12-26T08:08:00+09:00",
+  "preregistration_path": "research/daily/2026-12-26_E1260_BALANCED_TOP30_PRIOR_BLOCK_REGIME_PREREG.json",
+  "preregistration_commit": "45aa4b8da270c52e13e6a891bae0a73fd314c603",
+  "status": "HISTORICAL_EXPLORATORY_NO_PROMOTION",
+  "data": {
+    "path": "data/snapshots/lotto_data_through_1255_20261225.csv",
+    "rows": 1255,
+    "rounds": "1..1255 contiguous",
+    "validation_errors": 0,
+    "git_blob_sha": "cf732cd974d94ba17e46148fdc0082d4eeacc21e",
+    "sha256": "b5049245a607bc9513f46d15ac38674a9d53f49b22d73e7a866fac201014b1ea",
+    "sha256_independently_recomputed": true,
+    "provenance_path": "data/snapshots/lotto_data_through_1255_20261225_SOURCE.json",
+    "provenance_blob_sha": "ae92ea0dc74692d5f4eaa04e9b11e8eedd297435",
+    "sources_cross_checked": [
+      "https://www.yna.co.kr/amp/view/AKR20261219059900002",
+      "https://www.newsis.com/view/NISX20261219_0003916085"
+    ]
+  },
+  "model": {
+    "name": "CANDIDATE_RECALL_BALANCED_SIGNAL_V1",
+    "source": "automation/candidate_recall_v1.py",
+    "source_blob_sha": "65d5e68740d09eaa7a8d7e0643ed3ad9c665a014",
+    "formula": "mean of population-z-scored prior-30-draw frequency and gap since last appearance; ascending number breaks ties",
+    "cutoff_rule": "target t uses only rounds 1..t-1"
+  },
+  "candidate_recall_walkforward": {
+    "targets": "201..1255",
+    "target_count": 1055,
+    "exact_uniform_mean_hits_by_k": {
+      "10": 1.333333,
+      "15": 2,
+      "20": 2.666667,
+      "25": 3.333333,
+      "30": 4
+    },
+    "metrics": {
+      "10": {
+        "mean_hits": 1.363033,
+        "delta_vs_uniform": 0.0297,
+        "observed_capture_3plus": 0.124171,
+        "uniform_capture_3plus": 0.112876,
+        "positive_50_target_block_share": 0.5,
+        "bonferroni_99_ci_delta": [
+          -0.044234,
+          0.107425
+        ]
+      },
+      "15": {
+        "mean_hits": 2.021801,
+        "delta_vs_uniform": 0.021801,
+        "observed_capture_3plus": 0.318483,
+        "uniform_capture_3plus": 0.311375,
+        "positive_50_target_block_share": 0.5,
+        "bonferroni_99_ci_delta": [
+          -0.050237,
+          0.09763
+        ]
+      },
+      "20": {
+        "mean_hits": 2.666351,
+        "delta_vs_uniform": -0.000316,
+        "observed_capture_3plus": 0.556398,
+        "uniform_capture_3plus": 0.55271,
+        "positive_50_target_block_share": 0.5455,
+        "bonferroni_99_ci_delta": [
+          -0.078041,
+          0.073618
+        ]
+      },
+      "25": {
+        "mean_hits": 3.327014,
+        "delta_vs_uniform": -0.006319,
+        "observed_capture_3plus": 0.762085,
+        "uniform_capture_3plus": 0.769202,
+        "positive_50_target_block_share": 0.6364,
+        "bonferroni_99_ci_delta": [
+          -0.073618,
+          0.048657
+        ]
+      },
+      "30": {
+        "mean_hits": 3.971564,
+        "delta_vs_uniform": -0.028436,
+        "observed_capture_3plus": 0.911848,
+        "uniform_capture_3plus": 0.915425,
+        "positive_50_target_block_share": 0.5,
+        "bonferroni_99_ci_delta": [
+          -0.104265,
+          0.046445
+        ]
+      }
+    },
+    "block_bootstrap": {
+      "complete_blocks": 21,
+      "block_size": 50,
+      "residual_targets": 5,
+      "residual_retained": true,
+      "replicates": 20000,
+      "seed": 2026122608,
+      "method": "resample 21 complete 50-target blocks with replacement; append fixed 5-target residual block; divide by 1055",
+      "family": "five K values; 99% percentile intervals (Bonferroni alpha 0.01 each)"
+    }
+  },
+  "new_study_regime_persistence": {
+    "primary_k": 30,
+    "exact_uniform_expectation_per_target": 4,
+    "complete_blocks": 21,
+    "sequential_pairs": 20,
+    "residual_targets": 5,
+    "preceding_to_next_block_spearman_rho": 0.254064,
+    "permutation_replicates": 100000,
+    "permutation_seed": 2026122601,
+    "two_sided_permutation_extreme_count": 27491,
+    "two_sided_p_plus_one": 0.274917,
+    "classifier": {
+      "rule": "predict next block delta positive iff preceding complete block delta positive",
+      "accuracy": 0.6,
+      "majority_class_baseline": 0.55,
+      "always_positive_baseline": 0.45,
+      "positive_next_blocks": 9
+    },
+    "residual_block_descriptive_only": {
+      "previous_complete_block_delta_mean": 0.02,
+      "residual_5_target_delta_mean": 0.6,
+      "same_sign": true
+    },
+    "conclusion": "No reliable evidence that a prior positive/negative 50-target candidate-recall regime predicts the next block. Historical, exposed data; not prospective."
+  },
+  "target_1256_artifact_audit": {
+    "path": "research/weekly_purchase/1256/RESEARCH_SELECTED_LINES_1256_20261225_BALANCED_V1.json",
+    "blob_sha": "0ea1b30f0d575f856f2f92d968fe7e74db0f6f26",
+    "target": 1256,
+    "cutoff": 1255,
+    "source_sha256_matches": true,
+    "exactly_three_lines_of_six": true,
+    "valid_range": true,
+    "disjoint_union18": true,
+    "candidate_ranks_recomputed_match": true,
+    "deterministic_allocator_replay_exact_match": true,
+    "strict_portfolio_pass": false,
+    "status": "RESEARCH_ONLY / NOT_VALIDATED_FOR_THIS_BALANCED_PLUS_E045_PORTFOLIO",
+    "freeze_seal": "NO_THURSDAY_SEAL_FOUND",
+    "purchase_confirmation": "NOT_CONFIRMED",
+    "numbers_omitted_from_this_result_record": true
+  },
+  "limitations": [
+    "This candidate-stage research is not the required three-line portfolio strict-gate evaluation.",
+    "No max-hit, any2, any3, or union-coverage geometry-matched strict CI was recalculated in this study.",
+    "The historical sample has prior exposure and is not an untouched holdout.",
+    "No prospective confirmation count/completion rule has been specified and approved.",
+    "No candidate numbers or purchase lines are included in this result."
+  ],
+  "append_only": true
+}
