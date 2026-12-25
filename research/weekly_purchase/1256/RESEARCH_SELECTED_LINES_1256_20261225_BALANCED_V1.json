@@ -10,7 +10,7 @@
   "data_sha256": "b5049245a607bc9513f46d15ac38674a9d53f49b22d73e7a866fac201014b1ea",
   "source_data_git_blob_sha": "cf732cd974d94ba17e46148fdc0082d4eeacc21e",
   "source_provenance_path": "data/snapshots/lotto_data_through_1255_20261225_SOURCE.json",
-  "source_provenance_git_blob_sha": "1a1e1415e8c6bb118c91d199331e88d2be0341b6",
+  "source_provenance_git_blob_sha": "ae92ea0dc74692d5f4eaa04e9b11e8eedd297435",
   "model": "CANDIDATE_RECALL_BALANCED_SIGNAL_V1",
   "model_source_path": "automation/candidate_recall_v1.py",
   "model_source_git_blob_sha": "65d5e68740d09eaa7a8d7e0643ed3ad9c665a014",
