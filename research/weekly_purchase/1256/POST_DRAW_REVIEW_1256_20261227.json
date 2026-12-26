@@ -1,0 +1,84 @@
+{
+  "record_id": "POST_DRAW_REVIEW_TARGET_1256",
+  "recorded_at_kst": "2026-12-27T08:13:45+09:00",
+  "append_only": true,
+  "target_round": 1256,
+  "draw_date": "2026-12-26",
+  "official_result": {
+    "main_numbers": [
+      9,
+      10,
+      15,
+      21,
+      23,
+      40
+    ],
+    "bonus": 28,
+    "source_urls": [
+      "https://m.dhlottery.co.kr/smarPage",
+      "https://www.yna.co.kr/view/AKR20261226050100002",
+      "https://www.newsis.com/view/NISX20261226_0003924482"
+    ]
+  },
+  "preserved_pre_draw_artifact": {
+    "path": "research/weekly_purchase/1256/RESEARCH_SELECTED_LINES_1256_20261225_BALANCED_V1.json",
+    "blob_sha": "0ea1b30f0d575f856f2f92d968fe7e74db0f6f26",
+    "cutoff": 1255,
+    "data_rows": 1255,
+    "data_sha256": "b5049245a607bc9513f46d15ac38674a9d53f49b22d73e7a866fac201014b1ea",
+    "data_blob_sha": "cf732cd974d94ba17e46148fdc0082d4eeacc21e",
+    "model": "CANDIDATE_RECALL_BALANCED_SIGNAL_V1",
+    "model_blob_sha": "65d5e68740d09eaa7a8d7e0643ed3ad9c665a014",
+    "runner_blob_sha": "06d33391dd7cdc153e099c456f7028e4462ec3ae",
+    "allocator": "E045 choose_disjoint_ticket",
+    "allocator_blob_sha": "ea74fb93f9e5704810a0d51b9a08b49f29fa3513",
+    "freeze_seal": "NO_THURSDAY_SEAL_FOUND",
+    "strict_status": "RESEARCH_ONLY / NOT_VALIDATED_FOR_THIS_BALANCED_PLUS_E045_PORTFOLIO",
+    "purchase_confirmation": "NOT_CONFIRMED"
+  },
+  "outcome_review": {
+    "line_hits": [
+      1,
+      0,
+      1
+    ],
+    "max_hit": 1,
+    "any2": false,
+    "any3": false,
+    "any4": false,
+    "any5": false,
+    "any6": false,
+    "union_size": 18,
+    "union_coverage": 2,
+    "winning_numbers_not_in_union": [
+      9,
+      10,
+      21,
+      40
+    ],
+    "winning_numbers_in_union": [
+      15,
+      23
+    ],
+    "bonus_match": true,
+    "exact_geometry_null": {
+      "geometry": "three pairwise-disjoint six-number lines, union18",
+      "expected_max_hit": 1.514256248572755,
+      "p_any2": 0.47497624326892623,
+      "p_any3": 0.07135490714617204,
+      "expected_union_coverage": 2.4,
+      "observed_union_coverage": 2,
+      "exact_probability_union_coverage_le_2": 0.544415879072714,
+      "observed_max_hit": 1,
+      "exact_probability_max_hit_le_1": 0.5250237567310738
+    }
+  },
+  "diagnosis": {
+    "candidate_recall_at_k": "NOT_RECOMPUTED; saved delivery artifact does not contain complete candidate ranking trace.",
+    "allocator_decomposition": "Four winning main numbers were absent from the final union; two were present in the union but split across separate lines, yielding line hits [1,0,1]. Cannot distinguish candidate-bank exclusion from allocator selection failure without the full per-target candidate trace.",
+    "interpretation": "Single-target descriptive result only; no predictive inference or model update."
+  },
+  "no_retrospective_reconstruction": true,
+  "no_model_tuning": true,
+  "no_number_displayed_in_this_review": true
+}
