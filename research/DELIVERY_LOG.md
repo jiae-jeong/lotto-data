@@ -236,3 +236,15 @@ This ledger records combinations displayed to the user, whether or not they were
 - Freeze/seal: no Thursday 1256 freeze/seal artifact was found. This is recorded as a deterministic user-requested Friday recovery using the existing fixed model/allocator, not as reproduction of a Thursday seal.
 - Purchase confirmation: `NOT_CONFIRMED`; delivery does not establish purchase.
 - Artifact: `research/weekly_purchase/1256/RESEARCH_SELECTED_LINES_1256_20261225_BALANCED_V1.json`; blob SHA `0ea1b30f0d575f856f2f92d968fe7e74db0f6f26`.
+
+
+## POST-DRAW REVIEW — TARGET 1256 — 2026-12-27
+
+- Preserved pre-draw delivery artifact: `research/weekly_purchase/1256/RESEARCH_SELECTED_LINES_1256_20261225_BALANCED_V1.json` (blob `0ea1b30f0d575f856f2f92d968fe7e74db0f6f26`). Original delivery event and lines remain unchanged.
+- Official draw date: 2026-12-26. Main numbers: 9, 10, 15, 21, 23, 40; bonus: 28. Confirmed against Donghaeng Lottery, Yonhap and Newsis.
+- Recomputed from the exact preserved delivered lines: per-line main hits [1, 0, 1]; max-hit 1; any2+/3+/4+/5+/6+ all false; union coverage 2/6; winning numbers in union 15 and 23; outside union 9, 10, 21, 40; bonus 28 matched (not counted as a main hit).
+- Exact geometry-matched null for three disjoint six-number lines / union18: expected max-hit 1.514256248572755; P(any2+) 0.47497624326892623; P(any3+) 0.07135490714617204; expected union coverage 2.4. Exact null P(union coverage <=2)=0.544415879072714; P(max-hit <=1)=0.5250237567310738. Single-target descriptive values only; no inference of predictive advantage or disadvantage.
+- Failure decomposition: four winning main numbers were outside the delivered union; two were in the union but split across different lines. Full candidate ranking trace was not preserved in the delivery artifact, so candidate_recall@K and candidate-bank-vs-allocator attribution cannot be recomputed without inventing missing history. No reconstruction performed.
+- Original status remains RESEARCH_ONLY / NOT_VALIDATED; strict_pass=false; no Thursday freeze/seal existed. Purchase confirmation remains NOT_CONFIRMED.
+- Review artifact: `research/weekly_purchase/1256/POST_DRAW_REVIEW_1256_20261227.json`; create commit `5c9073c19fdb05e5132fee0a03565e5840666961`.
+- This review does not modify the original delivery event, original lines, or purchase-confirmation status.
