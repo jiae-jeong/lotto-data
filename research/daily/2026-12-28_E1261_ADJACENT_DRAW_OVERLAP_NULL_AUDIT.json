@@ -1,0 +1,81 @@
+{
+  "study_id": "E1261_ADJACENT_DRAW_OVERLAP_NULL_AUDIT",
+  "date_kst": "2026-12-28",
+  "classification": "EXPLORATORY_POST_HOC_SERIAL_DEPENDENCE_DIAGNOSTIC_NOT_CONFIRMATORY",
+  "question": "Across consecutive 6/45 draws, does the number of repeated main numbers depart from the exact independent-draw hypergeometric null, and does the overlap count show lag-1 autocorrelation?",
+  "provenance": {
+    "historical_snapshot": "data/snapshots/lotto_data_through_1255_20261225.csv",
+    "snapshot_git_blob_sha": "cf732cd974d94ba17e46148fdc0082d4eeacc21e",
+    "declared_snapshot_sha256": "b5049245a607bc9513f46d15ac38674a9d53f49b22d73e7a866fac201014b1ea",
+    "note": "The declared SHA-256 belongs to the 1..1255 snapshot and was not independently recalculated in this run. Round 1256 was appended in memory from the official Donghaeng Lottery result; no combined 1..1256 file or digest was created.",
+    "round_1256_source": "https://m.dhlottery.co.kr/smarPage"
+  },
+  "data_audit": {
+    "historical_rows": 1255,
+    "rounds_contiguous": "1..1255",
+    "row_integrity_errors": 0,
+    "round_1256_added_from_official_source": true,
+    "analysis_draws": 1256,
+    "transitions": 1255
+  },
+  "null_model": {
+    "distribution": "Hypergeometric(N=45,K=6,n=6)",
+    "expected_overlap": 0.8,
+    "probabilities": [
+      0.40056463672459136,
+      0.4241272624142732,
+      0.15147402229081186,
+      0.02244059589493509,
+      0.0013646308314487555,
+      0.00002872907013576327,
+      1.2277380399898834e-7
+    ]
+  },
+  "results": {
+    "overlap_counts_0_to_6": [
+      484,
+      534,
+      211,
+      24,
+      2,
+      0,
+      0
+    ],
+    "expected_counts_0_to_6": [
+      502.7086190893622,
+      532.2797143299128,
+      190.09989797496888,
+      28.162947848143535,
+      1.712611693468188,
+      0.0360549830203829,
+      0.00015408112401873038
+    ],
+    "observed_mean": 0.8254980079681274,
+    "observed_sample_variance": 0.614660337914684,
+    "mean_delta_vs_null": 0.0254980079681274,
+    "iid_normal_95_interval_for_mean_delta": [
+      -0.01787822208901977,
+      0.06887423802527456
+    ],
+    "lag1_autocorrelation_of_overlap_sequence": -0.015668919176108787,
+    "nonoverlap_50_transition_blocks": 25,
+    "final_remainder": {
+      "n": 5,
+      "transition_start": 1252,
+      "transition_end": 1256,
+      "mean": 0.6
+    },
+    "positive_blocks_mean_gt_0_8": 13,
+    "positive_block_share": 0.5
+  },
+  "interpretation": "Observed mean overlap is slightly above the exact null expectation, but the ordinary 95% interval includes zero and lag-1 autocorrelation is near zero. The final 5-transition remainder is retained in the block summary. This is descriptive/exploratory only; no predictive edge or model promotion.",
+  "limitations": [
+    "This test was selected and computed after all included outcomes were known; it is not preregistered or prospective.",
+    "The iid normal interval is descriptive and does not replace the project's moving-block Bonferroni inference.",
+    "A formal goodness-of-fit test with rare categories was not used; category expected counts below 5 make an ungrouped chi-square inappropriate.",
+    "No candidate ranking, allocator, three-line portfolio, or strict purchase gate was evaluated."
+  ],
+  "promotion_effect": "NONE",
+  "number_displayed": false,
+  "delivery_log_append_required": false
+}
