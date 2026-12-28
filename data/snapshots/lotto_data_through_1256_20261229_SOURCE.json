@@ -1,0 +1,46 @@
+{
+  "record_id": "LOTTO_DATA_SOURCE_1256_CUTOFF_20261229",
+  "created_at_kst": "2026-12-29T08:17:28+09:00",
+  "source_file": "data/snapshots/lotto_data_through_1256_20261229.csv",
+  "source_git_blob_sha": "f538f63cbe082619af39041d9b6d18fbacb44c34",
+  "source_sha256": "e3cc7ef6dda137f36c6ecd5ff99be3520830e876a5f351860a25e3d2b7f0199a",
+  "rows": 1256,
+  "rounds": "1..1256 contiguous",
+  "base_snapshot": {
+    "path": "data/snapshots/lotto_data_through_1255_20261225.csv",
+    "git_blob_sha": "cf732cd974d94ba17e46148fdc0082d4eeacc21e",
+    "declared_sha256": "b5049245a607bc9513f46d15ac38674a9d53f49b22d73e7a866fac201014b1ea"
+  },
+  "appended_draw": {
+    "round": 1256,
+    "date": "2026-12-26",
+    "main_numbers": [
+      9,
+      10,
+      15,
+      21,
+      23,
+      40
+    ],
+    "bonus": 28,
+    "sources": [
+      "https://www.dhlottery.co.kr/smarPage",
+      "https://www.yna.co.kr/view/AKR20261226050100002"
+    ]
+  },
+  "normalization": {
+    "blank_physical_lines_removed": 2,
+    "header_preserved": true,
+    "original_snapshot_unchanged": true
+  },
+  "validation": {
+    "row_count": 1256,
+    "contiguous": true,
+    "six_unique_main_each": true,
+    "main_range_1_to_45": true,
+    "bonus_range_1_to_45": true,
+    "bonus_not_in_main": true,
+    "validation_errors": 0
+  },
+  "sha256_method": "Pure-JavaScript SHA-256 over ASCII CSV bytes; digest computed after normalization and before upload; uploaded blob fetched and rechecked by exact content."
+}
