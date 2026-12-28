@@ -1,0 +1,75 @@
+{
+  "study_id": "E1262_LAG2_TO10_NUMBER_OVERLAP_PERSISTENCE_V1",
+  "date_kst": "2026-12-29",
+  "classification": "PREREGISTERED_HISTORICAL_EXPLORATORY_SERIAL_DEPENDENCE_TEST_NOT_PROSPECTIVE",
+  "preregistration_status": "FROZEN_BEFORE_EVALUATION",
+  "research_question": "Do main-number set overlaps at lags 2 through 10 differ from the exact independent 6/45 hypergeometric expectation, beyond the already completed lag-1 adjacent-draw audit?",
+  "novelty_vs_completed_work": [
+    "E1261 tested only lag-1 adjacent-draw overlap and lag-1 autocorrelation of the overlap-count sequence.",
+    "This study tests fixed lags 2..10, on a common target-round range, with family-wise multiplicity control.",
+    "No candidate ranking, ticket allocator, or purchase policy is changed."
+  ],
+  "data": {
+    "base_snapshot": "data/snapshots/lotto_data_through_1255_20261225.csv",
+    "base_git_blob_sha": "cf732cd974d94ba17e46148fdc0082d4eeacc21e",
+    "base_declared_sha256": "b5049245a607bc9513f46d15ac38674a9d53f49b22d73e7a866fac201014b1ea",
+    "base_rows": 1255,
+    "appended_official_draw": {
+      "round": 1256,
+      "date": "2026-12-26",
+      "main_numbers": [
+        9,
+        10,
+        15,
+        21,
+        23,
+        40
+      ],
+      "bonus": 28,
+      "source": "https://www.dhlottery.co.kr/smarPage"
+    },
+    "evaluation_targets": "11..1256 inclusive",
+    "target_count": 1246,
+    "bonus_excluded": true,
+    "combined_snapshot_sha256": "NOT_CREATED; composite provenance is base snapshot plus the exact official 1256 draw above"
+  },
+  "method": {
+    "lags": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "metric": "For each target t in 11..1256, count the intersection size between main-number sets at t and t-lag; average over targets.",
+    "exact_null": "Hypergeometric(N=45,K=6,n=6), expected overlap 0.8 for every fixed lag under independent draws.",
+    "block_length_targets": 50,
+    "block_partition": "Common target sequence 11..1256 in chronological order; 24 complete 50-target blocks plus final 46-target remainder.",
+    "positive_block": "Block mean overlap strictly greater than 0.8; report share including final remainder.",
+    "bootstrap": "20,000 percentile bootstrap replicates; resample the 24 complete blocks with replacement and include the final 46-target remainder block exactly once in each replicate.",
+    "seed": 2026122901,
+    "family_alpha": 0.05,
+    "comparisons": 9,
+    "bonferroni_two_sided_ci_level": 0.9944444444444445,
+    "decision": "Exploratory only. A lag is flagged as statistically distinguishable only if its Bonferroni-adjusted block-bootstrap CI excludes zero. No model promotion even if any lag is flagged; independent replication/prospective design would still be required."
+  },
+  "safeguards": {
+    "cutoff_safe": true,
+    "no_candidate_numbers": true,
+    "no_ticket_lines": true,
+    "no_parameter_search": true,
+    "no_posthoc_lag_selection": true,
+    "no_purchase_policy_change": true,
+    "historical_results_not_prospective": true
+  },
+  "outputs": [
+    "RESULTS.json",
+    "REPORT.md",
+    "BLOCK_SUMMARY.csv"
+  ],
+  "purchase_policy_effect": "NONE"
+}
