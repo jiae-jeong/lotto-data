@@ -1,0 +1,16 @@
+{
+  "record_id": "E1262_DATA_SNAPSHOT_RECONCILIATION_ADDENDUM_20261229",
+  "append_only": true,
+  "study_id": "E1262_LAG2_TO10_NUMBER_OVERLAP_PERSISTENCE_V1",
+  "original_analysis_source": "1..1255 snapshot plus official 1256 draw in memory",
+  "normalized_target_1257_cutoff_snapshot": "data/snapshots/lotto_data_through_1256_20261229.csv",
+  "snapshot_git_blob_sha": "f538f63cbe082619af39041d9b6d18fbacb44c34",
+  "snapshot_sha256_recomputed_after_fetch": "e3cc7ef6dda137f36c6ecd5ff99be3520830e876a5f351860a25e3d2b7f0199a",
+  "verification": {
+    "sha_matches_expected": true,
+    "rows": 1256,
+    "rounds_contiguous": true,
+    "final_row_matches_official_1256": true
+  },
+  "note": "The normalized 1..1256 file is byte-identical to the in-memory series used for E1262 after filtering two blank physical lines from the 1..1255 base snapshot and appending the official 1256 draw. The original base snapshot remains unchanged."
+}
