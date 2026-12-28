@@ -1,0 +1,10 @@
+{
+  "record_id": "E1262_CODE_CONFORMANCE_ADDENDUM_20261229",
+  "append_only": true,
+  "finding": "The first committed script draft referenced draw.main while the executed data objects and repository schema use draw.nums. The calculation executed in the research run used nums. The committed script was corrected to nums immediately after the mismatch was identified.",
+  "original_script_blob_sha": "ef2d8eb5763b20eeb8eeb76f2e6340df8964271d",
+  "corrected_script_blob_sha": "fe6d73d612a41da2a0fc4c6660324bf5352afd3c",
+  "correction_commit": "9a89bce202f860b3ff42b9deaa5f8daf92326939",
+  "execution_note": "Numerical outputs in RESULTS.json were computed using the nums field. The corrected stored source now matches that schema. No results or preregistration parameters were changed.",
+  "status": "SOURCE_SCHEMA_CORRECTION_RECORDED"
+}
