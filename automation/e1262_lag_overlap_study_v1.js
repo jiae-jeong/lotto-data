@@ -5,8 +5,8 @@ export function runE1262(draws) {
   const byLag = {};
   for (const lag of lags) {
     const values = targets.map(t => {
-      const current = new Set(draws[t-1].main);
-      return draws[t-lag-1].main.filter(n => current.has(n)).length;
+      const current = new Set(draws[t-1].nums);
+      return draws[t-lag-1].nums.filter(n => current.has(n)).length;
     });
     const blocks = [];
     for (let i=0; i<values.length; i+=50) blocks.push(values.slice(i,i+50));
