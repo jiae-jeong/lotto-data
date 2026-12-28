@@ -1,0 +1,207 @@
+{
+  "study_id": "E1262_LAG2_TO10_NUMBER_OVERLAP_PERSISTENCE_V1",
+  "executed_at_kst": "2026-12-29",
+  "status": "COMPLETED_EXPLORATORY_NO_MODEL_PROMOTION",
+  "preregistration_path": "research/daily/2026-12-29_E1262_LAG2_TO10_OVERLAP_PREREG.json",
+  "code_path": "automation/e1262_lag_overlap_study_v1.js",
+  "code_git_blob_sha": "ef2d8eb5763b20eeb8eeb76f2e6340df8964271d",
+  "data": {
+    "historical_snapshot": "data/snapshots/lotto_data_through_1255_20261225.csv",
+    "rows": 1255,
+    "round_range": "1..1255",
+    "blank_physical_lines_filtered": 2,
+    "git_blob_sha": "cf732cd974d94ba17e46148fdc0082d4eeacc21e",
+    "declared_sha256": "b5049245a607bc9513f46d15ac38674a9d53f49b22d73e7a866fac201014b1ea",
+    "sha256_independently_recomputed": false,
+    "validation": {
+      "contiguous": true,
+      "unique_rounds": 1255,
+      "main_numbers_valid": true,
+      "bonus_validation": true,
+      "errors": 0
+    },
+    "appended_official_round_1256": {
+      "date": "2026-12-26",
+      "main": [
+        9,
+        10,
+        15,
+        21,
+        23,
+        40
+      ],
+      "bonus": 28,
+      "source": "https://www.dhlottery.co.kr/smarPage",
+      "source_cross_checked_with": "https://www.yna.co.kr/view/AKR20261226050100002"
+    },
+    "analysis_rounds": 1256,
+    "target_range": "11..1256",
+    "target_count": 1246,
+    "combined_snapshot_created": false,
+    "combined_sha256": null
+  },
+  "method": {
+    "lags": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "exact_null": "Hypergeom(45,6,6)",
+    "expected_overlap": 0.8,
+    "blocks": 25,
+    "full_blocks": 24,
+    "final_remainder": 46,
+    "bootstrap_replicates": 20000,
+    "seed": 2026122901,
+    "family_alpha": 0.05,
+    "bonferroni_comparisons": 9,
+    "ci_level": 0.9944444444444445,
+    "final_remainder_included_once_per_bootstrap": true
+  },
+  "results": [
+    {
+      "lag": 2,
+      "n": 1246,
+      "mean": 0.83707865,
+      "delta": 0.03707865,
+      "positive_blocks": 14,
+      "total_blocks": 25,
+      "positive_share": 0.56,
+      "ci": [
+        -0.03033708,
+        0.11252006
+      ]
+    },
+    {
+      "lag": 3,
+      "n": 1246,
+      "mean": 0.78491172,
+      "delta": -0.01508828,
+      "positive_blocks": 9,
+      "total_blocks": 25,
+      "positive_share": 0.36,
+      "ci": [
+        -0.07447833,
+        0.04911717
+      ]
+    },
+    {
+      "lag": 4,
+      "n": 1246,
+      "mean": 0.77126806,
+      "delta": -0.02873194,
+      "positive_blocks": 8,
+      "total_blocks": 25,
+      "positive_share": 0.32,
+      "ci": [
+        -0.07447833,
+        0.02343499
+      ]
+    },
+    {
+      "lag": 5,
+      "n": 1246,
+      "mean": 0.80658106,
+      "delta": 0.00658106,
+      "positive_blocks": 13,
+      "total_blocks": 25,
+      "positive_share": 0.52,
+      "ci": [
+        -0.05076021,
+        0.06516854
+      ]
+    },
+    {
+      "lag": 6,
+      "n": 1246,
+      "mean": 0.77608347,
+      "delta": -0.02391653,
+      "positive_blocks": 11,
+      "total_blocks": 25,
+      "positive_share": 0.44,
+      "ci": [
+        -0.07162698,
+        0.02263242
+      ]
+    },
+    {
+      "lag": 7,
+      "n": 1246,
+      "mean": 0.83707865,
+      "delta": 0.03707865,
+      "positive_blocks": 17,
+      "total_blocks": 25,
+      "positive_share": 0.68,
+      "ci": [
+        -0.02792937,
+        0.10128411
+      ]
+    },
+    {
+      "lag": 8,
+      "n": 1246,
+      "mean": 0.81380417,
+      "delta": 0.01380417,
+      "positive_blocks": 13,
+      "total_blocks": 25,
+      "positive_share": 0.52,
+      "ci": [
+        -0.05040128,
+        0.08041734
+      ]
+    },
+    {
+      "lag": 9,
+      "n": 1246,
+      "mean": 0.82985554,
+      "delta": 0.02985554,
+      "positive_blocks": 15,
+      "total_blocks": 25,
+      "positive_share": 0.6,
+      "ci": [
+        -0.02712681,
+        0.08924559
+      ]
+    },
+    {
+      "lag": 10,
+      "n": 1246,
+      "mean": 0.75842697,
+      "delta": -0.04157303,
+      "positive_blocks": 8,
+      "total_blocks": 25,
+      "positive_share": 0.32,
+      "ci": [
+        -0.10096308,
+        0.01540931
+      ]
+    }
+  ],
+  "interpretation": {
+    "adjusted_ci_excludes_zero_for_lags": [],
+    "largest_positive_block_share_lag": 7,
+    "lag7_share": 0.68,
+    "lag7_ci_includes_zero": true,
+    "conclusion": "No lag 2..10 shows a family-wise adjusted moving-block CI excluding zero. No predictive serial-dependence signal is established.",
+    "policy_effect": "NONE"
+  },
+  "not_evaluated": [
+    "candidate_recall@K",
+    "max-hit",
+    "any2/any3/any4/any5/any6",
+    "union coverage",
+    "three-line allocator",
+    "exact geometry-matched three-line portfolio null",
+    "nested/rolling purchase-policy walk-forward",
+    "prospective confirmation",
+    "strict purchase gate"
+  ],
+  "no_candidate_numbers_or_ticket_lines": true,
+  "delivery_log_append_required": false
+}
