@@ -1,0 +1,19 @@
+{
+  "record_id": "E1263_SUM_REGIME_PERSISTENCE_EXPLORATORY_20261230",
+  "recorded_at_kst": "2026-12-30T08:42:40+09:00",
+  "status": "EXPLORATORY_POSTHOC_NOT_PREREGISTERED",
+  "target_range": [
+    251,
+    1256
+  ],
+  "training_rule": "At each target t, use only rounds < t. Historical median is calculated from rounds 1..t-1. Signal is the mean sum of rounds t-50..t-1 compared with that historical median.",
+  "target": "1 if current draw sum exceeds pre-target historical median, otherwise 0.",
+  "model": "predict 1 when trailing-50 sum mean exceeds pre-target historical median; otherwise predict 0.",
+  "comparator": "Expanding historical-majority classifier using only previously observed target labels, with each historical label generated using its own prior-only median.",
+  "metrics": [
+    "binary accuracy",
+    "paired accuracy difference",
+    "non-overlapping 50-target block differences including final remainder"
+  ],
+  "caveat": "This question and specification were formulated after reviewing the current repository and data; it is not prospective and has no untouched holdout claim. Exploratory single hypothesis only; no model selection or lottery-number output."
+}
