@@ -270,3 +270,11 @@ This ledger records combinations displayed to the user, whether or not they were
 - Freeze/seal: no Thursday target-1257 seal artifact was found. This is recorded as a deterministic Friday recovery, not as reproduction of a Thursday seal.
 - Purchase confirmation: `NOT_CONFIRMED`; display does not establish purchase.
 - Artifact: `research/weekly_purchase/1257/RESEARCH_SELECTED_LINES_1257_20270101_BALANCED_V1.json`; blob SHA `f493e43019fc69c1684fd0e91bc778f598ec1c34`.
+
+
+## HASH CORRECTION — TARGET 1257 — 2027-01-01
+
+- The target-1257 event above initially contained an incorrectly computed data SHA-256. This append-only correction supersedes only that hash field; the snapshot bytes, Git blob SHA, model/allocator, selected lines, validation, strict status and purchase-confirmation status are unchanged.
+- Recomputed SHA-256 using a standard SHA-256 implementation, verified against the known `SHA256("abc")` test vector: `21bd60539f2f91768b641a4c959c1b03f2dc4663e35216c00735a617dc0a51c9`.
+- Snapshot: `data/snapshots/lotto_data_through_1256_20270101.csv`; Git blob SHA remains `c5e5cef8cde509733efa0f4e2783b578f44ad848`.
+- Corrected artifact: `research/weekly_purchase/1257/RESEARCH_SELECTED_LINES_1257_20270101_BALANCED_V1.json`; blob SHA `feef94cf50b56b2859e7281e4043697aea5cecb3`.
