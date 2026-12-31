@@ -7,7 +7,7 @@
   "data_cutoff": 1256,
   "source_data_path": "data/snapshots/lotto_data_through_1256_20270101.csv",
   "data_rows": 1256,
-  "data_sha256": "5f7f2b00a78ba2ef210cd01f37836614353d2263cafaeeea6c24a435a5d11b02",
+  "data_sha256": "21bd60539f2f91768b641a4c959c1b03f2dc4663e35216c00735a617dc0a51c9",
   "source_data_git_blob_sha": "c5e5cef8cde509733efa0f4e2783b578f44ad848",
   "source_provenance_path": "data/snapshots/lotto_data_through_1256_20270101_SOURCE.json",
   "source_provenance_git_blob_sha": "09334357e334fd9e5aa531ddd4dc55f6a1e8f50e",
