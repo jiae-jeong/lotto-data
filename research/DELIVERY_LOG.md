@@ -248,3 +248,25 @@ This ledger records combinations displayed to the user, whether or not they were
 - Original status remains RESEARCH_ONLY / NOT_VALIDATED; strict_pass=false; no Thursday freeze/seal existed. Purchase confirmation remains NOT_CONFIRMED.
 - Review artifact: `research/weekly_purchase/1256/POST_DRAW_REVIEW_1256_20261227.json`; create commit `5c9073c19fdb05e5132fee0a03565e5840666961`.
 - This review does not modify the original delivery event, original lines, or purchase-confirmation status.
+
+
+## Event 2027-01-01 — target round 1257
+
+- Delivery timestamp: 2027-01-01T08:24:45+09:00.
+- Delivery status: `RESEARCH_SELECTED_NUMBERS_DELIVERED_ON_USER_REQUEST_NOT_STRICT_PASS`.
+- Delivery label: **연구 기반 추천번호, 통계적 우위 미입증**.
+- Exact lines displayed:
+  1. 13, 16, 18, 30, 38, 42
+  2. 3, 17, 22, 23, 34, 37
+  3. 7, 19, 24, 28, 31, 44
+- Model: `CANDIDATE_RECALL_BALANCED_SIGNAL_V1`; source `automation/candidate_recall_v1.py`; blob SHA `65d5e68740d09eaa7a8d7e0643ed3ad9c665a014`.
+- Runner: `automation/research_selected_balanced_three_line_v1.js`; blob SHA `06d33391dd7cdc153e099c456f7028e4462ec3ae`.
+- Allocator: deterministic `E045 choose_disjoint_ticket`; source `automation/three_line_research_1251_v1.py`; blob SHA `ea74fb93f9e5704810a0d51b9a08b49f29fa3513`.
+- Target/cutoff: 1257 / 1256. Snapshot: `data/snapshots/lotto_data_through_1256_20270101.csv`; 1,256 contiguous rows; SHA-256 `5f7f2b00a78ba2ef210cd01f37836614353d2263cafaeeea6c24a435a5d11b02`; Git blob SHA `c5e5cef8cde509733efa0f4e2783b578f44ad848`.
+- Round 1256 appended from two independent contemporaneous reports (Yonhap and Newsis): 9, 10, 15, 21, 23, 40; bonus 28. Direct Donghaeng official API payload was not retrieved in this run. Source metadata blob SHA `09334357e334fd9e5aa531ddd4dc55f6a1e8f50e`.
+- Integrity: exactly 3 lines × 6; all numbers 1–45; no within-line duplicates; pairwise-disjoint lines; union size 18; all 1,256 rows validated; target 1257 excluded from training.
+- Selection: reproduced the pre-existing balanced-score formula and E045 allocator from the repository's published source; deterministic, no parameter search, no Friday tuning, no randomization, arbitrary selection, or fallback. The original Node runner was not executed as a source file; its documented implementation was reproduced in this run.
+- Strict status: `strict_portfolio_pass=false`; `RESEARCH_ONLY / NOT_VALIDATED_FOR_THIS_BALANCED_PLUS_E045_PORTFOLIO`. No PASS promotion or predictive-superiority claim.
+- Freeze/seal: no Thursday target-1257 seal artifact was found. This is recorded as a deterministic Friday recovery, not as reproduction of a Thursday seal.
+- Purchase confirmation: `NOT_CONFIRMED`; display does not establish purchase.
+- Artifact: `research/weekly_purchase/1257/RESEARCH_SELECTED_LINES_1257_20270101_BALANCED_V1.json`; blob SHA `f493e43019fc69c1684fd0e91bc778f598ec1c34`.
