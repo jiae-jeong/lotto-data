@@ -1,0 +1,26 @@
+{
+  "target_round": 1256,
+  "draw_date": "2026-12-26",
+  "main_numbers": [
+    9,
+    10,
+    15,
+    21,
+    23,
+    40
+  ],
+  "bonus": 28,
+  "corroboration": [
+    {
+      "publisher": "연합뉴스",
+      "published_at": "2026-12-26 20:53 KST",
+      "url": "https://www.yna.co.kr/view/AKR20261226049900002?section=culture%2Flife-information"
+    },
+    {
+      "publisher": "뉴시스",
+      "published_at": "2026-12-26 20:55 KST",
+      "url": "https://www.newsis.com/sokbo/new_view.htm?flag=alist_f&id=NISX20261226_0003924470"
+    }
+  ],
+  "note": "1255 snapshot preserved as base; round 1256 appended from two independent contemporaneous reports. Direct Donghaeng official API payload was not retrieved in this run."
+}
