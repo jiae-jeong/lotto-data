@@ -1,0 +1,93 @@
+{
+  "study_id": "E1265_TRAILING_DYNAMIC_CANDIDATE_SELECTOR_AUDIT",
+  "date_kst": "2027-01-02",
+  "classification": "EXPLORATORY_HISTORICAL_NEW_STUDY_NOT_PREREGISTERED",
+  "question": "Does choosing among six frozen candidate-ranking signals using only the immediately preceding 50 target outcomes improve top-30 candidate recall over fixed Balanced, fixed Consensus, or matched random ranking?",
+  "source": {
+    "repository": "jiae-jeong/lotto-data",
+    "data_path": "data/snapshots/lotto_data_through_1256_20270101.csv",
+    "data_git_blob_sha": "c5e5cef8cde509733efa0f4e2783b578f44ad848",
+    "rows": 1256,
+    "cutoff": 1256,
+    "contiguous_rounds": "1..1256",
+    "blank_physical_lines_filtered": 1,
+    "row_validation": "1256 nonblank rows; contiguous rounds; six unique main numbers in 1..45"
+  },
+  "method": {
+    "ranking_signals": [
+      "recent30",
+      "gap",
+      "momentum",
+      "balanced",
+      "contrarian",
+      "consensus"
+    ],
+    "candidate_k": 30,
+    "candidate_training_start_round": 201,
+    "dynamic_selector": "At target t, select signal with highest mean top-30 candidate hits over preceding 50 evaluated targets only; ties follow listed signal order.",
+    "evaluation_rounds": "251..1256",
+    "evaluation_targets": 1006,
+    "random_baseline": "200 independently shuffled 30-of-45 candidate sets per target; deterministic xorshift32 seed derived from target index",
+    "block_size": 50,
+    "block_count": 21,
+    "final_remainder": 6,
+    "bootstrap_replicates": 20000,
+    "bootstrap": "paired moving-block resampling of target-level hit-count differences; preserve 20 full 50-target blocks plus final 6-target remainder",
+    "interval": "two-sided 98.75% percentile interval (per-comparison alpha 0.0125, conservative); exploratory, not confirmatory"
+  },
+  "results": {
+    "mean_top30_hits": {
+      "dynamic": 4.0457256461,
+      "fixed_balanced": 3.9602385686,
+      "fixed_consensus": 4.0129224652,
+      "matched_random": 4.0028777336,
+      "exact_random_expectation": 4
+    },
+    "delta_dynamic": {
+      "vs_fixed_balanced": 0.0854870775,
+      "vs_fixed_consensus": 0.0328031809,
+      "vs_matched_random": 0.0428479125
+    },
+    "paired_moving_block_intervals": {
+      "vs_fixed_balanced": [
+        -0.0298210736,
+        0.2037773359
+      ],
+      "vs_fixed_consensus": [
+        -0.0546719682,
+        0.1351888669
+      ],
+      "vs_matched_random": [
+        -0.044194831,
+        0.1276192843
+      ]
+    },
+    "positive_50_target_block_share": {
+      "vs_fixed_balanced": {
+        "positive": 12,
+        "total": 21,
+        "share": 0.5714285714
+      },
+      "vs_fixed_consensus": {
+        "positive": 10,
+        "total": 21,
+        "share": 0.4761904762
+      },
+      "vs_matched_random": {
+        "positive": 11,
+        "total": 21,
+        "share": 0.5238095238
+      }
+    }
+  },
+  "finding": "Dynamic trailing-window selection has a small positive point estimate against all three comparators, but all paired moving-block intervals include zero and positive-block shares are below 0.65. No candidate-selection advantage is established.",
+  "leakage": "Target t ranking features use draws only through t-1; selector uses only preceding evaluated target outcomes. No future feature leakage in this implementation.",
+  "limitations": [
+    "Historical dataset and component signals have been repeatedly inspected; this is not untouched holdout or prospective confirmation.",
+    "Dynamic selector and its 50-target lookback were not preregistered before evaluating this historical span.",
+    "No claim of a strict three-line portfolio pass; this is candidate-stage research only.",
+    "No purchase numbers are reproduced in this artifact."
+  ],
+  "disposition": "REJECT_FOR_PROMOTION; retain as exploratory evidence; do not modify candidate weights or allocator.",
+  "next_test": "If retained, preregister a new prospective-only selector and evaluation horizon before the next unseen target outcomes; do not reuse rounds 251..1256 as confirmation."
+}
